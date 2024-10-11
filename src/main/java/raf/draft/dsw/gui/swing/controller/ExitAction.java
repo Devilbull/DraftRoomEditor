@@ -1,4 +1,4 @@
-package raf.draft.dsw.controller;
+package raf.draft.dsw.gui.swing.controller;
 
 import javax.swing.*;
 import java.awt.*;

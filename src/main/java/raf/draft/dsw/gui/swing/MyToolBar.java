@@ -1,6 +1,6 @@
 package raf.draft.dsw.gui.swing;
 
-import raf.draft.dsw.controller.ExitAction;
+import raf.draft.dsw.gui.swing.controller.ExitAction;
 
 import javax.swing.*;
 
