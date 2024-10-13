@@ -1,13 +1,23 @@
 package raf.draft.dsw.gui.swing;
 
+import raf.draft.dsw.core.ApplicationFramework;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
     //buduca polja za sve komponente view-a na glavnom prozoru
+    private static MainFrame instance;
 
-    public MainFrame(){
+    private MainFrame(){
         initialize();
+    }
+
+    public static MainFrame getInstance(){
+        if(instance == null){
+            instance = new MainFrame();
+        }
+        return instance;
     }
 
     private void initialize(){
