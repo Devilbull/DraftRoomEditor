@@ -13,12 +13,13 @@ public class AboutUsAction extends AbstractAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        //Promeniti slike i erorr msg
         ImageIcon icon1 = null;
         URL ImageURL1 = getClass().getResource("/images/test.jpg");
         if(ImageURL1 != null)
         {
             Image img = new ImageIcon(ImageURL1).getImage();
-            Image newImg = img.getScaledInstance(300,400 , Image.SCALE_DEFAULT);
+            Image newImg = img.getScaledInstance(300,400 , Image.SCALE_SMOOTH);
             icon1 = new ImageIcon(newImg);
         }
         else
