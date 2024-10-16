@@ -1,16 +1,14 @@
 package raf.draft.dsw.gui.swing.controller;
 
-import raf.draft.dsw.core.ImageLoader;
-
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
-public class ExitAction extends AbstractAction{
+public class ExitAction extends AbstractRoomAction{
     public ExitAction(){
         //bitno
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.ALT_MASK));
-        putValue(SMALL_ICON, ImageLoader.loadIcon("/images/exit.png"));
+        putValue(SMALL_ICON, loadIcon("/images/exit.png",30,30));
         putValue(NAME, "Exit");
         putValue(SHORT_DESCRIPTION, "Exit");
     }

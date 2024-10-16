@@ -1,11 +1,10 @@
 package raf.draft.dsw.gui.swing.controller;
-import raf.draft.dsw.core.ImageLoader;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class AboutUsAction extends AbstractAction {
+public class AboutUsAction extends AbstractRoomAction {
     public AboutUsAction() {
         putValue(NAME, "About Us");
         putValue(SHORT_DESCRIPTION, "About Us");
@@ -14,18 +13,18 @@ public class AboutUsAction extends AbstractAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        //Promeniti slike i error msg
+        //Promeniti slike i error msg i promeniti velicinu pop prozora
 
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(1,2));
-        panel.add(setLabel("/images/test.jpg", "Milos Vuckovic"));
-        panel.add(setLabel("/images/test.jpg", "Aleksej Ersov"));
+        panel.add(setLabel("/images/test.jpg", "Milos Vuckovic",300,400));
+        panel.add(setLabel("/images/test.jpg", "Aleksej Ersov",300,400));
 
         JOptionPane.showMessageDialog(null, panel, "About", JOptionPane.PLAIN_MESSAGE);
     }
 
-    private static JLabel setLabel(String imagePath, String name) {
-        Icon icon = ImageLoader.loadIcon(imagePath);
+    private JLabel setLabel(String imagePath, String name, int width, int height) {
+        Icon icon = loadIcon(imagePath, width, height);
 
         JLabel label = new JLabel(name, icon, JLabel.CENTER);
         label.setHorizontalTextPosition(JLabel.CENTER);
