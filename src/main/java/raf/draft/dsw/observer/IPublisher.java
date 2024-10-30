@@ -1,9 +1,11 @@
 package raf.draft.dsw.observer;
 
-import java.util.Observer;
+import raf.draft.dsw.message.generator.Message;
 
 public interface IPublisher {
-    void addSubscriber(Object object);
-    void removeSubscriber(Object object);
-    void notifySubscribers(Object object, Enum e);
+    void addSubscriber(ISubscriber subscriber);
+    void removeSubscriber(ISubscriber subscriber);
+    void notifySubscribers(Message message);
+
+    // notifySubscribers(Notification notification ...
 }

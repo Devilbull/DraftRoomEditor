@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing;
 
+import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.JOptionPane;
@@ -23,17 +24,9 @@ public class MainFrame extends JFrame implements ISubscriber {
     }
 
 
-    /**
-     *  What should be as a parentComponent in showMessageDialog() ?
-     *  Is this implementation correct with PublisherSubscriber pattern ?
-     *  Is Object object here should be a Message object? How it links with ErrorType?
-     *
-     * @author ershov
-     * @date 29.10.24.
-     */
     @Override
-    public void update(Object object, Enum e) {
-        JOptionPane.showMessageDialog(this, e, "Error", JOptionPane.INFORMATION_MESSAGE);
+    public void update(Message message) {
+        JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void initialize(){

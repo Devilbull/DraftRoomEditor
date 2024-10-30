@@ -1,5 +1,7 @@
 package raf.draft.dsw.observer;
 
+import raf.draft.dsw.message.generator.Message;
+
 public interface ISubscriber {
-    public void update(Object object, Enum e);
+    void update(Message message);
 }
