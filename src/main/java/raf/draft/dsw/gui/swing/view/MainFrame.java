@@ -1,4 +1,4 @@
-package raf.draft.dsw.gui.swing;
+package raf.draft.dsw.gui.swing.view;
 
 import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.observer.ISubscriber;

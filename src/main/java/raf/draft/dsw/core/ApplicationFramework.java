@@ -1,6 +1,6 @@
 package raf.draft.dsw.core;
 
-import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.generator.MessageGenerator;
 
 public class ApplicationFramework {
