@@ -4,7 +4,6 @@ import raf.draft.dsw.logger.Logger;
 import raf.draft.dsw.message.generator.Message;
 
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -14,15 +13,10 @@ public class FileLogger implements Logger {
     private static final String filePath = "DSWProjekat/src/main/resources/log.txt";
 
     @Override
-    public void update(Object object, Enum e) {
-            runLog((Message) object);
-    }
-
-    @Override
-    public void runLog(Message msg) {
+    public void update(Message message) {
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyy HH:mm:ss");
         String date = sdf.format(new Date());
-        String logMsg = "["+msg.getType()+"]" + "["+date+"] "+ msg.getMessage();
+        String logMsg = "["+message.getType()+"]" + "["+date+"] "+ message.getMessage();
 
         BufferedWriter bw = null;
         try{
@@ -34,4 +28,5 @@ public class FileLogger implements Logger {
             System.err.println("Error writing to the file: " + e.getMessage());
         }
     }
+
 }
