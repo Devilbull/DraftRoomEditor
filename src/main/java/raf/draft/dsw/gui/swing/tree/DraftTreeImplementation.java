@@ -18,6 +18,7 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public DraftTreeView generateTree(ProjectExplorer projectExplorer) {
+
         DraftTreeItem root = new DraftTreeItem(projectExplorer);
         treeModel = new DefaultTreeModel(root);
         treeView = new DraftTreeView(treeModel);
@@ -44,7 +45,7 @@ public class DraftTreeImplementation implements DraftTree {
 
     private DraftNode createChild(DraftNode parent) {
         if (parent instanceof ProjectExplorer)
-            return  new Project("Project" +new Random().nextInt(100), parent);
+            return  new Project("Project " +new Random().nextInt(100), parent);
         return null;
     }
 }
