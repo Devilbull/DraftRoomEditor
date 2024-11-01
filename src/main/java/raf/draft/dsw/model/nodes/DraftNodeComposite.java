@@ -1,7 +1,12 @@
 package raf.draft.dsw.model.nodes;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
+@Getter
+@Setter
 
 public abstract class DraftNodeComposite extends DraftNode {
 
@@ -17,11 +22,18 @@ public abstract class DraftNodeComposite extends DraftNode {
         this.childDraftNodes = children;
     }
 
-    public void addChild(DraftNode node) {
-        childDraftNodes.add(node);
-    }
+    public abstract void addChild(DraftNode node);
 
     public void removeChild(DraftNode node) {
         childDraftNodes.remove(node);
+    }
+
+    public DraftNode getChildByName(String name) {
+        for (DraftNode child: this.getChildDraftNodes()) {
+            if (name.equals(child.getName())) {
+                return child;
+            }
+        }
+        return null;
     }
 }

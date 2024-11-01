@@ -1,5 +1,10 @@
 package raf.draft.dsw.gui.swing.view;
 
+import lombok.Getter;
+import lombok.Setter;
+import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.tree.DraftTree;
+import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.observer.ISubscriber;
 
@@ -7,18 +12,26 @@ import javax.swing.JOptionPane;
 
 import javax.swing.*;
 import java.awt.*;
-
+@Getter
+@Setter
 public class MainFrame extends JFrame implements ISubscriber {
     //buduca polja za sve komponente view-a na glavnom prozoru
     private static MainFrame instance;
+    private DraftTree draftTree;
 
     private MainFrame(){
+
+    }
+
+    private void initialise(){
+        draftTree = new DraftTreeImplementation();
         initialize();
     }
 
     public static MainFrame getInstance(){
         if(instance == null){
             instance = new MainFrame();
+            instance.initialise();
         }
         return instance;
     }
@@ -44,6 +57,16 @@ public class MainFrame extends JFrame implements ISubscriber {
 
         MyToolBar toolBar = new MyToolBar();
         add(toolBar, BorderLayout.NORTH);
+
+        JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getRepository().getProjectExplorer());
+        JPanel desktop = new JPanel();
+
+        JScrollPane scroll=new JScrollPane(projectExplorer);
+        scroll.setMinimumSize(new Dimension(200,150));
+        JSplitPane split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scroll,desktop);
+        getContentPane().add(split,BorderLayout.CENTER);
+        split.setDividerLocation(250);
+        split.setOneTouchExpandable(true);
 
     }
 }
