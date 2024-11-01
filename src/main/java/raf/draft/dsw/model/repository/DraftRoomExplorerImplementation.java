@@ -9,7 +9,7 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository {
     private ProjectExplorer projectExplorer;
 
     public DraftRoomExplorerImplementation() {
-        projectExplorer = new ProjectExplorer("New Project Explorer, just take and use it");
+        projectExplorer = new ProjectExplorer("New Project Explorer");
     }
 
     @Override
