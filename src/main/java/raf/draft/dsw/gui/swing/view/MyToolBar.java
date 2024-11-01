@@ -9,8 +9,8 @@ public class MyToolBar extends JToolBar {
         setFloatable(false);
 
         add(MainFrame.getInstance().getActionManager().getAction(EXIT));
-        add(MainFrame.getInstance().getActionManager().getAction(ABOUT_US));
-        add(MainFrame.getInstance().getActionManager().getAction(NEW_PROJECT_ACTION));
+        //add(MainFrame.getInstance().getActionManager().getAction(ABOUT_US));
+        add(MainFrame.getInstance().getActionManager().getAction(NEW_PROJECT));
 
     }
 }
