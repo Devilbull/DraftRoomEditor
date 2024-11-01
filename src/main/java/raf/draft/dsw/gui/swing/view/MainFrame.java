@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing.view;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.controller.ActionManager;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.message.generator.Message;
@@ -12,26 +13,29 @@ import javax.swing.JOptionPane;
 
 import javax.swing.*;
 import java.awt.*;
+
 @Getter
 @Setter
 public class MainFrame extends JFrame implements ISubscriber {
     //buduca polja za sve komponente view-a na glavnom prozoru
     private static MainFrame instance;
+
+    private ActionManager actionManager;
+    private JMenuBar menu;
+    private JToolBar toolBar;
     private DraftTree draftTree;
 
     private MainFrame(){
 
-    }
-
-    private void initialise(){
+        actionManager = new ActionManager();
         draftTree = new DraftTreeImplementation();
-        initialize();
+
     }
 
     public static MainFrame getInstance(){
         if(instance == null){
             instance = new MainFrame();
-            instance.initialise();
+            instance.initialize();
         }
         return instance;
     }
@@ -50,15 +54,15 @@ public class MainFrame extends JFrame implements ISubscriber {
         setSize(screenWidth / 2, screenHeight / 2);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setTitle("DraftRoom");
+        setTitle("DraftRoom Application");
 
-        MyMenuBar menu = new MyMenuBar();
+        menu = new MyMenuBar();
         setJMenuBar(menu);
 
-        MyToolBar toolBar = new MyToolBar();
+        toolBar = new MyToolBar();
         add(toolBar, BorderLayout.NORTH);
 
-        JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getRepository().getProjectExplorer());
+        JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
         JPanel desktop = new JPanel();
 
         JScrollPane scroll=new JScrollPane(projectExplorer);
