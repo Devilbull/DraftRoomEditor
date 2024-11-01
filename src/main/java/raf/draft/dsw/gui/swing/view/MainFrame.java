@@ -1,5 +1,7 @@
 package raf.draft.dsw.gui.swing.view;
 
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.controller.ActionManager;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
@@ -12,12 +14,14 @@ import javax.swing.JOptionPane;
 import javax.swing.*;
 import java.awt.*;
 
+@Getter
+@Setter
 public class MainFrame extends JFrame implements ISubscriber {
     //buduca polja za sve komponente view-a na glavnom prozoru
     private static MainFrame instance;
 
     private ActionManager actionManager;
-    private JMenuBar menuBar;
+    private JMenuBar menu;
     private JToolBar toolBar;
     private DraftTree draftTree;
 
@@ -26,12 +30,12 @@ public class MainFrame extends JFrame implements ISubscriber {
         actionManager = new ActionManager();
         draftTree = new DraftTreeImplementation();
 
-        initialize();
     }
 
     public static MainFrame getInstance(){
         if(instance == null){
             instance = new MainFrame();
+            instance.initialize();
         }
         return instance;
     }
@@ -52,8 +56,8 @@ public class MainFrame extends JFrame implements ISubscriber {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setTitle("DraftRoom Application");
 
-        menuBar = new MyMenuBar();
-        setJMenuBar(menuBar);
+        menu = new MyMenuBar();
+        setJMenuBar(menu);
 
         toolBar = new MyToolBar();
         add(toolBar, BorderLayout.NORTH);

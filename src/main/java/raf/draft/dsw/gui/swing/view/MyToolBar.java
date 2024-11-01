@@ -1,15 +1,16 @@
 package raf.draft.dsw.gui.swing.view;
 
-import raf.draft.dsw.gui.swing.controller.ExitAction;
-
 import javax.swing.*;
+import static raf.draft.dsw.gui.swing.controller.ActionType.*;
 
 public class MyToolBar extends JToolBar {
     public MyToolBar(){
         super(HORIZONTAL);
         setFloatable(false);
 
-        ExitAction ea = new ExitAction();
-        add(ea);
+        add(MainFrame.getInstance().getActionManager().getAction(EXIT));
+        add(MainFrame.getInstance().getActionManager().getAction(ABOUT_US));
+        add(MainFrame.getInstance().getActionManager().getAction(NEW_PROJECT_ACTION));
+
     }
 }
