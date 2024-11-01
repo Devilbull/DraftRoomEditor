@@ -1,15 +1,30 @@
 package raf.draft.dsw.core;
 
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.generator.MessageGenerator;
+import raf.draft.dsw.model.repository.DraftRoomRepository;
 
+@Setter
+@Getter
 public class ApplicationFramework {
     //buduca polja za model celog projekta
     private static ApplicationFramework instance;
     public MessageGenerator messageGenerator;
+    protected DraftRoomRepository draftRoomRepository;
+
+    public void run() {
+        MainFrame mainFrame = MainFrame.getInstance();
+        mainFrame.setVisible(true);
+
+        if (messageGenerator != null) {
+            messageGenerator.addSubscriber(mainFrame);
+        }
+    }
 
     private ApplicationFramework(){
-        initialize();
+
     }
 
     public static ApplicationFramework getInstance(){
@@ -19,19 +34,15 @@ public class ApplicationFramework {
         return instance;
     }
 
-    public void initialize(){
+    public void initialize(DraftRoomRepository draftRoomRepository){
 
         MessageGenerator messageGenerator = new MessageGenerator();
         this.messageGenerator = messageGenerator;
-
-        MainFrame mainFrame = MainFrame.getInstance();
-        mainFrame.setVisible(true);
+        this.draftRoomRepository = draftRoomRepository;
 
 //        LoggerFactory loggerFactory = new LoggerFactory();
 //        Logger consoleLogger = loggerFactory.createLogger("CONSOLELOGGER");
 //        Logger fileLogger = loggerFactory.createLogger("FILELOGGER");
-
-        messageGenerator.addSubscriber(mainFrame);
 
     }
 }
