@@ -15,14 +15,14 @@ public enum ActionType {
             return new AboutUsAction();
         }
     },
-    NEW_PROJECT_ACTION {
+    NEW_PROJECT {
         @Override
         public Action createAction() {
             return new NewProjectAction();
         }
     };
 
-    // Abstract method to create actions
+    // Абстрактный метод для создания действий
     public abstract Action createAction();
 }
 

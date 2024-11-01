@@ -8,4 +8,9 @@ public class Building extends DraftNodeComposite {
     public Building(String name, DraftNode parent) {
         super(name, parent);
     }
+
+    @Override
+    public void addChild(DraftNode node) {
+
+    }
 }
