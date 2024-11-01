@@ -1,12 +1,19 @@
 package raf.draft.dsw.core;
 
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.generator.MessageGenerator;
-
+import raf.draft.dsw.model.DraftRepositoryImpl;
+@Getter
+@Setter
 public class ApplicationFramework {
     //buduca polja za model celog projekta
     private static ApplicationFramework instance;
-    public MessageGenerator messageGenerator;
+    protected MessageGenerator messageGenerator;
+    protected DraftRepository repository;
+
+
 
     private ApplicationFramework(){
         initialize();
@@ -23,7 +30,7 @@ public class ApplicationFramework {
 
         MessageGenerator messageGenerator = new MessageGenerator();
         this.messageGenerator = messageGenerator;
-
+        repository = new DraftRepositoryImpl();
         MainFrame mainFrame = MainFrame.getInstance();
         mainFrame.setVisible(true);
 
