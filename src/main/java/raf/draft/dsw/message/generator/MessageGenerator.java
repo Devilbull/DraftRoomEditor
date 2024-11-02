@@ -24,6 +24,14 @@ public class MessageGenerator implements IPublisher {
             msg = new Message("Ime vec postoji.", (ErrorType) e);
             notifySubscribers(msg);
         }
+        if(e.equals(ErrorType.NODE_CANNOT_BE_ADDED)){
+            msg = new Message("Nije moguce dodati cvor.", (ErrorType) e);
+            notifySubscribers(msg);
+        }
+        if(e.equals(ErrorType.CANNOT_ADD_TO_ROOM)){
+            msg = new Message("Nije moguce dodati cvor na sobu.", (ErrorType) e);
+            notifySubscribers(msg);
+        }
 
     }
     @Override
