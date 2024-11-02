@@ -15,10 +15,10 @@ public enum ActionType {
             return new AboutUsAction();
         }
     },
-    NEW_PROJECT {
+    ADD_NODE {
         @Override
         public Action createAction() {
-            return new NewProjectAction();
+            return new AddNodeAction();
         }
     };
 
