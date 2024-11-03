@@ -36,7 +36,7 @@ public class MessageGenerator implements IPublisher {
     }
     @Override
     public void addSubscriber(ISubscriber subscriber) {
-        if(!subscribers.contains(subscriber) && subscriber != null && subscriber instanceof ISubscriber){
+        if(!subscribers.contains(subscriber) && subscriber != null){
             subscribers.add((ISubscriber) subscriber);
         }
     }

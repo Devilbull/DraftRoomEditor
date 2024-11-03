@@ -1,7 +1,9 @@
 package raf.draft.dsw.gui.swing.tree;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
+import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
@@ -55,5 +57,14 @@ public class DraftTreeImplementation implements DraftTree {
         if (parent instanceof ProjectExplorer)
             return  new Project("Project " +new Random().nextInt(100), parent);
         return null;
+    }
+
+    public void removeChild(DraftTreeItem child) {
+            if(child.getParent() == null){
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
+                return;
+        }
+
+
     }
 }

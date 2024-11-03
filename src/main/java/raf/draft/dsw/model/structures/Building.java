@@ -2,11 +2,16 @@ package raf.draft.dsw.model.structures;
 
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.message.ErrorType;
+import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.observer.IPublisher;
+import raf.draft.dsw.observer.ISubscriber;
 
-public class Building extends DraftNodeComposite {
+import java.util.ArrayList;
 
+public class Building extends DraftNodeComposite implements IPublisher {
+    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     public Building(String name, DraftNode parent) {
         super(name, parent);
     }
@@ -18,6 +23,23 @@ public class Building extends DraftNodeComposite {
         }
         else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
+        }
+    }
+
+    @Override
+    public void addSubscriber(ISubscriber subscriber) {
+            subscribers.add(subscriber);
+    }
+
+    @Override
+    public void removeSubscriber(ISubscriber subscriber) {
+            subscribers.remove(subscriber);
+    }
+
+    @Override
+    public void notifySubscribers(Message message) {
+        for(ISubscriber subscriber : subscribers){
+            subscriber.update(message);
         }
     }
 }
