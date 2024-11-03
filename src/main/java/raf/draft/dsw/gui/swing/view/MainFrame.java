@@ -24,6 +24,7 @@ public class MainFrame extends JFrame implements ISubscriber {
     private JMenuBar menu;
     private JToolBar toolBar;
     private DraftTree draftTree;
+    private boolean buldingOrRoom;
 
     private MainFrame(){
 

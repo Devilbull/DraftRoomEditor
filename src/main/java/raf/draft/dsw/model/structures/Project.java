@@ -20,7 +20,7 @@ public class Project extends DraftNodeComposite {
     @Override
     public void addChild(DraftNode node) {
         if(node instanceof Building || node instanceof Room){
-            addChild(node);
+            getChildDraftNodes().add(node);
         }
         else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);

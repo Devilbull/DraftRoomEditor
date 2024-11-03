@@ -1,5 +1,7 @@
 package raf.draft.dsw.model.structures;
 
+import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
@@ -11,6 +13,11 @@ public class Building extends DraftNodeComposite {
 
     @Override
     public void addChild(DraftNode node) {
-
+        if(node instanceof Room){
+            getChildDraftNodes().add(node);
+        }
+        else{
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
+        }
     }
 }
