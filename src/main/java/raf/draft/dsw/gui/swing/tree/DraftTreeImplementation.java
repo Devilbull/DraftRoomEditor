@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.tree;
 
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
+import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Project;
@@ -31,8 +32,15 @@ public class DraftTreeImplementation implements DraftTree {
         if (!(parent.getDraftNode() instanceof DraftNodeComposite))
             return;
 
-        DraftNode child = createChild(parent.getDraftNode());
-        parent.add(new DraftTreeItem(child));
+        DraftNode child = DraftFactoryUtil.getDraftNodeFactory((DraftNodeComposite) parent.getDraftNode()).
+                createChild((DraftNodeComposite)parent.getDraftNode());
+        DraftTreeItem draftTreeItem = new DraftTreeItem(child);
+
+        parent.add(draftTreeItem);
+
+
+
+
         ((DraftNodeComposite) parent.getDraftNode()).addChild(child);
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);

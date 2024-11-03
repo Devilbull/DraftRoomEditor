@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.controller;
 
+import com.sun.tools.javac.Main;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
@@ -40,15 +41,15 @@ public class AddNodeAction extends AbstractRoomAction{
             JButton bulidingOp = new JButton("Building");
             JButton roomOp = new JButton("Room");
 
-            final boolean[] bOption = new boolean[1];
+
 
             bulidingOp.addActionListener(actionEvent -> {
-                bOption[0] = false;
+                MainFrame.getInstance().setBuldingOrRoom(false);
                 dialog.dispose();
             });
 
             roomOp.addActionListener(actionEvent -> {
-                    bOption[0] = true;
+                MainFrame.getInstance().setBuldingOrRoom(true);
                     dialog.dispose();
 
             });
@@ -66,19 +67,14 @@ public class AddNodeAction extends AbstractRoomAction{
             dialog.setSize(300, 100);
             dialog.setVisible(true);
 
-            if(bOption[0]){
-                Building building = new Building("",selected.getDraftNode());
-                ApplicationFramework.getInstance().getDraftRoomRepository().addChild(
-                        (DraftNodeComposite) selected.getDraftNode(), building
-                );
-            }else {
-                Room room = new Room("",selected.getDraftNode());
-                ApplicationFramework.getInstance().getDraftRoomRepository().addChild(
-                        (DraftNodeComposite) selected.getDraftNode(), room
-                );
-            }
+            MainFrame.getInstance().getDraftTree().addChild(selected);
 
-        }else{
+
+        }else if(selected.getDraftNode() instanceof Building){
+            MainFrame.getInstance().setBuldingOrRoom(true);
+            MainFrame.getInstance().getDraftTree().addChild(selected);
+        }
+        else {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.CANNOT_ADD_TO_ROOM);
         }
 
