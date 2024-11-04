@@ -7,12 +7,11 @@ import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
-import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
-import java.util.Random;
+import javax.swing.tree.TreeNode;
 
 public class DraftTreeImplementation implements DraftTree {
 
@@ -55,12 +54,28 @@ public class DraftTreeImplementation implements DraftTree {
         return (DraftTreeItem) treeView.getLastSelectedPathComponent();
     }
 
-    public void removeChild(DraftTreeItem child) {
-            if(child.getParent() == null){
-                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
-                return;
+    @Override
+    public void removeNode(DraftTreeItem node) {
+        TreeNode parent = node.getParent();
+
+        if (parent == null) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
+            return;
         }
 
+        if (parent instanceof DraftTreeItem) {
+            /* Removing from tree */
+            DraftTreeItem parentItem = (DraftTreeItem) parent;
+            parentItem.remove(node);
 
+            /* Removing from model */
+            DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
+            parentNode.removeChild(node.getDraftNode());
+
+            treeModel.reload(parentItem);
+            SwingUtilities.updateComponentTreeUI(treeView);
+        } else {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
+        }
     }
 }

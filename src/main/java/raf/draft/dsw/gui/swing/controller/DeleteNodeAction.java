@@ -1,9 +1,10 @@
 package raf.draft.dsw.gui.swing.controller;
 
-import com.sun.tools.javac.Main;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.message.ErrorType;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -21,10 +22,12 @@ public class DeleteNodeAction extends AbstractRoomAction{
     @Override
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
+
         if(selected == null){
-            JOptionPane.showMessageDialog(MainFrame.getInstance(),"Nothing is selected","Error",JOptionPane.ERROR_MESSAGE);
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NOTHING_SELECTED);
             return;
         }
-        ((DraftTreeImplementation) MainFrame.getInstance().getDraftTree()).removeChild(selected);
+
+        (MainFrame.getInstance().getDraftTree()).removeNode(selected);
     }
 }

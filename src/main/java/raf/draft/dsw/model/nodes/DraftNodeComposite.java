@@ -25,6 +25,17 @@ public abstract class DraftNodeComposite extends DraftNode {
     public abstract void addChild(DraftNode node);
 
     public void removeChild(DraftNode node) {
+        // Check if the node is composite, meaning it can have child nodes
+        if (node instanceof DraftNodeComposite) {
+            DraftNodeComposite compositeNode = (DraftNodeComposite) node;
+
+            // Create a copy of the child nodes list to avoid ConcurrentModificationException
+            for (DraftNode child : new ArrayList<>(compositeNode.getChildDraftNodes())) {
+                compositeNode.removeChild(child);  // Recursive call to delete child nodes
+            }
+        }
+
+        // Remove the node itself from the parent's child list
         childDraftNodes.remove(node);
     }
 

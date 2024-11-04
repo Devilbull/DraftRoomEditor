@@ -32,6 +32,10 @@ public class MessageGenerator implements IPublisher {
             msg = new Message("Nije moguce dodati cvor na sobu.", (ErrorType) e);
             notifySubscribers(msg);
         }
+        if(e.equals(ErrorType.NOTHING_SELECTED)){
+            msg = new Message("Nothing is selected.", (ErrorType) e);
+            notifySubscribers(msg);
+        }
 
     }
     @Override
