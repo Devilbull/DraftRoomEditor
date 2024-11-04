@@ -29,12 +29,13 @@ public class AddNodeAction extends AbstractRoomAction{
     public void actionPerformed(ActionEvent e) {
 
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
-        DraftNode node = selected.getDraftNode();
 
         if(selected == null){
-            JOptionPane.showMessageDialog(MainFrame.getInstance(),"Nothing is selected","Error",JOptionPane.ERROR_MESSAGE);
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NOTHING_SELECTED);
             return;
         }
+
+        DraftNode node = selected.getDraftNode();
 
         if (node instanceof ProjectExplorer) {
             addChildToTree(selected);

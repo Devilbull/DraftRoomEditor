@@ -56,9 +56,9 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
     public void removeChild(DraftTreeItem child) {
-            if(child.getParent() == null){
-                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
-                return;
+        if(child.getParent() == null){
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
+            return;
         }
 
 
