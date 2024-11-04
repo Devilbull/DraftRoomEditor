@@ -36,16 +36,16 @@ public class DraftTreeImplementation implements DraftTree {
             return;
         }
 
-        DraftNode child = DraftFactoryUtil.getDraftNodeFactory((DraftNodeComposite) parent.getDraftNode()).
-                createChild((DraftNodeComposite)parent.getDraftNode());
-        DraftTreeItem draftTreeItem = new DraftTreeItem(child);
+        DraftNodeComposite parentNode = (DraftNodeComposite) parent.getDraftNode();
+        DraftNode child = DraftFactoryUtil
+                        .getDraftNodeFactory(parentNode)
+                        .createChild(parentNode);
 
+        DraftTreeItem draftTreeItem = new DraftTreeItem(child);
         parent.add(draftTreeItem);
 
+        parentNode.addChild(child);
 
-
-
-        ((DraftNodeComposite) parent.getDraftNode()).addChild(child);
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
@@ -53,12 +53,6 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public DraftTreeItem getSelectedNode() {
         return (DraftTreeItem) treeView.getLastSelectedPathComponent();
-    }
-
-    private DraftNode createChild(DraftNode parent) {
-        if (parent instanceof ProjectExplorer)
-            return  new Project("Project " +new Random().nextInt(100), parent);
-        return null;
     }
 
     public void removeChild(DraftTreeItem child) {

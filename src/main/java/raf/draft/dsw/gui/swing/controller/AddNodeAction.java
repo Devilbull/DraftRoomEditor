@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.controller;
 
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.core.DraftNodeContext;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
@@ -14,6 +15,7 @@ import java.awt.event.KeyEvent;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AddNodeAction extends AbstractRoomAction{
+
     public AddNodeAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_N, ActionEvent.CTRL_MASK));
@@ -26,13 +28,16 @@ public class AddNodeAction extends AbstractRoomAction{
     public void actionPerformed(ActionEvent e) {
 
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
+
         if(selected == null){
             JOptionPane.showMessageDialog(MainFrame.getInstance(),"Nothing is selected","Error",JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if(selected.getDraftNode() instanceof ProjectExplorer){
+
+        if (selected.getDraftNode() instanceof ProjectExplorer) {
             MainFrame.getInstance().getDraftTree().addChild(selected);
-        }else if(selected.getDraftNode() instanceof Project){
+
+        } else if(selected.getDraftNode() instanceof Project){
             JDialog dialog = new JDialog(MainFrame.getInstance(), "Would you like to add a Building or Room?", true);
             JButton bulidingOp = new JButton("Building");
             JButton roomOp = new JButton("Room");
@@ -40,16 +45,15 @@ public class AddNodeAction extends AbstractRoomAction{
 
 
             bulidingOp.addActionListener(actionEvent -> {
-                MainFrame.getInstance().setBuldingOrRoom(false);
+                DraftNodeContext.getInstance().setRoom(false);
                 clicked.set(true);
                 dialog.dispose();
             });
 
             roomOp.addActionListener(actionEvent -> {
-                MainFrame.getInstance().setBuldingOrRoom(true);
+                DraftNodeContext.getInstance().setRoom(true);
                 clicked.set(true);
-                    dialog.dispose();
-
+                dialog.dispose();
             });
 
 
@@ -68,12 +72,11 @@ public class AddNodeAction extends AbstractRoomAction{
                 return;
             MainFrame.getInstance().getDraftTree().addChild(selected);
 
-
-        }else if(selected.getDraftNode() instanceof Building){
-            MainFrame.getInstance().setBuldingOrRoom(true);
+        } else if(selected.getDraftNode() instanceof Building){
+            DraftNodeContext.getInstance().setRoom(true);
             MainFrame.getInstance().getDraftTree().addChild(selected);
-        }
-        else {
+
+        } else {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.CANNOT_ADD_TO_ROOM);
         }
 
