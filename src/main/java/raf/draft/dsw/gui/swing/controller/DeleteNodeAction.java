@@ -8,13 +8,14 @@ import raf.draft.dsw.message.ErrorType;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 
 public class DeleteNodeAction extends AbstractRoomAction{
 
     public DeleteNodeAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
-                KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+                KeyEvent.VK_D, InputEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/bin.png",30,30));
         putValue(NAME, "Delete node");
         putValue(SHORT_DESCRIPTION, "Delete nodes in tree project");

@@ -12,6 +12,7 @@ public class MyToolBar extends JToolBar {
         //add(MainFrame.getInstance().getActionManager().getAction(ABOUT_US));
         add(MainFrame.getInstance().getActionManager().getAction(ADD_NODE));
         add(MainFrame.getInstance().getActionManager().getAction(DELETE_NODE));
+        add(MainFrame.getInstance().getActionManager().getAction(CHANGE_NODE));
 
     }
 }
