@@ -78,4 +78,11 @@ public class DraftTreeImplementation implements DraftTree {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
         }
     }
+
+    @Override
+    public void renameNode(DraftTreeItem node) {
+        node.setName(""); // inside "" some new name from Action in controller
+
+        // here reload tree if necessary
+    }
 }
