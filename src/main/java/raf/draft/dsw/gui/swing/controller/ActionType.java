@@ -26,6 +26,12 @@ public enum ActionType {
         public Action createAction() {
             return new DeleteNodeAction();
         }
+    },
+    CHANGE_NODE{
+        @Override
+        public Action createAction() {
+            return new ChangeNodeAction();
+        }
     };
 
     // Абстрактный метод для создания действий

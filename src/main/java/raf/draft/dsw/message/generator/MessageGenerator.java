@@ -13,27 +13,31 @@ public class MessageGenerator implements IPublisher {
     //Add more message
     public void generateMessage(Enum e){
         if(e.equals(ErrorType.NAME_CANNOT_BE_EMPTY)){
-            msg = new Message("Ime ne sme biti prazno.", (ErrorType) e);
+            msg = new Message("Name cannot be empty!", (ErrorType) e);
             notifySubscribers(msg);
         }
         if(e.equals(ErrorType.NODE_CANNOT_BE_DELETED)){
-            msg = new Message("ProjectExplorer ne može biti obrisan.", (ErrorType) e);
+            msg = new Message("ProjectExplorer cannot be deleted!", (ErrorType) e);
             notifySubscribers(msg);
         }
         if(e.equals(ErrorType.NAME_EXISTS)){
-            msg = new Message("Ime vec postoji.", (ErrorType) e);
+            msg = new Message("Name already exist!", (ErrorType) e);
             notifySubscribers(msg);
         }
         if(e.equals(ErrorType.NODE_CANNOT_BE_ADDED)){
-            msg = new Message("Nije moguce dodati cvor.", (ErrorType) e);
+            msg = new Message("Node not able to be added!", (ErrorType) e);
             notifySubscribers(msg);
         }
         if(e.equals(ErrorType.CANNOT_ADD_TO_ROOM)){
-            msg = new Message("Nije moguce dodati cvor na sobu.", (ErrorType) e);
+            msg = new Message("Not possible to add node to room!", (ErrorType) e);
             notifySubscribers(msg);
         }
         if(e.equals(ErrorType.NOTHING_SELECTED)){
-            msg = new Message("Nothing is selected.", (ErrorType) e);
+            msg = new Message("Nothing is selected!", (ErrorType) e);
+            notifySubscribers(msg);
+        }
+        if(e.equals(ErrorType.CANNOT_EDIT_AUTHOR)){
+            msg = new Message("Not possible to edit author!", (ErrorType) e);
             notifySubscribers(msg);
         }
 
