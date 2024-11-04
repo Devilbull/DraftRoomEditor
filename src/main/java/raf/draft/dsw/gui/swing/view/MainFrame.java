@@ -44,7 +44,7 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     @Override
     public void update(Message message) {
-        JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, message.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void initialize(){

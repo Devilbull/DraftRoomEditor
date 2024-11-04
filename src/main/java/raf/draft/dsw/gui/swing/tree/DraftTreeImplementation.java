@@ -31,8 +31,10 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public void addChild(DraftTreeItem parent) {
 
-        if (!(parent.getDraftNode() instanceof DraftNodeComposite))
+        if (!(parent.getDraftNode() instanceof DraftNodeComposite)) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
             return;
+        }
 
         DraftNode child = DraftFactoryUtil.getDraftNodeFactory((DraftNodeComposite) parent.getDraftNode()).
                 createChild((DraftNodeComposite)parent.getDraftNode());
