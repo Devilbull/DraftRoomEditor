@@ -22,10 +22,12 @@ public class DeleteNodeAction extends AbstractRoomAction{
     @Override
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
+
         if(selected == null){
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NOTHING_SELECTED);
             return;
         }
-        ((DraftTreeImplementation) MainFrame.getInstance().getDraftTree()).removeChild(selected);
+
+        (MainFrame.getInstance().getDraftTree()).removeNode(selected);
     }
 }

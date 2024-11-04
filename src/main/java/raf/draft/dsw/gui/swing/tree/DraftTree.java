@@ -8,6 +8,7 @@ public interface DraftTree {
 
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
     void addChild(DraftTreeItem parent);
+    void removeNode(DraftTreeItem node);
     DraftTreeItem getSelectedNode();
 
 }
