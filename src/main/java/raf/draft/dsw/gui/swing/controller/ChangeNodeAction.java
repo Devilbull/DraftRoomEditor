@@ -54,7 +54,6 @@ public class ChangeNodeAction extends AbstractRoomAction {
             dialog.add(saveButton);
             dialog.add(cancelButton);
 
-
             saveButton.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     project.setName(nameField.getText());
