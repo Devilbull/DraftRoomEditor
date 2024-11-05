@@ -7,6 +7,7 @@ import raf.draft.dsw.gui.swing.controller.ActionManager;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.view.mainViews.ProjectView;
+import raf.draft.dsw.gui.swing.view.mainViews.TabbedPaneView;
 import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.observer.ISubscriber;
 
@@ -27,6 +28,7 @@ public class MainFrame extends JFrame implements ISubscriber {
     private DraftTree draftTree;
 
     private ProjectView desktop;
+
 
     private MainFrame(){
 
@@ -66,7 +68,9 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
 
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
-         desktop = new ProjectView();
+
+
+        desktop = new ProjectView();
 
         JScrollPane scroll=new JScrollPane(projectExplorer);
         scroll.setMinimumSize(new Dimension(200,150));
