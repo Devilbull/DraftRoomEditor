@@ -3,6 +3,8 @@ package raf.draft.dsw.core;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.logger.Logger;
+import raf.draft.dsw.logger.LoggerFactory;
 import raf.draft.dsw.message.generator.MessageGenerator;
 import raf.draft.dsw.model.repository.DraftRoomRepository;
 
@@ -40,9 +42,12 @@ public class ApplicationFramework {
         this.messageGenerator = messageGenerator;
         this.draftRoomRepository = draftRoomRepository;
 
-//        LoggerFactory loggerFactory = new LoggerFactory();
-//        Logger consoleLogger = loggerFactory.createLogger("CONSOLELOGGER");
-//        Logger fileLogger = loggerFactory.createLogger("FILELOGGER");
+        LoggerFactory loggerFactory = new LoggerFactory();
+        Logger consoleLogger = loggerFactory.createLogger("CONSOLELOGGER");
+        Logger fileLogger = loggerFactory.createLogger("FILELOGGER");
+
+        messageGenerator.addSubscriber(consoleLogger);
+        messageGenerator.addSubscriber(fileLogger);
 
     }
 }

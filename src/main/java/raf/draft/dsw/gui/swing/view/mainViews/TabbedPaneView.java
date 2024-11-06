@@ -8,7 +8,11 @@ import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
 
 public class TabbedPaneView extends JTabbedPane {
     @Setter
@@ -16,6 +20,7 @@ public class TabbedPaneView extends JTabbedPane {
     private Project project;
     private String author;
     private ArrayList<RoomView> rooms = new ArrayList<>();
+    private Map<Building, Color> buildingColors = new HashMap<>();
 
     public TabbedPaneView(){
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
@@ -40,23 +45,41 @@ public class TabbedPaneView extends JTabbedPane {
 
     private void addTabs() {
         for(RoomView tabElement : rooms){
-            addTab(tabElement.getName(),tabElement);
+            addTab(null ,tabElement);
+
+            JLabel tabLabel = new JLabel(tabElement.getName());
+            tabLabel.setOpaque(true);
+            tabLabel.setBackground(buildingColors.get(tabElement.getRoom().getParent()));
+
+            setTabComponentAt(getTabCount() - 1, tabLabel);
         }
     }
 
     private void loadRooms() {
+
         for(DraftNode d : project.getChildDraftNodes()){
             if(d instanceof Room){
                rooms.add( new RoomView((Room)d));
             }else if(d instanceof Building){
                 Building building = (Building)d;
+
+                buildingColors.putIfAbsent(building, generateRandomColor());
+
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
-                        rooms.add( new RoomView((Room)dt));
+                        RoomView roomView = new RoomView((Room)dt);
+//                        roomView.setBackground(buildingColors.get(building));
+
+                        rooms.add(roomView);
                     }
                 }
             }
         }
+    }
+
+    private Color generateRandomColor() {
+        Random random = new Random();
+        return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     }
 
 }
