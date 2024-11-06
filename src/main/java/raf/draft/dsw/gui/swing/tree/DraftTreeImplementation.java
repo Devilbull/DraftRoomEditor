@@ -8,6 +8,7 @@ import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.ProjectExplorer;
+import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
@@ -24,6 +25,9 @@ public class DraftTreeImplementation implements DraftTree {
         DraftTreeItem root = new DraftTreeItem(projectExplorer);
         treeModel = new DefaultTreeModel(root);
         treeView = new DraftTreeView(treeModel);
+
+        treeView.addMouseListener(new TreeMouseListener(treeView));
+
         return treeView;
     }
 
