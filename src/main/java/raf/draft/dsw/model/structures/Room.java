@@ -8,7 +8,7 @@ import raf.draft.dsw.observer.ISubscriber;
 
 import java.util.ArrayList;
 
-public class Room extends DraftNodeLeaf implements IPublisher {
+public class Room extends DraftNode implements IPublisher {
     private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     public Room(String name, DraftNode parent) { super(name, parent); }
     @Override

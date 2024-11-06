@@ -10,9 +10,9 @@ import raf.draft.dsw.message.ErrorType;
 
 public class Message {
     private String message;
-    private ErrorType type;
+    private Enum type;
 
-    public Message(String message, ErrorType type) {
+    public Message(String message, Enum type) {
         this.message = message;
         this.type = type;
     }

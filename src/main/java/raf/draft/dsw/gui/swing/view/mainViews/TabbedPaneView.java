@@ -19,6 +19,7 @@ public class TabbedPaneView extends JTabbedPane {
     @Getter
     private Project project;
     private String author;
+    @Getter
     private ArrayList<RoomView> rooms = new ArrayList<>();
     private Map<Building, Color> buildingColors = new HashMap<>();
 
@@ -59,7 +60,7 @@ public class TabbedPaneView extends JTabbedPane {
 
         for(DraftNode d : project.getChildDraftNodes()){
             if(d instanceof Room){
-               rooms.add( new RoomView((Room)d));
+               rooms.add( new RoomView((Room)d,this));
             }else if(d instanceof Building){
                 Building building = (Building)d;
 
@@ -67,7 +68,7 @@ public class TabbedPaneView extends JTabbedPane {
 
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
-                        RoomView roomView = new RoomView((Room)dt);
+                        RoomView roomView = new RoomView((Room)dt,this);
 //                        roomView.setBackground(buildingColors.get(building));
 
                         rooms.add(roomView);
@@ -81,5 +82,18 @@ public class TabbedPaneView extends JTabbedPane {
         Random random = new Random();
         return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     }
+
+    public void removeRoom(DraftNode draftNode){
+        for(RoomView tabElement : rooms){
+            if(tabElement.getRoom().equals(draftNode)){
+                remove(tabElement);
+                revalidate();
+                return;
+            }
+        }
+    }
+
+
+
 
 }
