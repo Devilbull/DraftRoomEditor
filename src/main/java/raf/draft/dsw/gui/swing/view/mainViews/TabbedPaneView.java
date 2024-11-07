@@ -27,13 +27,12 @@ public class TabbedPaneView extends JTabbedPane {
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
     }
 
-    public void loadProject(Project project){
+    public void loadProject(Project project) {
         clear();
         this.project = project;
         loadRooms();
         addTabs();
         revalidate();
-        
     }
 
     public void clear() {
@@ -69,7 +68,6 @@ public class TabbedPaneView extends JTabbedPane {
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
                         RoomView roomView = new RoomView((Room)dt,this);
-//                        roomView.setBackground(buildingColors.get(building));
 
                         rooms.add(roomView);
                     }
@@ -92,8 +90,5 @@ public class TabbedPaneView extends JTabbedPane {
             }
         }
     }
-
-
-
 
 }

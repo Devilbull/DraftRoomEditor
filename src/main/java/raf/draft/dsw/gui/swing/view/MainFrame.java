@@ -18,7 +18,7 @@ import java.awt.*;
 
 @Getter
 @Setter
-public class MainFrame extends JFrame implements ISubscriber {
+public class MainFrame extends JFrame implements ISubscriber<Message> {
     //buduca polja za sve komponente view-a na glavnom prozoru
     private static MainFrame instance;
 

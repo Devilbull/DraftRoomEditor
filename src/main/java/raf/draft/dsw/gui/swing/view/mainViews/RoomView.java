@@ -3,13 +3,12 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.message.ChangeType;
-import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
 
-public class RoomView extends JPanel implements ISubscriber {
+public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
     private Room room;
     @Getter
@@ -24,23 +23,21 @@ public class RoomView extends JPanel implements ISubscriber {
         room.addSubscriber(this);
     }
 
-
     @Override
-    public void update(Message message) {
+    public void update(Room room) {
         System.out.println("Usao");
-        if (message.getType().equals(ChangeType.RENAME)) {
-            for(RoomView tabElement : tabbedPane.getRooms()){
-                System.out.println("Usao");
-                if(tabElement.getRoom().equals(this)){
-                   tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
-                   this.setName(message.getMessage());
-                   tabbedPane.revalidate();
-                    return;
-                }
-            }
+
+        for(RoomView tabElement : tabbedPane.getRooms()) {
+            System.out.println("Usao");
+
+            if(tabElement.getRoom().equals(room)){
+//               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
+               this.setName(room.getName());
+               tabbedPane.revalidate();
+               return;
 
             }
-
+        }
 
     }
 }

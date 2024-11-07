@@ -10,8 +10,9 @@ import raf.draft.dsw.observer.ISubscriber;
 
 import java.util.ArrayList;
 
-public class Building extends DraftNodeComposite implements IPublisher {
-    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
+public class Building extends DraftNodeComposite {
+//    public class Building extends DraftNodeComposite implements IPublisher<raf.draft.dsw.model.structures.Building> {
+//    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     public Building(String name, DraftNode parent) {
         super(name, parent);
     }
@@ -26,20 +27,43 @@ public class Building extends DraftNodeComposite implements IPublisher {
         }
     }
 
-    @Override
-    public void addSubscriber(ISubscriber subscriber) {
-            subscribers.add(subscriber);
-    }
+//    @Override
+//    public void addSubscriber(ISubscriber<Building> subscriber) {
+//        if(!subscribers.contains(subscriber) && subscriber != null){
+//            subscribers.add((ISubscriber<Building>) subscriber);
+//        }
+//    }
+//
+//    @Override
+//    public void removeSubscriber(ISubscriber<Building> subscriber) {
+//        if(subscribers.contains(subscriber) && subscriber != null)
+//            subscribers.remove(subscriber);
+//    }
+//
+//    @Override
+//    public void notifySubscribers(Building building) {
+//        for (ISubscriber<Building> subscriber : this.subscribers) {
+//            subscriber.update(building);
+//        }
+//    }
 
+    /**
+     * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
+     * and don't implement Observer pattern for Building
+     */
     @Override
-    public void removeSubscriber(ISubscriber subscriber) {
-            subscribers.remove(subscriber);
-    }
+    public <Building> void reloadDraftNode(Building draftNode) {
+//        notifySubscribers((raf.draft.dsw.model.structures.Building) node);
 
-    @Override
-    public void notifySubscribers(Message message) {
-        for(ISubscriber subscriber : subscribers){
-            subscriber.update(message);
+        if (draftNode instanceof DraftNode) {
+            DraftNode parentNode = ((DraftNode) draftNode).getParent();
+
+            if (parentNode instanceof raf.draft.dsw.model.structures.Project) {
+                ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.UPDATE, (raf.draft.dsw.model.structures.Project) parentNode);
+                ((raf.draft.dsw.model.structures.Project) parentNode).reloadDraftNode(projectEvent);
+            }
         }
+
+
     }
 }
