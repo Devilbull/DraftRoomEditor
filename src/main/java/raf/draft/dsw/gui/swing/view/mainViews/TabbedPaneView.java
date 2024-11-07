@@ -27,13 +27,12 @@ public class TabbedPaneView extends JTabbedPane {
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
     }
 
-    public void loadProject(Project project){
+    public void loadProject(Project project) {
         clear();
         this.project = project;
         loadRooms();
         addTabs();
         revalidate();
-        
     }
 
     public void clear() {
@@ -91,8 +90,5 @@ public class TabbedPaneView extends JTabbedPane {
             }
         }
     }
-
-
-
 
 }

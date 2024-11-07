@@ -23,25 +23,21 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         room.addSubscriber(this);
     }
 
-
     @Override
     public void update(Room room) {
         System.out.println("Usao");
 
-//        if (message.getType().equals(ChangeType.RENAME)) {
-//
-//            for(RoomView tabElement : tabbedPane.getRooms()) {
-//                System.out.println("Usao");
-//
-//                if(tabElement.getRoom().equals(this)){
-//                   tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
-//                   this.setName(message.getMessage());
-//                   tabbedPane.revalidate();
-//                   return;
-//
-//                }
-//            }
-//
-//        }
+        for(RoomView tabElement : tabbedPane.getRooms()) {
+            System.out.println("Usao");
+
+            if(tabElement.getRoom().equals(room)){
+//               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
+               this.setName(room.getName());
+               tabbedPane.revalidate();
+               return;
+
+            }
+        }
+
     }
 }

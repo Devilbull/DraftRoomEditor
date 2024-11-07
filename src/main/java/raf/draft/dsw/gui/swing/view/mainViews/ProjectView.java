@@ -1,12 +1,12 @@
 package raf.draft.dsw.gui.swing.view.mainViews;
 
-import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.model.structures.Project;
+import raf.draft.dsw.model.structures.ProjectEvent;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
 
-public class ProjectView extends JPanel implements ISubscriber<Project> {
+public class ProjectView extends JPanel implements ISubscriber<ProjectEvent> {
     private TabbedPaneView tabbedPane;
 
     public ProjectView() {
@@ -27,7 +27,12 @@ public class ProjectView extends JPanel implements ISubscriber<Project> {
     }
 
     @Override
-    public void update(Project project) {
-        revalidate();
+    public void update(ProjectEvent projectEvent) {
+        if (projectEvent.getEventType() == ProjectEvent.EventType.UPDATE) {
+            setupView(projectEvent.getProject());
+        } else if (projectEvent.getEventType() == ProjectEvent.EventType.CLEAR) {
+            totalClear();
+        }
+
     }
 }

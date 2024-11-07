@@ -7,6 +7,7 @@ import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
 
@@ -49,6 +50,9 @@ public class DraftTreeImplementation implements DraftTree {
 
         parentNode.addChild(child);
 
+        /* Reload component in model */
+        parentNode.reloadDraftNode(parentNode);
+
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
@@ -75,6 +79,16 @@ public class DraftTreeImplementation implements DraftTree {
             /* Removing from model */
             DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
             parentNode.removeChild(node.getDraftNode());
+
+            /* Reload component in model */
+            /**
+             * If suddenly the object being deleted is the Project itself, then we pass it to ProjectExplorer
+             */
+            if (node.getDraftNode() instanceof Project) {
+                parentNode.reloadDraftNode(node.getDraftNode());
+            } else {
+                parentNode.reloadDraftNode(parentNode);
+            }
 
             treeModel.reload(parentItem);
             SwingUtilities.updateComponentTreeUI(treeView);

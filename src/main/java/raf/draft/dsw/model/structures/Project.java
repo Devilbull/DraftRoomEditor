@@ -15,7 +15,7 @@ import java.awt.*;
 import java.util.ArrayList;
 
 
-public class Project extends DraftNodeComposite implements IPublisher<Project> {
+public class Project extends DraftNodeComposite implements IPublisher<ProjectEvent> {
     public String name;
     @Setter
     @Getter
@@ -41,22 +41,29 @@ public class Project extends DraftNodeComposite implements IPublisher<Project> {
     }
 
     @Override
-    public void addSubscriber(ISubscriber<Project> subscriber) {
+    public void addSubscriber(ISubscriber<ProjectEvent> subscriber) {
         if(!subscribers.contains(subscriber) && subscriber != null){
-            subscribers.add((ISubscriber<Project>) subscriber);
+            subscribers.add((ISubscriber<ProjectEvent>) subscriber);
         }
     }
 
     @Override
-    public void removeSubscriber(ISubscriber<Project> subscriber) {
+    public void removeSubscriber(ISubscriber<ProjectEvent> subscriber) {
         if(subscribers.contains(subscriber) && subscriber != null)
             subscribers.remove(subscriber);
     }
 
     @Override
-    public void notifySubscribers(Project project) {
-        for (ISubscriber<Project> subscriber : this.subscribers) {
-            subscriber.update(project);
+    public void notifySubscribers(ProjectEvent projectEvent) {
+        for (ISubscriber<ProjectEvent> subscriber : this.subscribers) {
+            subscriber.update(projectEvent);
+        }
+    }
+
+    @Override
+    public <T> void reloadDraftNode(T projectEvent) {
+        if (projectEvent instanceof ProjectEvent) {
+            notifySubscribers((raf.draft.dsw.model.structures.ProjectEvent) projectEvent);
         }
     }
 }
