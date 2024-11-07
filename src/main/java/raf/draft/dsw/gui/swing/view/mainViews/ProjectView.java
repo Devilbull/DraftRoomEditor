@@ -8,21 +8,26 @@ import javax.swing.*;
 
 public class ProjectView extends JPanel implements ISubscriber<ProjectEvent> {
     private TabbedPaneView tabbedPane;
+    private HeadlineView headlineView;
 
     public ProjectView() {
         tabbedPane = new TabbedPaneView();
+        headlineView = new HeadlineView();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         add(tabbedPane);
+        add(headlineView);
     }
 
     public void setupView(Project project) {
         tabbedPane.loadProject(project);
+        headlineView.setupHeadlineView(project.getName(),project.getAuthor());
         tabbedPane.getProject().addSubscriber(this);
         revalidate();
     }
 
     public void totalClear() {
         tabbedPane.clear();
+        headlineView.clear();
         revalidate();
     }
 

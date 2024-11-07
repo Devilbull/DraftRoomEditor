@@ -68,7 +68,6 @@ public class TabbedPaneView extends JTabbedPane {
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
                         RoomView roomView = new RoomView((Room)dt,this);
-
                         rooms.add(roomView);
                     }
                 }
