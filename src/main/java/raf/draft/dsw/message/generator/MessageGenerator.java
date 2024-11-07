@@ -6,8 +6,8 @@ import raf.draft.dsw.observer.ISubscriber;
 
 import java.util.ArrayList;
 
-public class MessageGenerator implements IPublisher {
-    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
+public class MessageGenerator implements IPublisher<Message> {
+    private final ArrayList<ISubscriber<Message>> subscribers = new ArrayList<>();
     private Message msg;
 
     //Add more message
@@ -43,14 +43,14 @@ public class MessageGenerator implements IPublisher {
 
     }
     @Override
-    public void addSubscriber(ISubscriber subscriber) {
+    public void addSubscriber(ISubscriber<Message> subscriber) {
         if(!subscribers.contains(subscriber) && subscriber != null){
-            subscribers.add((ISubscriber) subscriber);
+            subscribers.add((ISubscriber<Message>) subscriber);
         }
     }
 
     @Override
-    public void removeSubscriber(ISubscriber subscriber) {
+    public void removeSubscriber(ISubscriber<Message> subscriber) {
         if(subscribers.contains(subscriber) && subscriber != null)
             subscribers.remove(subscriber);
 
@@ -58,7 +58,7 @@ public class MessageGenerator implements IPublisher {
 
     @Override
     public void notifySubscribers(Message message) {
-        for(ISubscriber subscriber : subscribers){
+        for(ISubscriber<Message> subscriber : subscribers){
             subscriber.update(message);
         }
     }

@@ -8,23 +8,23 @@ import raf.draft.dsw.observer.ISubscriber;
 
 import java.util.ArrayList;
 
-public class Room extends DraftNode implements IPublisher {
-    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
+public class Room extends DraftNode implements IPublisher<Room> {
+    private final ArrayList<ISubscriber<Room>> subscribers = new ArrayList<>();
     public Room(String name, DraftNode parent) { super(name, parent); }
     @Override
-    public void addSubscriber(ISubscriber subscriber) {
+    public void addSubscriber(ISubscriber<Room> subscriber) {
         subscribers.add(subscriber);
     }
 
     @Override
-    public void removeSubscriber(ISubscriber subscriber) {
+    public void removeSubscriber(ISubscriber<Room> subscriber) {
         subscribers.remove(subscriber);
     }
 
     @Override
-    public void notifySubscribers(Message message) {
-        for(ISubscriber subscriber : subscribers){
-            subscriber.update(message);
+    public void notifySubscribers(Room room) {
+        for(ISubscriber<Room> subscriber : subscribers){
+            subscriber.update(room);
         }
     }
 }

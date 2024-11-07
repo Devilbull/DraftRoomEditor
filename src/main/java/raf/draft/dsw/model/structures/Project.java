@@ -15,7 +15,7 @@ import java.awt.*;
 import java.util.ArrayList;
 
 
-public class Project extends DraftNodeComposite implements IPublisher {
+public class Project extends DraftNodeComposite implements IPublisher<Project> {
     public String name;
     @Setter
     @Getter
@@ -41,19 +41,22 @@ public class Project extends DraftNodeComposite implements IPublisher {
     }
 
     @Override
-    public void addSubscriber(ISubscriber subscriber) {
-
+    public void addSubscriber(ISubscriber<Project> subscriber) {
+        if(!subscribers.contains(subscriber) && subscriber != null){
+            subscribers.add((ISubscriber<Project>) subscriber);
+        }
     }
 
     @Override
-    public void removeSubscriber(ISubscriber subscriber) {
-
+    public void removeSubscriber(ISubscriber<Project> subscriber) {
+        if(subscribers.contains(subscriber) && subscriber != null)
+            subscribers.remove(subscriber);
     }
 
     @Override
-    public void notifySubscribers(Message message) {
-        for (ISubscriber subscriber : this.subscribers) {
-            subscriber.update(message);
+    public void notifySubscribers(Project project) {
+        for (ISubscriber<Project> subscriber : this.subscribers) {
+            subscriber.update(project);
         }
     }
 }

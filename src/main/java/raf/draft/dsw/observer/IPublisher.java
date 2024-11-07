@@ -2,10 +2,10 @@ package raf.draft.dsw.observer;
 
 import raf.draft.dsw.message.generator.Message;
 
-public interface IPublisher {
-    void addSubscriber(ISubscriber subscriber);
-    void removeSubscriber(ISubscriber subscriber);
-    void notifySubscribers(Message message);
+public interface IPublisher<T> {
+    void addSubscriber(ISubscriber<T> subscriber);
+    void removeSubscriber(ISubscriber<T> subscriber);
+    void notifySubscribers(T object);
 
     // notifySubscribers(Notification notification ...
 }

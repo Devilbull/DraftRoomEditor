@@ -6,7 +6,7 @@ import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
 
-public class ProjectView extends JPanel implements ISubscriber {
+public class ProjectView extends JPanel implements ISubscriber<Project> {
     private TabbedPaneView tabbedPane;
 
     public ProjectView() {
@@ -27,7 +27,7 @@ public class ProjectView extends JPanel implements ISubscriber {
     }
 
     @Override
-    public void update(Message message) {
-
+    public void update(Project project) {
+        revalidate();
     }
 }

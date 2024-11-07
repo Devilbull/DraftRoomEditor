@@ -10,8 +10,8 @@ import raf.draft.dsw.observer.ISubscriber;
 
 import java.util.ArrayList;
 
-public class Building extends DraftNodeComposite implements IPublisher {
-    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
+public class Building extends DraftNodeComposite {
+//    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     public Building(String name, DraftNode parent) {
         super(name, parent);
     }
@@ -26,20 +26,20 @@ public class Building extends DraftNodeComposite implements IPublisher {
         }
     }
 
-    @Override
-    public void addSubscriber(ISubscriber subscriber) {
-            subscribers.add(subscriber);
-    }
-
-    @Override
-    public void removeSubscriber(ISubscriber subscriber) {
-            subscribers.remove(subscriber);
-    }
-
-    @Override
-    public void notifySubscribers(Message message) {
-        for(ISubscriber subscriber : subscribers){
-            subscriber.update(message);
-        }
-    }
+//    @Override
+//    public void addSubscriber(ISubscriber subscriber) {
+//            subscribers.add(subscriber);
+//    }
+//
+//    @Override
+//    public void removeSubscriber(ISubscriber subscriber) {
+//            subscribers.remove(subscriber);
+//    }
+//
+//    @Override
+//    public void notifySubscribers(Message message) {
+//        for(ISubscriber subscriber : subscribers){
+//            subscriber.update(message);
+//        }
+//    }
 }
