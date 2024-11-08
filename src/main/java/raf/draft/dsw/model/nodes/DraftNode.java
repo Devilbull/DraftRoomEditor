@@ -28,4 +28,6 @@ public abstract class DraftNode {
     public int hashCode() {
         return Objects.hashCode(name);
     }
+
+    public abstract <T> void reloadDraftNode(T draftNode);
 }

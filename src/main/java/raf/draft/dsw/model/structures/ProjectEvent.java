@@ -6,7 +6,7 @@ package raf.draft.dsw.model.structures;
  * but also actions so that subscribers know what needs to be done
  */
 public class ProjectEvent {
-    public enum EventType { UPDATE, CLEAR }
+    public enum EventType { RELOAD, CLEAR }
 
     private EventType eventType;
     private Project project;

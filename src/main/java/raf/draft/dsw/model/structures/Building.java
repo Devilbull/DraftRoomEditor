@@ -52,18 +52,11 @@ public class Building extends DraftNodeComposite {
      * and don't implement Observer pattern for Building
      */
     @Override
-    public <Building> void reloadDraftNode(Building draftNode) {
-//        notifySubscribers((raf.draft.dsw.model.structures.Building) node);
-
-        if (draftNode instanceof DraftNode) {
-            DraftNode parentNode = ((DraftNode) draftNode).getParent();
-
-            if (parentNode instanceof raf.draft.dsw.model.structures.Project) {
-                ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.UPDATE, (raf.draft.dsw.model.structures.Project) parentNode);
-                ((raf.draft.dsw.model.structures.Project) parentNode).reloadDraftNode(projectEvent);
-            }
+    public <Building> void reloadDraftNode(Building node) {
+        if (node instanceof DraftNode) {
+            Project projectNode = (Project)((DraftNode) node).getParent();
+            ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.RELOAD, projectNode);
+            projectNode.notifySubscribers(projectEvent);
         }
-
-
     }
 }

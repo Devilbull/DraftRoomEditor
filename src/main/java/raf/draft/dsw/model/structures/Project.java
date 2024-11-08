@@ -61,9 +61,12 @@ public class Project extends DraftNodeComposite implements IPublisher<ProjectEve
     }
 
     @Override
-    public <T> void reloadDraftNode(T projectEvent) {
-        if (projectEvent instanceof ProjectEvent) {
-            notifySubscribers((raf.draft.dsw.model.structures.ProjectEvent) projectEvent);
+    public <Project> void reloadDraftNode(Project node) {
+        if (node instanceof DraftNode) {
+            ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.CLEAR, (raf.draft.dsw.model.structures.Project) node);
+            notifySubscribers(projectEvent);
         }
     }
+
+
 }

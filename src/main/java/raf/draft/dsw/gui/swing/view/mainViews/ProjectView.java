@@ -33,7 +33,7 @@ public class ProjectView extends JPanel implements ISubscriber<ProjectEvent> {
 
     @Override
     public void update(ProjectEvent projectEvent) {
-        if (projectEvent.getEventType() == ProjectEvent.EventType.UPDATE) {
+        if (projectEvent.getEventType() == ProjectEvent.EventType.RELOAD) {
             setupView(projectEvent.getProject());
         } else if (projectEvent.getEventType() == ProjectEvent.EventType.CLEAR) {
             totalClear();

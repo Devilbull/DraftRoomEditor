@@ -51,7 +51,7 @@ public class DraftTreeImplementation implements DraftTree {
         parentNode.addChild(child);
 
         /* Reload component in model */
-        parentNode.reloadDraftNode(parentNode);
+        child.reloadDraftNode(child);
 
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
@@ -64,7 +64,12 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public void removeNode(DraftTreeItem node) {
+
         TreeNode parent = node.getParent();
+        DraftTreeItem parentItem = (DraftTreeItem) parent;
+
+        DraftNode draftNode = node.getDraftNode();
+        DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
 
         if (parent == null) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
@@ -73,22 +78,14 @@ public class DraftTreeImplementation implements DraftTree {
 
         if (parent instanceof DraftTreeItem) {
             /* Removing from tree */
-            DraftTreeItem parentItem = (DraftTreeItem) parent;
             parentItem.remove(node);
 
             /* Removing from model */
-            DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
             parentNode.removeChild(node.getDraftNode());
 
             /* Reload component in model */
-            /**
-             * If suddenly the object being deleted is the Project itself, then we pass it to ProjectExplorer
-             */
-            if (node.getDraftNode() instanceof Project) {
-                parentNode.reloadDraftNode(node.getDraftNode());
-            } else {
-                parentNode.reloadDraftNode(parentNode);
-            }
+            draftNode.reloadDraftNode(draftNode);
+
 
             treeModel.reload(parentItem);
             SwingUtilities.updateComponentTreeUI(treeView);

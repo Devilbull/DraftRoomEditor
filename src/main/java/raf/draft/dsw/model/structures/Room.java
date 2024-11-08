@@ -27,4 +27,23 @@ public class Room extends DraftNodeLeaf implements IPublisher<Room> {
         }
     }
 
+    /**
+     * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
+     */
+    @Override
+    public <Room> void reloadDraftNode(Room node) {
+        if (node instanceof DraftNode) {
+            DraftNode parentNode = ((DraftNode) node).getParent();
+            Project projectNode;
+
+            if (parentNode instanceof Building) {
+                projectNode = (Project) parentNode.getParent();
+            } else {
+                projectNode = (Project) parentNode;
+            }
+
+            ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.RELOAD, projectNode);
+            projectNode.notifySubscribers(projectEvent);
+        }
+    }
 }
