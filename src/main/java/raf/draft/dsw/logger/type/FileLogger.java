@@ -10,7 +10,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class FileLogger implements Logger {
-    private static final String filePath = FileLogger.class.getClassLoader().getResource("logs.log").getPath();
+    private static final String filePath = "src/main/resources/logs.log";
 
     @Override
     public void update(Message message) {
@@ -19,6 +19,8 @@ public class FileLogger implements Logger {
         String logMsg = "["+message.getType()+"]" + "["+date+"] "+ message.getMessage();
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath, true))) {
+            System.out.println("USao FIleLoger");
+            System.out.println(logMsg);
             bw.write(logMsg);
             bw.newLine();
 

@@ -43,8 +43,8 @@ public class DraftTreeImplementation implements DraftTree {
         }
 
         DraftNode child = DraftFactoryUtil
-                        .getDraftNodeFactory(parentNode)
-                        .createChild(parentNode);
+                .getDraftNodeFactory(parentNode)
+                .createChild(parentNode);
 
         DraftTreeItem draftTreeItem = new DraftTreeItem(child);
         parent.add(draftTreeItem);
@@ -114,6 +114,10 @@ public class DraftTreeImplementation implements DraftTree {
         // here reload tree if necessary
 
         DraftNode draftNode = node.getDraftNode();
+        if (draftNode.getName().equals("")) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NAME_CANNOT_BE_EMPTY);
+            return;
+        }
 
         /* synchronize the model */
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Project) draftNode);

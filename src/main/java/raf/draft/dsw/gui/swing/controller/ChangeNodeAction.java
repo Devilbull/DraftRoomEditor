@@ -4,6 +4,8 @@ import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Project;
 
 import javax.swing.*;
@@ -60,7 +62,6 @@ public class ChangeNodeAction extends AbstractRoomAction {
             });
 
             cancelButton.addActionListener(_ -> dialog.dispose());
-
             dialog.setLocationRelativeTo(MainFrame.getInstance());
             dialog.setVisible(true);
 
@@ -72,4 +73,17 @@ public class ChangeNodeAction extends AbstractRoomAction {
         }
 
     }
+
+    // We need to make sure we can't name two projects with the same name
+    private boolean nameExists(DraftNode node, String newName){
+
+        DraftNode parent = node.getParent();
+
+        for (DraftNode n: ((DraftNodeComposite)parent).getChildDraftNodes()){
+            if(n.getName().equals(newName)) return true;
+
+        }
+        return false;
+    }
 }
+
