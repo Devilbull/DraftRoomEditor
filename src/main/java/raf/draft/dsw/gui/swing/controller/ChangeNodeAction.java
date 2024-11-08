@@ -16,7 +16,7 @@ import java.awt.event.KeyEvent;
 public class ChangeNodeAction extends AbstractRoomAction {
     public ChangeNodeAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
-                KeyEvent.VK_A, InputEvent.CTRL_MASK));
+                KeyEvent.VK_A, InputEvent.CTRL_DOWN_MASK));
         putValue(SMALL_ICON, loadIcon("/images/author.png",30,30));
         putValue(NAME, "Change Node");
         putValue(SHORT_DESCRIPTION, "Change nodes name, author and path");
@@ -71,6 +71,8 @@ public class ChangeNodeAction extends AbstractRoomAction {
 
             dialog.setLocationRelativeTo(MainFrame.getInstance());
             dialog.setVisible(true);
+
+            (MainFrame.getInstance().getDraftTree()).renameNode(selected);
 
         }else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.CANNOT_EDIT_AUTHOR);
