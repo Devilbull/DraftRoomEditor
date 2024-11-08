@@ -9,7 +9,6 @@ import raf.draft.dsw.model.structures.Project;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 
@@ -29,8 +28,7 @@ public class ChangeNodeAction extends AbstractRoomAction {
             return;
         }
 
-        if(selected.getDraftNode() instanceof Project){
-            Project project = (Project) selected.getDraftNode();
+        if(selected.getDraftNode() instanceof Project project){
 
             JDialog dialog = new JDialog(MainFrame.getInstance(), "Edit Project", true);
             dialog.setLayout(new GridLayout(4, 2));
@@ -54,20 +52,14 @@ public class ChangeNodeAction extends AbstractRoomAction {
             dialog.add(saveButton);
             dialog.add(cancelButton);
 
-            saveButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    project.setName(nameField.getText());
-                    project.setAuthor(authorField.getText());
-                    project.setResource_path(pathField.getText());
-                    dialog.dispose();
-                }
+            saveButton.addActionListener(_ -> {
+                project.setName(nameField.getText());
+                project.setAuthor(authorField.getText());
+                project.setResource_path(pathField.getText());
+                dialog.dispose();
             });
 
-            cancelButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    dialog.dispose();
-                }
-            });
+            cancelButton.addActionListener(_ -> dialog.dispose());
 
             dialog.setLocationRelativeTo(MainFrame.getInstance());
             dialog.setVisible(true);
