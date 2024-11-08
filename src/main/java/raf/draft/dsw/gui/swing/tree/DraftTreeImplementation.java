@@ -37,12 +37,11 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public void addChild(DraftTreeItem parent) {
 
-        if (!(parent.getDraftNode() instanceof DraftNodeComposite)) {
+        if (!(parent.getDraftNode() instanceof DraftNodeComposite parentNode)) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
             return;
         }
 
-        DraftNodeComposite parentNode = (DraftNodeComposite) parent.getDraftNode();
         DraftNode child = DraftFactoryUtil
                         .getDraftNodeFactory(parentNode)
                         .createChild(parentNode);
@@ -71,17 +70,18 @@ public class DraftTreeImplementation implements DraftTree {
     public void removeNode(DraftTreeItem node) {
 
         TreeNode parent = node.getParent();
-        DraftTreeItem parentItem = (DraftTreeItem) parent;
-
-        DraftNode draftNode = node.getDraftNode();
-        DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
 
         if (parent == null) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
             return;
         }
 
-        if (parent instanceof DraftTreeItem) {
+        DraftNode draftNode = node.getDraftNode();
+
+        if (parent instanceof DraftTreeItem parentItem) {
+
+            DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
+
             /* Removing from tree */
             parentItem.remove(node);
 
@@ -110,8 +110,13 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public void renameNode(DraftTreeItem node) {
-        node.setName(""); // inside "" some new name from Action in controller
-
+//        node.setName(""); // inside "" some new name from Action in controller
         // here reload tree if necessary
+
+        DraftNode draftNode = node.getDraftNode();
+
+        /* synchronize the model */
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Project) draftNode);
+        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
     }
 }

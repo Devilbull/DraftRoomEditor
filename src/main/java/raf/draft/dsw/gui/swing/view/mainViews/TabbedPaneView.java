@@ -69,7 +69,7 @@ public class TabbedPaneView extends JTabbedPane {
             }else if(d instanceof Building){
                 Building building = (Building)d;
 
-                buildingColors.putIfAbsent(building, generateRandomColor());
+                buildingColors.putIfAbsent(building, generateRandomLightColor());
 
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
@@ -81,10 +81,14 @@ public class TabbedPaneView extends JTabbedPane {
         }
     }
 
-    private Color generateRandomColor() {
+    private Color generateRandomLightColor() {
         Random random = new Random();
-        return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+        int red = 128 + random.nextInt(128);   // Генерация от 128 до 255
+        int green = 128 + random.nextInt(128); // Генерация от 128 до 255
+        int blue = 128 + random.nextInt(128);  // Генерация от 128 до 255
+        return new Color(red, green, blue);
     }
+
 
     public void removeRoom(DraftNode draftNode){
         for(RoomView tabElement : rooms){

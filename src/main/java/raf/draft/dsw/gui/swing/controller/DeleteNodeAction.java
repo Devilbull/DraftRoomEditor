@@ -1,7 +1,6 @@
 package raf.draft.dsw.gui.swing.controller;
 
 import raf.draft.dsw.core.ApplicationFramework;
-import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
@@ -15,7 +14,7 @@ public class DeleteNodeAction extends AbstractRoomAction{
 
     public DeleteNodeAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
-                KeyEvent.VK_D, InputEvent.CTRL_MASK));
+                KeyEvent.VK_D, InputEvent.CTRL_DOWN_MASK));
         putValue(SMALL_ICON, loadIcon("/images/bin.png",30,30));
         putValue(NAME, "Delete node");
         putValue(SHORT_DESCRIPTION, "Delete nodes in tree project");
