@@ -9,6 +9,7 @@ import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.view.mainViews.ProjectView;
 import raf.draft.dsw.gui.swing.view.mainViews.TabbedPaneView;
 import raf.draft.dsw.message.generator.Message;
+import raf.draft.dsw.model.sync.SyncManager;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.JOptionPane;
@@ -28,12 +29,14 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
     private DraftTree draftTree;
 
     private ProjectView desktop;
+    private SyncManager syncManager;
 
 
     private MainFrame(){
 
         actionManager = new ActionManager();
         draftTree = new DraftTreeImplementation();
+        syncManager = new SyncManager();
 
     }
 

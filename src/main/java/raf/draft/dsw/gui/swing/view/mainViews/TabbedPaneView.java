@@ -2,10 +2,12 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.sync.SyncManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -23,6 +25,9 @@ public class TabbedPaneView extends JTabbedPane {
     private ArrayList<RoomView> rooms = new ArrayList<>();
     private Map<Building, Color> buildingColors = new HashMap<>();
 
+    @Getter
+    private SyncManager syncManager;
+
     public TabbedPaneView(){
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
     }
@@ -30,6 +35,7 @@ public class TabbedPaneView extends JTabbedPane {
     public void loadProject(Project project) {
         clear();
         this.project = project;
+        this.syncManager = MainFrame.getInstance().getSyncManager();
         loadRooms();
         addTabs();
         revalidate();

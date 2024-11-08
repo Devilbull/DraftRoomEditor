@@ -2,6 +2,7 @@ package raf.draft.dsw.model.structures;
 
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeLeaf;
+import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.IPublisher;
 import raf.draft.dsw.observer.ISubscriber;
 
@@ -31,7 +32,7 @@ public class Room extends DraftNodeLeaf implements IPublisher<Room> {
      * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
      */
     @Override
-    public <Room> void reloadDraftNode(Room node) {
+    public <Room> Project getProjectNode(Room node) {
         if (node instanceof DraftNode) {
             DraftNode parentNode = ((DraftNode) node).getParent();
             Project projectNode;
@@ -42,8 +43,8 @@ public class Room extends DraftNodeLeaf implements IPublisher<Room> {
                 projectNode = (Project) parentNode;
             }
 
-            ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.RELOAD, projectNode);
-            projectNode.notifySubscribers(projectEvent);
+            return projectNode;
         }
+        return null;
     }
 }

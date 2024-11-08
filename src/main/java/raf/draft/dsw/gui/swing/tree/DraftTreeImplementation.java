@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing.tree;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -10,6 +11,7 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
+import raf.draft.dsw.model.sync.SyncEvent;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
@@ -50,8 +52,11 @@ public class DraftTreeImplementation implements DraftTree {
 
         parentNode.addChild(child);
 
-        /* Reload component in model */
-        child.reloadDraftNode(child);
+        /* synchronize the model */
+        Project projectNode = child.getProjectNode(child);
+
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
+        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
 
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
@@ -83,8 +88,17 @@ public class DraftTreeImplementation implements DraftTree {
             /* Removing from model */
             parentNode.removeChild(node.getDraftNode());
 
-            /* Reload component in model */
-            draftNode.reloadDraftNode(draftNode);
+            /* synchronize the model */
+            Project projectNode = draftNode.getProjectNode(draftNode);
+
+            SyncEvent syncEvent;
+            if (draftNode instanceof Project) {
+                syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR, projectNode);
+            } else {
+                syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
+            }
+
+            MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
 
 
             treeModel.reload(parentItem);
