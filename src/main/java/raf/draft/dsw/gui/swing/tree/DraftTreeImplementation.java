@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing.tree;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -10,6 +11,7 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
+import raf.draft.dsw.model.sync.SyncEvent;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
@@ -50,8 +52,11 @@ public class DraftTreeImplementation implements DraftTree {
 
         parentNode.addChild(child);
 
-        /* Reload component in model */
-        parentNode.reloadDraftNode(parentNode);
+        /* synchronize the model */
+        Project projectNode = child.getProjectNode(child);
+
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
+        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
 
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
@@ -64,7 +69,12 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public void removeNode(DraftTreeItem node) {
+
         TreeNode parent = node.getParent();
+        DraftTreeItem parentItem = (DraftTreeItem) parent;
+
+        DraftNode draftNode = node.getDraftNode();
+        DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
 
         if (parent == null) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_DELETED);
@@ -73,22 +83,23 @@ public class DraftTreeImplementation implements DraftTree {
 
         if (parent instanceof DraftTreeItem) {
             /* Removing from tree */
-            DraftTreeItem parentItem = (DraftTreeItem) parent;
             parentItem.remove(node);
 
             /* Removing from model */
-            DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
             parentNode.removeChild(node.getDraftNode());
 
-            /* Reload component in model */
-            /**
-             * If suddenly the object being deleted is the Project itself, then we pass it to ProjectExplorer
-             */
-            if (node.getDraftNode() instanceof Project) {
-                parentNode.reloadDraftNode(node.getDraftNode());
+            /* synchronize the model */
+            Project projectNode = draftNode.getProjectNode(draftNode);
+
+            SyncEvent syncEvent;
+            if (draftNode instanceof Project) {
+                syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR, projectNode);
             } else {
-                parentNode.reloadDraftNode(parentNode);
+                syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
             }
+
+            MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
+
 
             treeModel.reload(parentItem);
             SwingUtilities.updateComponentTreeUI(treeView);

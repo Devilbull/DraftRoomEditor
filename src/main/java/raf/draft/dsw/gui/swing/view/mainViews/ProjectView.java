@@ -1,12 +1,12 @@
 package raf.draft.dsw.gui.swing.view.mainViews;
 
 import raf.draft.dsw.model.structures.Project;
-import raf.draft.dsw.model.structures.ProjectEvent;
+import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
 
-public class ProjectView extends JPanel implements ISubscriber<ProjectEvent> {
+public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
     private TabbedPaneView tabbedPane;
     private HeadlineView headlineView;
 
@@ -21,7 +21,7 @@ public class ProjectView extends JPanel implements ISubscriber<ProjectEvent> {
     public void setupView(Project project) {
         tabbedPane.loadProject(project);
         headlineView.setupHeadlineView(project.getName(),project.getAuthor());
-        tabbedPane.getProject().addSubscriber(this);
+        tabbedPane.getSyncManager().addSubscriber(this);
         revalidate();
     }
 
@@ -32,10 +32,10 @@ public class ProjectView extends JPanel implements ISubscriber<ProjectEvent> {
     }
 
     @Override
-    public void update(ProjectEvent projectEvent) {
-        if (projectEvent.getEventType() == ProjectEvent.EventType.UPDATE) {
+    public void update(SyncEvent projectEvent) {
+        if (projectEvent.getEventType() == SyncEvent.EventType.RELOAD) {
             setupView(projectEvent.getProject());
-        } else if (projectEvent.getEventType() == ProjectEvent.EventType.CLEAR) {
+        } else if (projectEvent.getEventType() == SyncEvent.EventType.CLEAR) {
             totalClear();
         }
 

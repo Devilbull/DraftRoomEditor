@@ -1,6 +1,7 @@
 package raf.draft.dsw.model.nodes;
 
 import lombok.*;
+import raf.draft.dsw.model.structures.Project;
 
 import java.util.Objects;
 
@@ -28,4 +29,6 @@ public abstract class DraftNode {
     public int hashCode() {
         return Objects.hashCode(name);
     }
+
+    public abstract <T> Project getProjectNode(T draftNode);
 }

@@ -19,15 +19,7 @@ public class ProjectExplorer extends DraftNodeComposite {
         }
     }
 
-    /**
-     * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
-     * and don't implement Observer pattern for ProjectExplorer
-     */
+    /* This method cannot exist for ProjectExplorer */
     @Override
-    public <T> void reloadDraftNode(T draftNode) {
-        if (draftNode instanceof raf.draft.dsw.model.structures.Project) {
-            ProjectEvent projectEvent = new ProjectEvent(ProjectEvent.EventType.CLEAR, (raf.draft.dsw.model.structures.Project) draftNode);
-            ((raf.draft.dsw.model.structures.Project) draftNode).reloadDraftNode(projectEvent);
-        }
-    }
+    public <ProjectExplorer> Project getProjectNode(ProjectExplorer node) { return null; }
 }

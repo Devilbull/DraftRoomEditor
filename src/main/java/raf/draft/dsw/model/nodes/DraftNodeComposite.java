@@ -48,6 +48,4 @@ public abstract class DraftNodeComposite extends DraftNode {
         return null;
     }
 
-    public abstract <T> void reloadDraftNode(T draftNode);
-
 }
