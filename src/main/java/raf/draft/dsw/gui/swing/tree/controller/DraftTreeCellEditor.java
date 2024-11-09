@@ -31,8 +31,6 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
         return edit;
     }
 
-
-
     public boolean isCellEditable(EventObject arg0) {
         if (arg0 instanceof MouseEvent)
             if (((MouseEvent)arg0).getClickCount()==3){
@@ -40,8 +38,6 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
             }
         return false;
     }
-
-
 
     public void actionPerformed(ActionEvent e){
 

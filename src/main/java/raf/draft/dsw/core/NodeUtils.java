@@ -14,7 +14,7 @@ public class NodeUtils {
         }
 
         for (DraftNode child : composite.getChildDraftNodes()) {
-            if (child.getName().equals(newName)) {
+            if (child.getName().equals(newName) && node != child) {
                 return true;
             }
         }

@@ -120,7 +120,8 @@ public class DraftTreeImplementation implements DraftTree {
         }
 
         /* synchronize the model */
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Project) draftNode);
+        Project projectNode = draftNode.getProjectNode(draftNode);
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
         MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
     }
 }
