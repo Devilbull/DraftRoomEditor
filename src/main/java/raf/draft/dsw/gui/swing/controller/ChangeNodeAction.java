@@ -1,12 +1,10 @@
 package raf.draft.dsw.gui.swing.controller;
 
-import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
-import raf.draft.dsw.model.nodes.DraftNode;
-import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Project;
+import raf.draft.dsw.core.NodeUtils;
 
 import javax.swing.*;
 import java.awt.*;
@@ -25,8 +23,9 @@ public class ChangeNodeAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if(selected == null){
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NOTHING_SELECTED);
+
+        if (selected == null) {
+            NodeUtils.showError(ErrorType.NOTHING_SELECTED);
             return;
         }
 
@@ -35,7 +34,6 @@ public class ChangeNodeAction extends AbstractRoomAction {
             JDialog dialog = new JDialog(MainFrame.getInstance(), "Edit Project", true);
             dialog.setLayout(new GridLayout(4, 2));
             dialog.setSize(400, 200);
-
 
             JTextField nameField = new JTextField(project.getName());
             JTextField authorField = new JTextField(project.getAuthor());
@@ -55,6 +53,12 @@ public class ChangeNodeAction extends AbstractRoomAction {
             dialog.add(cancelButton);
 
             saveButton.addActionListener(_ -> {
+
+                if (NodeUtils.nameExists(project, nameField.getText())) {
+                    NodeUtils.showError(ErrorType.NAME_EXISTS);
+                    return;
+                }
+
                 project.setName(nameField.getText());
                 project.setAuthor(authorField.getText());
                 project.setResource_path(pathField.getText());
@@ -67,23 +71,10 @@ public class ChangeNodeAction extends AbstractRoomAction {
 
             (MainFrame.getInstance().getDraftTree()).renameNode(selected);
 
-        }else{
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.CANNOT_EDIT_AUTHOR);
-
+        } else {
+            NodeUtils.showError(ErrorType.CANNOT_EDIT_AUTHOR);
         }
 
-    }
-
-    // We need to make sure we can't name two projects with the same name
-    private boolean nameExists(DraftNode node, String newName){
-
-        DraftNode parent = node.getParent();
-
-        for (DraftNode n: ((DraftNodeComposite)parent).getChildDraftNodes()){
-            if(n.getName().equals(newName)) return true;
-
-        }
-        return false;
     }
 }
 

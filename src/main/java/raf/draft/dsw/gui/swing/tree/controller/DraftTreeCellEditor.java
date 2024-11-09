@@ -1,7 +1,9 @@
 package raf.draft.dsw.gui.swing.tree.controller;
 
+import raf.draft.dsw.core.NodeUtils;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.message.ErrorType;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellEditor;
@@ -47,6 +49,13 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
             return;
 
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
+        String newName = e.getActionCommand();
+
+        if (NodeUtils.nameExists(clicked.getDraftNode(), newName)) {
+            NodeUtils.showError(ErrorType.NAME_EXISTS);
+            return;
+        }
+
         clicked.setName(e.getActionCommand());
 
         // synchronize view with the other app
