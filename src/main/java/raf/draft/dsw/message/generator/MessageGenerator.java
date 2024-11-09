@@ -40,6 +40,10 @@ public class MessageGenerator implements IPublisher<Message> {
             msg = new Message("Not possible to edit author!", (ErrorType) e);
             notifySubscribers(msg);
         }
+        if(e.equals(ErrorType.NODE_CANNOT_BE_RENAMED)){
+            msg = new Message("Node cannot be renamed!", (ErrorType) e);
+            notifySubscribers(msg);
+        }
 
     }
     @Override
