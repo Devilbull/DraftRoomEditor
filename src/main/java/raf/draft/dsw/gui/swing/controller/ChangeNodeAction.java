@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.controller;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
@@ -40,6 +41,12 @@ public class ChangeNodeAction extends AbstractRoomAction {
                             NodeUtils.showError(ErrorType.NAME_EXISTS);
                             return;
                         }
+                        if(newValues[0].isEmpty()){
+                            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
+                            System.out.println("USao");
+                            return;
+                        }
+
                         project.setName(newValues[0]);
                         project.setAuthor(newValues[1]);
                         project.setResource_path(newValues[2]);
@@ -52,6 +59,10 @@ public class ChangeNodeAction extends AbstractRoomAction {
                             NodeUtils.showError(ErrorType.NAME_EXISTS);
                             return;
                         }
+                        if(newValues[0].isEmpty()){
+                            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
+                            return;
+                        }
                         building.setName(newValues[0]);
                         MainFrame.getInstance().getDraftTree().renameNode(selected);
                     });
@@ -60,6 +71,10 @@ public class ChangeNodeAction extends AbstractRoomAction {
                     newValues -> {
                         if (NodeUtils.nameExists(room, newValues[0])) {
                             NodeUtils.showError(ErrorType.NAME_EXISTS);
+                            return;
+                        }
+                        if(newValues[0].isEmpty()){
+                            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
                             return;
                         }
                         room.setName(newValues[0]);

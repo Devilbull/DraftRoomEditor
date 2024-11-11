@@ -46,6 +46,10 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
 
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
         String newName = e.getActionCommand();
+        if(newName.isEmpty()){
+            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
+            return;
+        }
 
         if (NodeUtils.nameExists(clicked.getDraftNode(), newName)) {
             NodeUtils.showError(ErrorType.NAME_EXISTS);
