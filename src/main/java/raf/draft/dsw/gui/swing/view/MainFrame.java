@@ -8,6 +8,7 @@ import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.view.mainViews.ProjectView;
 import raf.draft.dsw.gui.swing.view.mainViews.TabbedPaneView;
+import raf.draft.dsw.message.MessageType;
 import raf.draft.dsw.message.generator.Message;
 import raf.draft.dsw.model.sync.SyncManager;
 import raf.draft.dsw.observer.ISubscriber;
@@ -51,7 +52,14 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
 
     @Override
     public void update(Message message) {
-        JOptionPane.showMessageDialog(this, message.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
+        int messageType = switch (message.getType()) {
+            case MessageType.INFORMATION -> JOptionPane.INFORMATION_MESSAGE;
+            case MessageType.WARNING -> JOptionPane.WARNING_MESSAGE;
+            case MessageType.ERROR -> JOptionPane.ERROR_MESSAGE;
+            default -> throw new IllegalStateException("Unexpected value: " + message.getType());
+        };
+
+        JOptionPane.showMessageDialog(this, message.getMessage(), String.valueOf(message.getType()), messageType);
     }
 
     private void initialize(){
