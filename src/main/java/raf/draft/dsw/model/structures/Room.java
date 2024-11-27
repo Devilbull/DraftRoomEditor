@@ -1,16 +1,31 @@
 package raf.draft.dsw.model.structures;
 
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.nodes.DraftNodeLeaf;
 import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.IPublisher;
 import raf.draft.dsw.observer.ISubscriber;
 
+import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 
-public class Room extends DraftNodeLeaf implements IPublisher<Room> {
+public class Room extends DraftNodeComposite implements IPublisher<Room> {
     private final ArrayList<ISubscriber<Room>> subscribers = new ArrayList<>();
-    public Room(String name, DraftNode parent) { super(name, parent); }
+    private int height;
+    private int width;
+    public Room(String name, DraftNode parent) {
+
+        super(name, parent);
+        showDimensionInputDialog();}
+
+    @Override
+    public void addChild(DraftNode node) {
+
+    }
+
     @Override
     public void addSubscriber(ISubscriber<Room> subscriber) {
         subscribers.add(subscriber);
@@ -46,5 +61,47 @@ public class Room extends DraftNodeLeaf implements IPublisher<Room> {
             return projectNode;
         }
         return null;
+    }
+    public  void showDimensionInputDialog() {
+
+        JTextField widthField = new JTextField(5);
+        JTextField heightField = new JTextField(5);
+
+
+        JPanel inputPanel = new JPanel();
+        inputPanel.setLayout(new GridLayout(2, 2, 5, 5));
+        inputPanel.add(new JLabel("Širina (cm):"));
+        inputPanel.add(widthField);
+        inputPanel.add(new JLabel("Visina (cm):"));
+        inputPanel.add(heightField);
+
+
+        int result = JOptionPane.showConfirmDialog(
+                null,
+                inputPanel,
+                "Unesite dimenzije sobe",
+                JOptionPane.OK_CANCEL_OPTION
+        );
+        boolean correctInput = false;
+
+        if (result == JOptionPane.OK_OPTION) {
+            try {
+                 width = Integer.parseInt(widthField.getText());
+                 height = Integer.parseInt(heightField.getText());
+
+                correctInput = true;
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Unesite validne brojeve!", "Greška", JOptionPane.ERROR_MESSAGE);
+                showDimensionInputDialog();
+            }
+        }else if(result == JOptionPane.CANCEL_OPTION){
+          // MOramo da obrisemo trenutni Room ako kliknemo cancel ili exit na popUp window
+          // jer samo ako unesemo validne velicine trebamo da ga napravimo
+         //   MainFrame.getInstance().getDraftTree().removeNode(this);
+            return;
+        }
+
+        if(!correctInput)
+            showDimensionInputDialog();
     }
 }

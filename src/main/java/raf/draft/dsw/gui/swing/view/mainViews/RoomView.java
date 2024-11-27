@@ -7,6 +7,7 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
@@ -21,6 +22,7 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         this.name = room.getName();
         this.tabbedPane = tabbedPane;
         room.addSubscriber(this);
+        setBackground(Color.LIGHT_GRAY);
     }
 
     @Override
