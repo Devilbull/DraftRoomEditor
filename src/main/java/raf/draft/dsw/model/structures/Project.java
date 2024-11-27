@@ -29,7 +29,9 @@ public class Project extends DraftNodeComposite{
 
     @Override
     public void addChild(DraftNode node) {
-        if(node instanceof Building || node instanceof Room){
+        if(node instanceof Building){
+            getChildDraftNodes().add(node);
+        } else if(node instanceof Room){
             getChildDraftNodes().add(node);
         }
         else{
