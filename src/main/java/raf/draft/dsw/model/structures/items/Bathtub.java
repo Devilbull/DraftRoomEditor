@@ -8,12 +8,17 @@ import java.awt.*;
 public class Bathtub extends RoomItem {
 
 
-    public Bathtub(String name, DraftNode parent, Dimension dimensions, int rotation) {
-        super(name, parent, dimensions, rotation);
+    public Bathtub(String name, DraftNode parent, int x, int y, Dimension dimensions, int rotation) {
+        super(name, parent, x, y, dimensions, rotation);
     }
 
     @Override
     public <T> Project getProjectNode(T draftNode) {
         return null;
+    }
+
+    @Override
+    public Prototype clone() {
+        return new Bathtub(this.name,this.getParent(),this.getX(),this.getY(),this.getDimensions(),this.getRotation());
     }
 }
