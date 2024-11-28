@@ -86,8 +86,8 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
 
         if (result == JOptionPane.OK_OPTION) {
             try {
-                 width = Integer.parseInt(widthField.getText());
-                 height = Integer.parseInt(heightField.getText());
+                 this.width = Integer.parseInt(widthField.getText());
+                 this.height = Integer.parseInt(heightField.getText());
 
                 correctInput = true;
             } catch (NumberFormatException e) {
