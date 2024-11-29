@@ -19,7 +19,8 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
     public Room(String name, DraftNode parent) {
 
         super(name, parent);
-        showDimensionInputDialog();}
+        //showDimensionInputDialog();
+    }
 
     @Override
     public void addChild(DraftNode node) {
