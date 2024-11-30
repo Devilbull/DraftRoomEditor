@@ -29,6 +29,8 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
     private JToolBar toolBar;
     private DraftTree draftTree;
 
+    private JToolBar toolBar2;
+
     private ProjectView desktop;
     private SyncManager syncManager;
 
@@ -77,6 +79,10 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
 
         toolBar = new MyToolBar();
         add(toolBar, BorderLayout.NORTH);
+
+        toolBar2 = new RoomToolBar();
+        add(toolBar2, BorderLayout.EAST);
+
 
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
 
