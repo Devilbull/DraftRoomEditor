@@ -1,5 +1,7 @@
 package raf.draft.dsw.gui.swing.controller;
 
+import raf.draft.dsw.gui.swing.controller.stateAction.*;
+
 import javax.swing.*;
 
 public enum ActionType {
@@ -31,6 +33,66 @@ public enum ActionType {
         @Override
         public Action createAction() {
             return new ChangeNodeAction();
+        }
+    },
+    SELECT_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new SelectionStateAction();
+        }
+    },
+    MOVE_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new MoveStateAction();
+        }
+    },
+    ADD_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new AddStateAction();
+        }
+    },
+    DELETE_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new DeleteStateAction();
+        }
+    },
+    ROTATE_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new RotateStateAction();
+        }
+    },
+    RESIZE_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new ResizeStateAction();
+        }
+    },
+    COPY_PASTE_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new CopyPasteStateAction();
+        }
+    },
+    EDIT_ROOM{
+        @Override
+        public Action createAction() {
+            return new EditRoomStateAction();
+        }
+    },
+    EDIT_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new EditElementStateAction();
+        }
+    },
+    ZOOM{
+        @Override
+        public Action createAction() {
+            return new ZoomStateAction();
         }
     };
 
