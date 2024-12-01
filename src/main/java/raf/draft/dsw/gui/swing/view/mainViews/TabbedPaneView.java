@@ -24,12 +24,14 @@ public class TabbedPaneView extends JTabbedPane {
     @Getter
     private ArrayList<RoomView> rooms = new ArrayList<>();
     private Map<Building, Color> buildingColors = new HashMap<>();
-
+    @Getter
+    private ProjectView projectView;
     @Getter
     private SyncManager syncManager;
 
-    public TabbedPaneView(){
+    public TabbedPaneView(ProjectView projectView){
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
+        this.projectView = projectView;
     }
 
     public void loadProject(Project project) {
