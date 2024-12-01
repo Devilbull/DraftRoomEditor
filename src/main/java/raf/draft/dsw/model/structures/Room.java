@@ -1,5 +1,7 @@
 package raf.draft.dsw.model.structures;
 
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
@@ -14,8 +16,12 @@ import java.util.ArrayList;
 
 public class Room extends DraftNodeComposite implements IPublisher<Room> {
     private final ArrayList<ISubscriber<Room>> subscribers = new ArrayList<>();
-    private int height;
-    private int width;
+    @Getter
+    @Setter
+    private int height = 0;
+    @Getter
+    @Setter
+    private int width = 0;
     public Room(String name, DraftNode parent) {
 
         super(name, parent);
@@ -71,16 +77,16 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
 
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new GridLayout(2, 2, 5, 5));
-        inputPanel.add(new JLabel("Širina (cm):"));
+        inputPanel.add(new JLabel("Width (cm):"));
         inputPanel.add(widthField);
-        inputPanel.add(new JLabel("Visina (cm):"));
+        inputPanel.add(new JLabel("Height (cm):"));
         inputPanel.add(heightField);
 
 
         int result = JOptionPane.showConfirmDialog(
                 null,
                 inputPanel,
-                "Unesite dimenzije sobe",
+                "Enter room dimension",
                 JOptionPane.OK_CANCEL_OPTION
         );
         boolean correctInput = false;
@@ -92,10 +98,10 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
 
                 correctInput = true;
             } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(null, "Unesite validne brojeve!", "Greška", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Enter valid numbers!", "ERROR", JOptionPane.ERROR_MESSAGE);
                 showDimensionInputDialog();
             }
-        }else if(result == JOptionPane.CANCEL_OPTION){
+        }else{
           // MOramo da obrisemo trenutni Room ako kliknemo cancel ili exit na popUp window
           // jer samo ako unesemo validne velicine trebamo da ga napravimo
          //   MainFrame.getInstance().getDraftTree().removeNode(this);
