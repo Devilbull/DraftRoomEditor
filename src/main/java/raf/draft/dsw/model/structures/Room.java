@@ -69,6 +69,19 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
         }
         return null;
     }
+
+    public int cmToPixels(double cm) {
+        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
+        final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
+        return (int) (cm * CM_TO_INCH * DPI);
+    }
+    public Dimension getPixelDimensions() {
+        return new Dimension(
+                cmToPixels(this.width),
+                cmToPixels(this.height)
+        );
+    }
+
     public  void showDimensionInputDialog() {
 
         JTextField widthField = new JTextField(5);
