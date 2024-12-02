@@ -29,6 +29,6 @@ public class ZoomState implements State {
 
     @Override
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) {
-
+        System.out.println("Wheel State");
     }
 }

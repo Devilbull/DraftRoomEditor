@@ -42,7 +42,7 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
     public void startSelectionState(){
         stateManager.setSelectState();
     }
-
+    public void startZoomState() { stateManager.setZoomState();}
 
 
     @Override
@@ -54,4 +54,6 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
         }
 
     }
+
+
 }

@@ -1,6 +1,8 @@
 package raf.draft.dsw.gui.swing.controller.stateAction;
 
+import com.sun.tools.javac.Main;
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -14,5 +16,7 @@ public class ZoomStateAction extends AbstractRoomAction {
         putValue(SHORT_DESCRIPTION, "Zoom");
     }
 
-    public void actionPerformed(ActionEvent e) {}
+    public void actionPerformed(ActionEvent e) {
+        MainFrame.getInstance().getDesktop().startZoomState();
+    }
 }
