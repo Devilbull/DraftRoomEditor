@@ -1,7 +1,9 @@
 package raf.draft.dsw.listener;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
+import raf.draft.dsw.model.sync.SyncEvent;
 
+import java.awt.*;
 import java.awt.event.*;
 
 public class MouseRoomListener implements MouseListener, MouseMotionListener, MouseWheelListener {
@@ -13,11 +15,6 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        //before we do anything we need to make sure that Room has dimension
-        if(roomView.getRoom().getHeight() == 0) {
-            roomView.getRoom().showDimensionInputDialog();
-            return;
-        }
         System.out.println(e.getPoint());
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseClicked(
                 e.getPoint(),roomView);
@@ -25,6 +22,21 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
 
     @Override
     public void mousePressed(MouseEvent e) {
+        //before we do anything we need to make sure that Room has dimension
+        if(roomView.getRoom().getHeight() == 0) {
+            roomView.getRoom().showDimensionInputDialog();
+            if(roomView.getRoom().getWidth() != 0) {
+                roomView.setPreferredSize(new Dimension(
+                        roomView.getRoom().getPixelDimensions().width,
+                        roomView.getRoom().getPixelDimensions().height
+                ));
+                roomView.getRoom().notifySubscribers(roomView.getRoom());
+
+            }
+
+            if(roomView.getRoom().getHeight() == 0) {}
+            return;
+        }
 
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mousePressed(
                 e.getPoint(),roomView);
@@ -37,6 +49,7 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
     }
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
+        System.out.println("Wheel");
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseWheelMoved(
                 e.getPoint(),roomView,e);
     }
