@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
+import java.awt.geom.Point2D;
 
 public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
@@ -21,7 +22,7 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     private String name;
     @Getter
     private TabbedPaneView tabbedPane;
-
+    @Getter
     private double zoom;
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
@@ -30,13 +31,13 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         this.tabbedPane = tabbedPane;
         zoom = 1;
 
-        addMouseListener(new MouseRoomListener(this));
+        MouseRoomListener mouseListener = new MouseRoomListener(this);
+        addMouseListener(mouseListener);
+        addMouseMotionListener(mouseListener);
+        addMouseWheelListener(mouseListener);
 
-        addMouseWheelListener(e -> {
-
-        });
         room.addSubscriber(this);
-        setBackground(Color.LIGHT_GRAY);
+
     }
     @Override
     protected void paintComponent(Graphics g) {
@@ -50,9 +51,9 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         int panelWidth = getWidth();
         int panelHeight = getHeight();
 
-        // Izračunaj faktor skaliranja
-        double scaleX = panelWidth / (double) pixelDimensions.width;
-        double scaleY = panelHeight / (double) pixelDimensions.height;
+        // Izračunaj faktor skaliranja (sa zumiranjem)
+        double scaleX = (panelWidth / (double) pixelDimensions.width) * zoom;
+        double scaleY = (panelHeight / (double) pixelDimensions.height) * zoom;
         double scale = Math.min(scaleX, scaleY); // Zadrži proporcije
 
         // Skalirane dimenzije
@@ -62,10 +63,9 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         // Iscrtavanje pravougaonika (centriran)
         int x = (panelWidth - scaledWidth) / 2;
         int y = (panelHeight - scaledHeight) / 2;
-        g2d.setColor(Color.BLUE);
+        g2d.setColor(Color.LIGHT_GRAY);
         g2d.fillRect(x, y, scaledWidth, scaledHeight);
     }
-
 
     @Override
     public void update(Room room) {

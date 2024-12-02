@@ -5,6 +5,7 @@ import raf.draft.dsw.model.sync.SyncEvent;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.geom.Point2D;
 
 public class MouseRoomListener implements MouseListener, MouseMotionListener, MouseWheelListener {
     private RoomView roomView;
@@ -49,9 +50,14 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
     }
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
-        System.out.println("Wheel");
+        System.out.println("Mouse Wheel Moved");
+        double zoom = roomView.getZoom();
+        double myXLocationNoZoom = e.getPoint().getX()*(1/ zoom);
+        double myYLocationNoZoom = e.getPoint().getY()*(1/ zoom);
+        Point2D newPosition= new Point2D.Double(myXLocationNoZoom, myYLocationNoZoom);
+
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseWheelMoved(
-                e.getPoint(),roomView,e);
+                newPosition,roomView,e);
     }
     @Override
     public void mouseDragged(MouseEvent e) {
