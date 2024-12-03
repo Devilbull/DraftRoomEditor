@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.controller.stateAction;
 
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -18,6 +19,6 @@ public class DeleteStateAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-
+        MainFrame.getInstance().getDesktop().startDeleteState();
     }
 }

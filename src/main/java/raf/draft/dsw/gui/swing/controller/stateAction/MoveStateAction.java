@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.controller.stateAction;
 
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -14,6 +15,6 @@ public class MoveStateAction extends AbstractRoomAction {
         putValue(SHORT_DESCRIPTION, "Move element");
     }
     public void actionPerformed(ActionEvent e) {
-
+        MainFrame.getInstance().getDesktop().startMoveState();
     }
 }
