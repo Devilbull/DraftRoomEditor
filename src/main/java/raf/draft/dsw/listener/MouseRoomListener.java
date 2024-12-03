@@ -16,7 +16,11 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        System.out.println(e.getPoint());
+        if(roomView.getRoom().getHeight() == 0) {
+            roomView.getTabbedPane().getProjectView().startEditRoomState();
+
+        }
+        //System.out.println(e.getPoint());
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseClicked(
                 e.getPoint(),roomView);
     }
@@ -25,32 +29,24 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
     public void mousePressed(MouseEvent e) {
         //before we do anything we need to make sure that Room has dimension
         if(roomView.getRoom().getHeight() == 0) {
-            roomView.getRoom().showDimensionInputDialog();
-            if(roomView.getRoom().getWidth() != 0) {
-                roomView.setPreferredSize(new Dimension(
-                        roomView.getRoom().getPixelDimensions().width,
-                        roomView.getRoom().getPixelDimensions().height
-                ));
-                roomView.getRoom().notifySubscribers(roomView.getRoom());
+            roomView.getTabbedPane().getProjectView().startEditRoomState();
 
-            }
-
-            if(roomView.getRoom().getHeight() == 0) {}
-            return;
         }
-
+        System.out.println("mousePressed");
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mousePressed(
                 e.getPoint(),roomView);
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
+
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseReleased(
                 e.getPoint(),roomView);
     }
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
-        System.out.println("Mouse Wheel Moved");
+
+        System.out.println("Mouse Wheel Moved ");
         double zoom = roomView.getZoom();
         double myXLocationNoZoom = e.getPoint().getX()*(1/ zoom);
         double myYLocationNoZoom = e.getPoint().getY()*(1/ zoom);
@@ -61,8 +57,17 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
     }
     @Override
     public void mouseDragged(MouseEvent e) {
+        if(roomView.getRoom().getHeight() == 0) {
+            roomView.getTabbedPane().getProjectView().startEditRoomState();
+
+        }
+        double zoom = roomView.getZoom();
+        double myXLocationNoZoom = e.getPoint().getX()*(1/ zoom);
+        double myYLocationNoZoom = e.getPoint().getY()*(1/ zoom);
+        Point2D newPosition= new Point2D.Double(myXLocationNoZoom, myYLocationNoZoom);
+
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseDragged(
-                e.getPoint(),roomView);
+                newPosition,roomView);
     }
 
 

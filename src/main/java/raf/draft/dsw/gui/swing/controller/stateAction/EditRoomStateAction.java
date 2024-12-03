@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.controller.stateAction;
 
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -13,5 +14,8 @@ public class EditRoomStateAction extends AbstractRoomAction {
         putValue(NAME, "Edit Room");
         putValue(SHORT_DESCRIPTION, "Edit room");
     }
-    public void actionPerformed(ActionEvent e) {}
+    public void actionPerformed(ActionEvent e) {
+        System.out.println("Edit Room");
+        MainFrame.getInstance().getDesktop().startEditRoomState();
+    }
 }
