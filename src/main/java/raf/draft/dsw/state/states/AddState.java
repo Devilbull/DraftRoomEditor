@@ -36,7 +36,7 @@ public class AddState implements State {
 
         DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
 
-        MainFrame.getInstance().getDraftTree().addChild(roomDraftTree);
+        MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
 
         System.out.println("mouseClicked working");
     }

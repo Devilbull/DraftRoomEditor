@@ -11,6 +11,7 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
+import raf.draft.dsw.model.structures.items.RoomItem;
 import raf.draft.dsw.model.sync.SyncEvent;
 
 import javax.swing.*;
@@ -35,16 +36,24 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
     @Override
-    public void addChild(DraftTreeItem parent) {
+    public void addChild(DraftTreeItem parent, RoomItem roomItem) {
 
         if (!(parent.getDraftNode() instanceof DraftNodeComposite parentNode)) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
             return;
         }
 
-        DraftNode child = DraftFactoryUtil
-                .getDraftNodeFactory(parentNode)
-                .createChild(parentNode);
+        DraftNode child;
+
+        if (roomItem != null) {
+            child = DraftFactoryUtil
+                    .getDraftNodeFactory(parentNode, roomItem)
+                    .createChild(parentNode);
+        } else {
+            child = DraftFactoryUtil
+                    .getDraftNodeFactory(parentNode, null)
+                    .createChild(parentNode);
+        }
 
         DraftTreeItem draftTreeItem = new DraftTreeItem(child);
         parent.add(draftTreeItem);

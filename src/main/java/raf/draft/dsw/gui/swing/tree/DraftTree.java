@@ -4,12 +4,13 @@ import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.ProjectExplorer;
+import raf.draft.dsw.model.structures.items.RoomItem;
 
 public interface DraftTree {
 
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
     DraftTreeItem getSelectedNode();
-    void addChild(DraftTreeItem parent);
+    void addChild(DraftTreeItem parent, RoomItem roomItem);
     void removeNode(DraftTreeItem node);
     void renameNode(DraftTreeItem node);
     DraftTreeItem findDraftTreeItem(DraftTreeItem tree, DraftNode node);

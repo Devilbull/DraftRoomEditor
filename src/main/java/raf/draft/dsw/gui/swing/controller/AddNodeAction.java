@@ -50,7 +50,7 @@ public class AddNodeAction extends AbstractRoomAction{
     }
 
     private void addChildToTree(DraftTreeItem selected) {
-        MainFrame.getInstance().getDraftTree().addChild(selected);
+        MainFrame.getInstance().getDraftTree().addChild(selected, null);
     }
 
     private void handleProjectNode(DraftTreeItem selected) {
