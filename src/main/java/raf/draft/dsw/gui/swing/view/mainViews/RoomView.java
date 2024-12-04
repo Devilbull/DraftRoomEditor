@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.listener.MouseRoomListener;
 import raf.draft.dsw.message.ChangeType;
 import raf.draft.dsw.model.structures.Room;
@@ -13,6 +14,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
 
 public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
@@ -24,6 +26,8 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     private TabbedPaneView tabbedPane;
     @Getter
     private double zoom;
+    private ArrayList<RoomElementPainter> selectedElements = new ArrayList<>();
+    private ArrayList<RoomElementPainter> painters = new ArrayList<>();
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
         this.room = room;
@@ -44,34 +48,40 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
-        // Dimenzije sobe u pikselima
+
         Dimension pixelDimensions = room.getPixelDimensions();
 
-        // Vidljiva veličina panela
+
         int panelWidth = getWidth();
         int panelHeight = getHeight();
 
-        // Izračunaj faktor skaliranja (sa zumiranjem)
+
         double scaleX = (panelWidth / (double) pixelDimensions.width) * zoom;
         double scaleY = (panelHeight / (double) pixelDimensions.height) * zoom;
-        double scale = Math.min(scaleX, scaleY); // Zadrži proporcije
+        double scale = Math.min(scaleX, scaleY);
 
-        // Skalirane dimenzije
+
         int scaledWidth = (int) (pixelDimensions.width * scale);
         int scaledHeight = (int) (pixelDimensions.height * scale);
 
-        // Iscrtavanje pravougaonika (centriran)
+
         int x = (panelWidth - scaledWidth) / 2;
         int y = (panelHeight - scaledHeight) / 2;
-        g2d.setColor(Color.LIGHT_GRAY);
-        g2d.fillRect(x, y, scaledWidth, scaledHeight);
+        g2d.setColor(Color.BLACK);
+        g2d.setStroke(new BasicStroke(2));
+        g2d.drawRect(x, y, scaledWidth, scaledHeight);
+
+
+        for (RoomElementPainter painter : painters) {
+            painter.paint(g2d);
+        }
     }
 
     @Override
     public void update(Room room) {
         for(RoomView tabElement : tabbedPane.getRooms()) {
             if(tabElement.getRoom().equals(room)){
-                System.out.println("Usao");
+                System.out.println("Usao soba");
 //               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
                 tabElement.repaint();
                this.setName(room.getName());
@@ -80,5 +90,15 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
             }
         }
 
+    }
+
+    public void addPainter(RoomElementPainter painter) {
+        painters.add(painter);
+        repaint(); // Osigurajte osvežavanje
+    }
+
+    public void clearPainters() {
+        painters.clear();
+        repaint(); // Očistite i osvežite prikaz
     }
 }
