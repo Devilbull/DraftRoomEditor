@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.tree;
 
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
+import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 public interface DraftTree {
@@ -11,5 +12,8 @@ public interface DraftTree {
     void addChild(DraftTreeItem parent);
     void removeNode(DraftTreeItem node);
     void renameNode(DraftTreeItem node);
+    DraftTreeItem findDraftTreeItem(DraftTreeItem tree, DraftNode node);
+    DraftTreeItem getRoot();
+
 
 }

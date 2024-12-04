@@ -27,6 +27,7 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
     private double zoom;
     private ArrayList<RoomElementPainter> selectedElements = new ArrayList<>();
+    // selectionList = ListPainter
     private ArrayList<RoomElementPainter> painters = new ArrayList<>();
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
@@ -79,6 +80,14 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
 
     @Override
     public void update(Room room) {
+
+        /*
+        * update(Notification notification) {
+        *   new BedPainter( bed ) bp;
+        *   paintersList.add(bp)
+        *   repaint();
+        * */
+
         for(RoomView tabElement : tabbedPane.getRooms()) {
             if(tabElement.getRoom().equals(room)){
                 System.out.println("Usao soba");
@@ -90,11 +99,14 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
             }
         }
 
+        repaint();
+        System.out.println("repaint() se izaziva");
+
     }
 
     public void addPainter(RoomElementPainter painter) {
         painters.add(painter);
-        repaint(); // Osigurajte osvežavanje
+//        repaint(); // Osigurajte osvežavanje
     }
 
     public void clearPainters() {

@@ -124,4 +124,30 @@ public class DraftTreeImplementation implements DraftTree {
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
         MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
     }
+
+    @Override
+    public DraftTreeItem findDraftTreeItem(DraftTreeItem root, DraftNode draftNode) {
+        // Проверяем текущий узел
+        if (root.getDraftNode().equals(draftNode)) {
+            return root;
+        }
+
+        // Рекурсивно обходим дочерние узлы
+        for (int i = 0; i < root.getChildCount(); i++) {
+            DraftTreeItem child = (DraftTreeItem) root.getChildAt(i);
+            DraftTreeItem result = findDraftTreeItem(child, draftNode);
+            if (result != null) {
+                return result;
+            }
+        }
+
+        // Если ничего не найдено, возвращаем null
+        return null;
+    }
+
+    @Override
+    public DraftTreeItem getRoot() {
+        return (DraftTreeItem) treeModel.getRoot();
+    }
+
 }
