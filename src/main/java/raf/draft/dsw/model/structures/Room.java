@@ -2,10 +2,13 @@ package raf.draft.dsw.model.structures;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.nodes.DraftNodeLeaf;
+import raf.draft.dsw.model.structures.items.RoomItem;
 import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.IPublisher;
 import raf.draft.dsw.observer.ISubscriber;
@@ -30,7 +33,12 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
 
     @Override
     public void addChild(DraftNode node) {
-
+        if(node instanceof RoomItem){
+            getChildDraftNodes().add(node);
+        }
+        else{
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
+        }
     }
 
     @Override
