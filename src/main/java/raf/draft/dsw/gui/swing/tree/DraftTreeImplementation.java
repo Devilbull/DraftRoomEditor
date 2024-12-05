@@ -8,9 +8,11 @@ import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.RoomItem;
 import raf.draft.dsw.model.sync.SyncEvent;
 
@@ -61,12 +63,11 @@ public class DraftTreeImplementation implements DraftTree {
         parentNode.addChild(child);
 
         /* synchronize the model */
-        Project projectNode = child.getProjectNode(child);
 
-//        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-//        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
-        projectNode.notifySubscribers(syncEvent);
+
+        synchronizeTheModel(syncEvent, parentNode, child);
+
 
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
@@ -101,9 +102,6 @@ public class DraftTreeImplementation implements DraftTree {
 
             /* synchronize the model */
 
-
-            Project projectNode = draftNode.getProjectNode(draftNode);
-
             SyncEvent syncEvent;
             if (draftNode instanceof Project) {
                 syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR);
@@ -111,10 +109,7 @@ public class DraftTreeImplementation implements DraftTree {
                 syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
             }
 
-            projectNode.notifySubscribers(syncEvent);
-
-//            MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
-
+            synchronizeTheModel(syncEvent, parentNode, draftNode);
 
             treeModel.reload(parentItem);
             SwingUtilities.updateComponentTreeUI(treeView);
@@ -135,9 +130,12 @@ public class DraftTreeImplementation implements DraftTree {
         }
 
         /* synchronize the model */
-        Project projectNode = draftNode.getProjectNode(draftNode);
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-        projectNode.notifySubscribers(syncEvent);
+
+        DraftNode parentNode = draftNode.getParent();
+
+        synchronizeTheModel(syncEvent, parentNode, draftNode);
+
     }
 
     @Override
@@ -163,6 +161,18 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public DraftTreeItem getRoot() {
         return (DraftTreeItem) treeModel.getRoot();
+    }
+
+    private void synchronizeTheModel(SyncEvent syncEvent, DraftNode parentNode, DraftNode childNode) {
+        if (parentNode instanceof Project) {
+            ((Project) parentNode).notifySubscribers(syncEvent);
+        } else if (parentNode instanceof Building) {
+            ((Project) parentNode.getParent()).notifySubscribers(syncEvent);
+        } else if (parentNode instanceof Room) {
+            ((Room) parentNode).notifySubscribers((Room) parentNode);
+        } else if (parentNode instanceof ProjectExplorer) {
+            ((Project) childNode).notifySubscribers(syncEvent);
+        }
     }
 
 }
