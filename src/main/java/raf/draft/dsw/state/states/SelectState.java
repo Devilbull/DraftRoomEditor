@@ -11,8 +11,8 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SelectState implements State, IPublisher {
-    private final List<ISubscriber> subscribers = new ArrayList<>();
+public class SelectState implements State {
+
 
     private Point2D startingPoint = null;
     private Point2D endingPoint = null;
@@ -58,18 +58,5 @@ public class SelectState implements State, IPublisher {
 
     }
 
-    public void addSubscriber(ISubscriber subscriber) {
-        this.subscribers.add(subscriber);
-    }
 
-    @Override
-    public void removeSubscriber(ISubscriber subscriber) {
-        this.subscribers.remove(subscriber);
-    }
-
-    @Override
-    public void notifySubscribers(Object notification) {
-        for (ISubscriber subscriber : this.subscribers)
-            subscriber.update(notification);
-    }
 }

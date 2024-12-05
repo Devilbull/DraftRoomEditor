@@ -18,7 +18,8 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
     public void mouseClicked(MouseEvent e) {
         if(roomView.getRoom().getHeight() == 0) {
             roomView.getTabbedPane().getProjectView().startEditRoomState();
-
+        }else {
+            roomView.getTabbedPane().getProjectView().startSelectionState();
         }
         //System.out.println(e.getPoint());
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mouseClicked(
@@ -31,6 +32,8 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
         if(roomView.getRoom().getHeight() == 0) {
             roomView.getTabbedPane().getProjectView().startEditRoomState();
 
+        }else {
+            roomView.getTabbedPane().getProjectView().startSelectionState();
         }
         System.out.println("mousePressed");
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mousePressed(

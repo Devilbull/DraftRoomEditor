@@ -10,6 +10,7 @@ import java.awt.geom.Point2D;
 public class EditRoomState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
+        System.out.println("EditRoomState: mouseClicked");
         roomView.getRoom().showDimensionInputDialog();
         if(roomView.getRoom().getWidth() != 0) {
             roomView.setPreferredSize(new Dimension(
