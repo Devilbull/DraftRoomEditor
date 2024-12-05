@@ -5,6 +5,7 @@ import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.items.Bed;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellRenderer;
@@ -28,6 +29,10 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
             imageURL = getClass().getResource("/images/tree/tbuilding.jpg");
         }
         else if (((DraftTreeItem)value).getDraftNode() instanceof Room) {
+            imageURL = getClass().getResource("/images/tree/troom.jpg");
+        }
+        // RoomItems
+        else if (((DraftTreeItem)value).getDraftNode() instanceof Bed) {
             imageURL = getClass().getResource("/images/tree/troom.jpg");
         }
 

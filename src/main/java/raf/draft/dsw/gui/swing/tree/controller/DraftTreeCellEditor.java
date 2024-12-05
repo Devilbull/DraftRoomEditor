@@ -4,6 +4,7 @@ import raf.draft.dsw.core.NodeUtils;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
+import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellEditor;
@@ -53,6 +54,11 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
 
         if (NodeUtils.nameExists(clicked.getDraftNode(), newName)) {
             NodeUtils.showError(ErrorType.NAME_EXISTS);
+            return;
+        }
+
+        if (clicked.getDraftNode() instanceof ProjectExplorer) {
+            NodeUtils.showError(ErrorType.NODE_CANNOT_BE_RENAMED);
             return;
         }
 

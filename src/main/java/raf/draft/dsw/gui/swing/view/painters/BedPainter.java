@@ -3,7 +3,7 @@ package raf.draft.dsw.gui.swing.view.painters;
 import raf.draft.dsw.model.structures.items.Bed;
 
 import java.awt.*;
-        import java.awt.geom.AffineTransform;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
@@ -24,6 +24,9 @@ public class BedPainter extends RoomElementPainter {
 
         Rectangle2D bedRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(), width, height);
 
+        int pillowHeight = height / 4;
+        Rectangle2D pillowRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(), width, pillowHeight);
+
         g.rotate(Math.toRadians(bed.getRotation()), bed.getX() + width / 2.0, bed.getY() + height / 2.0);
 
         g.setColor(Color.LIGHT_GRAY);
@@ -32,6 +35,12 @@ public class BedPainter extends RoomElementPainter {
         g.setColor(Color.BLACK);
         g.setStroke(new BasicStroke(2));
         g.draw(bedRectangle);
+
+        g.setColor(Color.WHITE);
+        g.fill(pillowRectangle);
+
+        g.setColor(Color.BLACK);
+        g.draw(pillowRectangle);
 
         g.setTransform(originalTransform);
     }
@@ -50,3 +59,4 @@ public class BedPainter extends RoomElementPainter {
         return rotatedBed.contains(point);
     }
 }
+
