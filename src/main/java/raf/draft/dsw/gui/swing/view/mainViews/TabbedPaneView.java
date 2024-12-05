@@ -2,12 +2,10 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
-import raf.draft.dsw.model.sync.SyncManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,8 +24,8 @@ public class TabbedPaneView extends JTabbedPane {
     private Map<Building, Color> buildingColors = new HashMap<>();
     @Getter
     private ProjectView projectView;
-    @Getter
-    private SyncManager syncManager;
+//    @Getter
+//    private SyncManager syncManager;
 
     public TabbedPaneView(ProjectView projectView){
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
@@ -37,7 +35,7 @@ public class TabbedPaneView extends JTabbedPane {
     public void loadProject(Project project) {
         clear();
         this.project = project;
-        this.syncManager = MainFrame.getInstance().getSyncManager();
+//        this.syncManager = MainFrame.getInstance().getSyncManager();
         loadRooms();
         addTabs();
         revalidate();
@@ -62,6 +60,22 @@ public class TabbedPaneView extends JTabbedPane {
             setTabComponentAt(getTabCount() - 1, tabLabel);
         }
     }
+
+    public void changeTabName(RoomView updatedTabElement) {
+
+        int tabIndex = rooms.indexOf(updatedTabElement);
+        if (tabIndex == -1) {
+            System.err.println("RoomView not found in the list of tabs.");
+            return;
+        }
+
+        JLabel updatedTabLabel = new JLabel(updatedTabElement.getName());
+        updatedTabLabel.setOpaque(true);
+        updatedTabLabel.setBackground(buildingColors.get(updatedTabElement.getRoom().getParent()));
+
+        setTabComponentAt(tabIndex, updatedTabLabel);
+    }
+
 
     private void loadRooms() {
 

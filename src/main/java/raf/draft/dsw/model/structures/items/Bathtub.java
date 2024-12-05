@@ -12,10 +12,6 @@ public class Bathtub extends RoomItem {
         super(name, parent, x, y, dimensions, rotation);
     }
 
-    @Override
-    public <T> Project getProjectNode(T draftNode) {
-        return null;
-    }
 
     @Override
     public Prototype clone() {

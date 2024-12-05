@@ -1,6 +1,8 @@
 package raf.draft.dsw.model.nodes;
 
 import lombok.*;
+import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.structures.Project;
 
 import java.util.Objects;
@@ -30,5 +32,4 @@ public abstract class DraftNode {
         return Objects.hashCode(name);
     }
 
-    public abstract <T> Project getProjectNode(T draftNode);
 }

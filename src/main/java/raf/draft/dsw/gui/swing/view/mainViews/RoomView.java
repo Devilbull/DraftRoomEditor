@@ -88,14 +88,16 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         *   repaint();
         * */
 
+        this.setName(room.getName());
+        tabbedPane.changeTabName(this);
+
         for(RoomView tabElement : tabbedPane.getRooms()) {
             if(tabElement.getRoom().equals(room)){
                 System.out.println("Usao soba");
 //               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
                 tabElement.repaint();
-               this.setName(room.getName());
-               tabbedPane.revalidate();
-               return;
+                tabbedPane.revalidate();
+//                return;
             }
         }
 

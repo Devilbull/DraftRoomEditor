@@ -1,9 +1,9 @@
 package raf.draft.dsw.gui.swing.controller;
 
-import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
+import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.core.NodeUtils;
@@ -17,9 +17,9 @@ import java.awt.event.KeyEvent;
 import java.util.function.Consumer;
 
 public class ChangeNodeAction extends AbstractRoomAction {
+
     public ChangeNodeAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
-                KeyEvent.VK_A, InputEvent.CTRL_DOWN_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_A, InputEvent.CTRL_DOWN_MASK));
         putValue(SMALL_ICON, loadIcon("/images/author.png", 30, 30));
         putValue(NAME, "Change Node");
         putValue(SHORT_DESCRIPTION, "Change node's name, author, and path");
@@ -34,55 +34,59 @@ public class ChangeNodeAction extends AbstractRoomAction {
             return;
         }
 
-        if (selected.getDraftNode() instanceof Project project) {
-            createEditDialog("Edit Project", project.getName(), project.getAuthor(), project.getResource_path(),
-                    newValues -> {
-                        if (NodeUtils.nameExists(project, newValues[0])) {
-                            NodeUtils.showError(ErrorType.NAME_EXISTS);
-                            return;
-                        }
-                        if(newValues[0].isEmpty()){
-                            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
-                            System.out.println("USao");
-                            return;
-                        }
+        Object draftNode = selected.getDraftNode();
 
-                        project.setName(newValues[0]);
-                        project.setAuthor(newValues[1]);
-                        project.setResource_path(newValues[2]);
-                        MainFrame.getInstance().getDraftTree().renameNode(selected);
-                    });
-        } else if (selected.getDraftNode() instanceof Building building) {
-            createEditDialog("Edit Building", building.getName(), null, null,
-                    newValues -> {
-                        if (NodeUtils.nameExists(building, newValues[0])) {
-                            NodeUtils.showError(ErrorType.NAME_EXISTS);
-                            return;
-                        }
-                        if(newValues[0].isEmpty()){
-                            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
-                            return;
-                        }
-                        building.setName(newValues[0]);
-                        MainFrame.getInstance().getDraftTree().renameNode(selected);
-                    });
-        } else if (selected.getDraftNode() instanceof Room room) {
-            createEditDialog("Edit Room", room.getName(), null, null,
-                    newValues -> {
-                        if (NodeUtils.nameExists(room, newValues[0])) {
-                            NodeUtils.showError(ErrorType.NAME_EXISTS);
-                            return;
-                        }
-                        if(newValues[0].isEmpty()){
-                            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
-                            return;
-                        }
-                        room.setName(newValues[0]);
-                        MainFrame.getInstance().getDraftTree().renameNode(selected);
-                    });
+        if (draftNode instanceof Project project) {
+            handleProjectEdit(selected, project);
+        } else if (draftNode instanceof Building building) {
+            handleBuildingEdit(selected, building);
+        } else if (draftNode instanceof Room room) {
+            handleRoomEdit(selected, room);
         } else {
             NodeUtils.showError(ErrorType.NODE_CANNOT_BE_RENAMED);
         }
+    }
+
+    private void handleProjectEdit(DraftTreeItem selected, Project project) {
+        createEditDialog("Edit Project", project.getName(), project.getAuthor(), project.getResource_path(), newValues -> {
+            if (!validateName(project, newValues[0])) return;
+
+            updateTreeNode(selected, newValues);
+        });
+    }
+
+    private void handleBuildingEdit(DraftTreeItem selected, Building building) {
+        createEditDialog("Edit Building", building.getName(), null, null, newValues -> {
+            if (!validateName(building, newValues[0])) return;
+
+            updateTreeNode(selected, newValues);
+        });
+    }
+
+    private void handleRoomEdit(DraftTreeItem selected, Room room) {
+        createEditDialog("Edit Room", room.getName(), null, null, newValues -> {
+            if (!validateName(room, newValues[0])) return;
+
+            updateTreeNode(selected, newValues);
+        });
+    }
+
+    private boolean validateName(DraftNode node, String newName) {
+        if (newName == null || newName.isEmpty()) {
+            NodeUtils.showError(ErrorType.NAME_CANNOT_BE_EMPTY);
+            return false;
+        }
+
+        if (NodeUtils.nameExists(node, newName)) {
+            NodeUtils.showError(ErrorType.NAME_EXISTS);
+            return false;
+        }
+
+        return true;
+    }
+
+    private void updateTreeNode(DraftTreeItem selected, String[] newValues) {
+        MainFrame.getInstance().getDraftTree().renameNode(selected, newValues);
     }
 
     private void createEditDialog(String title, String name, String author, String path, Consumer<String[]> onSave) {
@@ -110,11 +114,8 @@ public class ChangeNodeAction extends AbstractRoomAction {
         JButton saveButton = new JButton("Save");
         JButton cancelButton = new JButton("Cancel");
 
-        dialog.add(saveButton);
-        dialog.add(cancelButton);
-
         saveButton.addActionListener(_ -> {
-            String[] values = new String[] {
+            String[] values = new String[]{
                     nameField.getText(),
                     authorField != null ? authorField.getText() : null,
                     pathField != null ? pathField.getText() : null
@@ -124,6 +125,10 @@ public class ChangeNodeAction extends AbstractRoomAction {
         });
 
         cancelButton.addActionListener(_ -> dialog.dispose());
+
+        dialog.add(saveButton);
+        dialog.add(cancelButton);
+
         dialog.setLocationRelativeTo(MainFrame.getInstance());
         dialog.setVisible(true);
     }

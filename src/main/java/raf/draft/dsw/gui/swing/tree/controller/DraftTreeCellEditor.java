@@ -56,10 +56,12 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
             return;
         }
 
-        clicked.setName(e.getActionCommand());
-
         // synchronize view with the other app
-        (MainFrame.getInstance().getDraftTree()).renameNode(clicked);
+        (MainFrame.getInstance().getDraftTree()).renameNode(clicked, new String[]{
+                e.getActionCommand(),
+                null,
+                null
+        });
 
     }
 }

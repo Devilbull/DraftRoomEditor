@@ -8,9 +8,11 @@ import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.factory.DraftFactoryUtil;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.gui.swing.tree.controller.TreeMouseListener;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.RoomItem;
 import raf.draft.dsw.model.sync.SyncEvent;
 
@@ -60,12 +62,6 @@ public class DraftTreeImplementation implements DraftTree {
 
         parentNode.addChild(child);
 
-        /* synchronize the model */
-        Project projectNode = child.getProjectNode(child);
-
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
-        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
-
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
@@ -85,8 +81,6 @@ public class DraftTreeImplementation implements DraftTree {
             return;
         }
 
-        DraftNode draftNode = node.getDraftNode();
-
         if (parent instanceof DraftTreeItem parentItem) {
 
             DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
@@ -95,20 +89,7 @@ public class DraftTreeImplementation implements DraftTree {
             parentItem.remove(node);
 
             /* Removing from model */
-            parentNode.removeChild(node.getDraftNode());
-
-            /* synchronize the model */
-            Project projectNode = draftNode.getProjectNode(draftNode);
-
-            SyncEvent syncEvent;
-            if (draftNode instanceof Project) {
-                syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR, projectNode);
-            } else {
-                syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
-            }
-
-            MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
-
+            parentNode.removeChild(node.getDraftNode(), parentNode);
 
             treeModel.reload(parentItem);
             SwingUtilities.updateComponentTreeUI(treeView);
@@ -118,20 +99,10 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
     @Override
-    public void renameNode(DraftTreeItem node) {
-//        node.setName(""); // inside "" some new name from Action in controller
-        // here reload tree if necessary
-
+    public void renameNode(DraftTreeItem node, String[] newValues) {
         DraftNode draftNode = node.getDraftNode();
-        if (draftNode.getName().equals("")) {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NAME_CANNOT_BE_EMPTY);
-            return;
-        }
 
-        /* synchronize the model */
-        Project projectNode = draftNode.getProjectNode(draftNode);
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
-        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
+        ((DraftNodeComposite) draftNode).rename(draftNode, newValues);
     }
 
     @Override

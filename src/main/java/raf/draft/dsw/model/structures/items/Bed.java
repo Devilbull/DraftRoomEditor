@@ -11,11 +11,6 @@ public class Bed  extends RoomItem{
     }
 
     @Override
-    public <T> Project getProjectNode(T draftNode) {
-        return null;
-    }
-
-    @Override
     public Prototype clone() {
         return new Bed(this.getName(), this.getParent(), this.getX(), this.getY(), this.getDimensions(), this.getRotation());
     }

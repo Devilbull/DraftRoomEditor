@@ -7,8 +7,6 @@ import raf.draft.dsw.observer.ISubscriber;
 import raf.draft.dsw.state.StateManager;
 
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 
 public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
     private TabbedPaneView tabbedPane;
@@ -28,7 +26,7 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
     public void setupView(Project project) {
         tabbedPane.loadProject(project);
         headlineView.setupHeadlineView(project.getName(),project.getAuthor());
-        tabbedPane.getSyncManager().addSubscriber(this);
+        project.addSubscriber(this);
         revalidate();
     }
 
@@ -57,10 +55,11 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
     @Override
     public void update(SyncEvent projectEvent) {
         if (projectEvent.getEventType() == SyncEvent.EventType.RELOAD) {
-            setupView(projectEvent.getProject());
+            setupView(tabbedPane.getProject());
         } else if (projectEvent.getEventType() == SyncEvent.EventType.CLEAR) {
             totalClear();
         }
+
 
     }
 

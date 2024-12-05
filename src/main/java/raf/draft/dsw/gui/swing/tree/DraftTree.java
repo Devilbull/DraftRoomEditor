@@ -12,7 +12,7 @@ public interface DraftTree {
     DraftTreeItem getSelectedNode();
     void addChild(DraftTreeItem parent, RoomItem roomItem);
     void removeNode(DraftTreeItem node);
-    void renameNode(DraftTreeItem node);
+    void renameNode(DraftTreeItem node, String[] newValues);
     DraftTreeItem findDraftTreeItem(DraftTreeItem tree, DraftNode node);
     DraftTreeItem getRoot();
 

@@ -35,6 +35,7 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
     public void addChild(DraftNode node) {
         if(node instanceof RoomItem){
             getChildDraftNodes().add(node);
+            ((Room)(node.getParent())).notifySubscribers((Room) node.getParent());
         }
         else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
@@ -56,26 +57,6 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
         for(ISubscriber<Room> subscriber : subscribers){
             subscriber.update(room);
         }
-    }
-
-    /**
-     * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
-     */
-    @Override
-    public <Room> Project getProjectNode(Room node) {
-        if (node instanceof DraftNode) {
-            DraftNode parentNode = ((DraftNode) node).getParent();
-            Project projectNode;
-
-            if (parentNode instanceof Building) {
-                projectNode = (Project) parentNode.getParent();
-            } else {
-                projectNode = (Project) parentNode;
-            }
-
-            return projectNode;
-        }
-        return null;
     }
 
     public int cmToPixels(double cm) {
