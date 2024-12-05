@@ -63,8 +63,10 @@ public class DraftTreeImplementation implements DraftTree {
         /* synchronize the model */
         Project projectNode = child.getProjectNode(child);
 
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
-        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
+//        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
+//        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
+        projectNode.notifySubscribers(syncEvent);
 
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
@@ -98,16 +100,20 @@ public class DraftTreeImplementation implements DraftTree {
             parentNode.removeChild(node.getDraftNode());
 
             /* synchronize the model */
+
+
             Project projectNode = draftNode.getProjectNode(draftNode);
 
             SyncEvent syncEvent;
             if (draftNode instanceof Project) {
-                syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR, projectNode);
+                syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR);
             } else {
-                syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
+                syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
             }
 
-            MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
+            projectNode.notifySubscribers(syncEvent);
+
+//            MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
 
 
             treeModel.reload(parentItem);
@@ -130,8 +136,8 @@ public class DraftTreeImplementation implements DraftTree {
 
         /* synchronize the model */
         Project projectNode = draftNode.getProjectNode(draftNode);
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, projectNode);
-        MainFrame.getInstance().getSyncManager().synchronize(syncEvent);
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
+        projectNode.notifySubscribers(syncEvent);
     }
 
     @Override

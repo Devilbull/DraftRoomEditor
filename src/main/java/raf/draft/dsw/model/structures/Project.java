@@ -14,7 +14,7 @@ import raf.draft.dsw.observer.ISubscriber;
 import java.util.ArrayList;
 
 
-public class Project extends DraftNodeComposite{
+public class Project extends DraftNodeComposite implements IPublisher<SyncEvent> {
     public String name;
     @Setter
     @Getter
@@ -22,6 +22,8 @@ public class Project extends DraftNodeComposite{
     @Setter
     @Getter
     public String resource_path = "/";
+
+    private ArrayList<ISubscriber> subscribers = new ArrayList<>();
 
     public Project(String name, DraftNode parent) {
         super(name, parent);
@@ -44,5 +46,24 @@ public class Project extends DraftNodeComposite{
         return (raf.draft.dsw.model.structures.Project) node;
     }
 
+    @Override
+    public void addSubscriber(ISubscriber<SyncEvent> subscriber) {
+        if(!subscribers.contains(subscriber) && subscriber != null){
+            subscribers.add((ISubscriber<SyncEvent>) subscriber);
+        }
+    }
+
+    @Override
+    public void removeSubscriber(ISubscriber<SyncEvent> subscriber) {
+        if(subscribers.contains(subscriber) && subscriber != null)
+            subscribers.remove(subscriber);
+    }
+
+    @Override
+    public void notifySubscribers(SyncEvent event) {
+        for (ISubscriber<SyncEvent> subscriber : this.subscribers) {
+            subscriber.update(event);
+        }
+    }
 
 }

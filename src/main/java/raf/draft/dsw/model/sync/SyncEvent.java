@@ -11,14 +11,14 @@ public class SyncEvent {
     public enum EventType { RELOAD, CLEAR }
 
     private EventType eventType;
-    private Project project;
+//    private Project project;
 
-    public SyncEvent(EventType eventType, Project project) {
+    public SyncEvent(EventType eventType) {
         this.eventType = eventType;
-        this.project = project;
+//        this.project = project;
     }
 
     public EventType getEventType() { return eventType; }
-    public Project getProject() { return project; }
+//    public Project getProject() { return project; }
 }
 
