@@ -58,26 +58,6 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
         }
     }
 
-    /**
-     * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
-     */
-    @Override
-    public <Room> Project getProjectNode(Room node) {
-        if (node instanceof DraftNode) {
-            DraftNode parentNode = ((DraftNode) node).getParent();
-            Project projectNode;
-
-            if (parentNode instanceof Building) {
-                projectNode = (Project) parentNode.getParent();
-            } else {
-                projectNode = (Project) parentNode;
-            }
-
-            return projectNode;
-        }
-        return null;
-    }
-
     public int cmToPixels(double cm) {
         final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
         final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča

@@ -42,11 +42,6 @@ public class Project extends DraftNodeComposite implements IPublisher<SyncEvent>
     }
 
     @Override
-    public <Project> raf.draft.dsw.model.structures.Project getProjectNode(Project node) {
-        return (raf.draft.dsw.model.structures.Project) node;
-    }
-
-    @Override
     public void addSubscriber(ISubscriber<SyncEvent> subscriber) {
         if(!subscribers.contains(subscriber) && subscriber != null){
             subscribers.add((ISubscriber<SyncEvent>) subscriber);

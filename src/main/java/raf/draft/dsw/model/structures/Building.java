@@ -20,17 +20,4 @@ public class Building extends DraftNodeComposite {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
         }
     }
-
-    /**
-     * Because TabbedPaneView.java realised completely by type Project (all methods requires object Project to do smth) so here we just get Project.
-     * and don't implement Observer pattern for Building
-     */
-    @Override
-    public <Building> Project getProjectNode(Building node) {
-        if (node instanceof DraftNode) {
-            Project projectNode = (Project)((DraftNode) node).getParent();
-            return projectNode;
-        }
-        return null;
-    }
 }

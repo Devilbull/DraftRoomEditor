@@ -119,11 +119,17 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
     @Override
-    public void renameNode(DraftTreeItem node) {
-//        node.setName(""); // inside "" some new name from Action in controller
-        // here reload tree if necessary
-
+    public void renameNode(DraftTreeItem node, String[] newValues) {
         DraftNode draftNode = node.getDraftNode();
+
+        if (draftNode instanceof Project project) {
+            if (newValues[1] != null && newValues[2] != null) {
+                project.setAuthor(newValues[1]);
+                project.setResource_path(newValues[2]);
+            }
+        }
+        draftNode.setName(newValues[0]);
+
         if (draftNode.getName().equals("")) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NAME_CANNOT_BE_EMPTY);
             return;

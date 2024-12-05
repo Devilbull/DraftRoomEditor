@@ -29,6 +29,4 @@ public abstract class DraftNode {
     public int hashCode() {
         return Objects.hashCode(name);
     }
-
-    public abstract <T> Project getProjectNode(T draftNode);
 }

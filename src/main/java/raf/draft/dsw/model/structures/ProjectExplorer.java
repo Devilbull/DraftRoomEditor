@@ -18,8 +18,4 @@ public class ProjectExplorer extends DraftNodeComposite {
             }
         }
     }
-
-    /* This method cannot exist for ProjectExplorer */
-    @Override
-    public <ProjectExplorer> Project getProjectNode(ProjectExplorer node) { return null; }
 }

@@ -11,11 +11,6 @@ public class Table extends RoomItem{
     }
 
     @Override
-    public <T> Project getProjectNode(T draftNode) {
-        return null;
-    }
-
-    @Override
     public Prototype clone() {
         return new Table(this.getName(), this.getParent(), this.getX(), this.getY(), this.getDimensions(), this.getRotation());
     }
