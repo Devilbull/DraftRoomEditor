@@ -17,8 +17,10 @@ public class EditRoomState implements State {
                     roomView.getRoom().getPixelDimensions().width,
                     roomView.getRoom().getPixelDimensions().height
             ));
+            roomView.getTabbedPane().getProjectView().startSelectionState();
             roomView.getRoom().notifySubscribers(roomView.getRoom());
         }
+
     }
 
     @Override
