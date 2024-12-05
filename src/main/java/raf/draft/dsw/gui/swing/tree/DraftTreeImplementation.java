@@ -122,18 +122,7 @@ public class DraftTreeImplementation implements DraftTree {
     public void renameNode(DraftTreeItem node, String[] newValues) {
         DraftNode draftNode = node.getDraftNode();
 
-        if (draftNode instanceof Project project) {
-            if (newValues[1] != null && newValues[2] != null) {
-                project.setAuthor(newValues[1]);
-                project.setResource_path(newValues[2]);
-            }
-        }
-        draftNode.setName(newValues[0]);
-
-        if (draftNode.getName().equals("")) {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NAME_CANNOT_BE_EMPTY);
-            return;
-        }
+        ((DraftNodeComposite) draftNode).rename(draftNode, newValues);
 
         /* synchronize the model */
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);

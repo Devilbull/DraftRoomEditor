@@ -2,6 +2,9 @@ package raf.draft.dsw.model.nodes;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.message.ErrorType;
+import raf.draft.dsw.model.structures.Project;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +40,21 @@ public abstract class DraftNodeComposite extends DraftNode {
 
         // Remove the node itself from the parent's child list
         childDraftNodes.remove(node);
+    }
+
+    public void rename(DraftNode draftNode, String[] newValues) {
+        if (draftNode.getName().equals("")) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NAME_CANNOT_BE_EMPTY);
+            return;
+        }
+
+        if (draftNode instanceof Project project) {
+            if (newValues[1] != null && newValues[2] != null) {
+                project.setAuthor(newValues[1]);
+                project.setResource_path(newValues[2]);
+            }
+        }
+        draftNode.setName(newValues[0]);
     }
 
     public DraftNode getChildByName(String name) {
