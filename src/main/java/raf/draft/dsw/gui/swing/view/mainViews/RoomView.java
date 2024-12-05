@@ -25,10 +25,14 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
     private TabbedPaneView tabbedPane;
     @Getter
+    @Setter
     private double zoom;
     private ArrayList<RoomElementPainter> selectedElements = new ArrayList<>();
     // selectionList = ListPainter
     private ArrayList<RoomElementPainter> painters = new ArrayList<>();
+    @Setter
+    @Getter
+    private Point2D zoomPoint = new Point2D.Double(0, 0);
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
         this.room = room;
@@ -76,6 +80,24 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         for (RoomElementPainter painter : painters) {
             painter.paint(g2d);
         }
+    }
+    public void zoomIn() {
+        setZoom(zoom*1.1);
+    }
+
+    public void zoomOut() {
+        setZoom(zoom/1.1);
+    }
+    public void setZoom(double zoom) {
+        if(zoom > 3)
+            this.zoom = 3;
+        else if (zoom < 0.3)
+            this.zoom = 0.3;
+        else
+            this.zoom = zoom;
+
+        setPreferredSize(new Dimension((int)((int)Toolkit.getDefaultToolkit().getScreenSize().getWidth()*3*zoom), (int)((int)Toolkit.getDefaultToolkit().getScreenSize().getHeight()*3*zoom)));
+        repaint();
     }
 
     @Override
