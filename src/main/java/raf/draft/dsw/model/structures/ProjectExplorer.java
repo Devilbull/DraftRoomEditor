@@ -2,6 +2,7 @@ package raf.draft.dsw.model.structures;
 
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.model.sync.SyncEvent;
 
 public class ProjectExplorer extends DraftNodeComposite {
 
@@ -16,6 +17,8 @@ public class ProjectExplorer extends DraftNodeComposite {
             if (!this.getChildDraftNodes().contains(project)){
                 this.getChildDraftNodes().add(project);
             }
+
+            project.notifySubscribers(new SyncEvent(SyncEvent.EventType.RELOAD));
         }
     }
 }

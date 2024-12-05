@@ -31,12 +31,10 @@ public class Project extends DraftNodeComposite implements IPublisher<SyncEvent>
 
     @Override
     public void addChild(DraftNode node) {
-        if(node instanceof Building){
+        if(node instanceof Building || node instanceof Room) {
             getChildDraftNodes().add(node);
-        } else if(node instanceof Room){
-            getChildDraftNodes().add(node);
-        }
-        else{
+            this.notifySubscribers(new SyncEvent(SyncEvent.EventType.RELOAD));
+        } else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
         }
     }

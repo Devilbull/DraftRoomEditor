@@ -35,6 +35,7 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
     public void addChild(DraftNode node) {
         if(node instanceof RoomItem){
             getChildDraftNodes().add(node);
+            ((Room)(node.getParent())).notifySubscribers((Room) node.getParent());
         }
         else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);

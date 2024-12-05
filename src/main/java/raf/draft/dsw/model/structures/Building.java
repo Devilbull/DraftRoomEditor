@@ -15,6 +15,7 @@ public class Building extends DraftNodeComposite {
     public void addChild(DraftNode node) {
         if(node instanceof Room){
             getChildDraftNodes().add(node);
+            ((Project)(node.getParent().getParent())).notifySubscribers(new SyncEvent(SyncEvent.EventType.RELOAD));
         }
         else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);

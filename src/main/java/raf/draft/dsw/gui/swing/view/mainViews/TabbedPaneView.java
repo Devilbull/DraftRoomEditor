@@ -61,6 +61,22 @@ public class TabbedPaneView extends JTabbedPane {
         }
     }
 
+    public void changeTabName(RoomView updatedTabElement) {
+
+        int tabIndex = rooms.indexOf(updatedTabElement);
+        if (tabIndex == -1) {
+            System.err.println("RoomView not found in the list of tabs.");
+            return;
+        }
+
+        JLabel updatedTabLabel = new JLabel(updatedTabElement.getName());
+        updatedTabLabel.setOpaque(true);
+        updatedTabLabel.setBackground(buildingColors.get(updatedTabElement.getRoom().getParent()));
+
+        setTabComponentAt(tabIndex, updatedTabLabel);
+    }
+
+
     private void loadRooms() {
 
         for(DraftNode d : project.getChildDraftNodes()){

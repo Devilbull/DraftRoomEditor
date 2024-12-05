@@ -62,13 +62,6 @@ public class DraftTreeImplementation implements DraftTree {
 
         parentNode.addChild(child);
 
-        /* synchronize the model */
-
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-
-        synchronizeTheModel(syncEvent, parentNode, child);
-
-
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
@@ -88,8 +81,6 @@ public class DraftTreeImplementation implements DraftTree {
             return;
         }
 
-        DraftNode draftNode = node.getDraftNode();
-
         if (parent instanceof DraftTreeItem parentItem) {
 
             DraftNodeComposite parentNode = (DraftNodeComposite) parentItem.getDraftNode();
@@ -98,18 +89,7 @@ public class DraftTreeImplementation implements DraftTree {
             parentItem.remove(node);
 
             /* Removing from model */
-            parentNode.removeChild(node.getDraftNode());
-
-            /* synchronize the model */
-
-            SyncEvent syncEvent;
-            if (draftNode instanceof Project) {
-                syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR);
-            } else {
-                syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-            }
-
-            synchronizeTheModel(syncEvent, parentNode, draftNode);
+            parentNode.removeChild(node.getDraftNode(), parentNode);
 
             treeModel.reload(parentItem);
             SwingUtilities.updateComponentTreeUI(treeView);
@@ -123,14 +103,6 @@ public class DraftTreeImplementation implements DraftTree {
         DraftNode draftNode = node.getDraftNode();
 
         ((DraftNodeComposite) draftNode).rename(draftNode, newValues);
-
-        /* synchronize the model */
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-
-        DraftNode parentNode = draftNode.getParent();
-
-        synchronizeTheModel(syncEvent, parentNode, draftNode);
-
     }
 
     @Override
@@ -156,18 +128,6 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public DraftTreeItem getRoot() {
         return (DraftTreeItem) treeModel.getRoot();
-    }
-
-    private void synchronizeTheModel(SyncEvent syncEvent, DraftNode parentNode, DraftNode childNode) {
-        if (parentNode instanceof Project) {
-            ((Project) parentNode).notifySubscribers(syncEvent);
-        } else if (parentNode instanceof Building) {
-            ((Project) parentNode.getParent()).notifySubscribers(syncEvent);
-        } else if (parentNode instanceof Room) {
-            ((Room) parentNode).notifySubscribers((Room) parentNode);
-        } else if (parentNode instanceof ProjectExplorer) {
-            ((Project) childNode).notifySubscribers(syncEvent);
-        }
     }
 
 }
