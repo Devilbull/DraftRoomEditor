@@ -3,6 +3,7 @@ package raf.draft.dsw.model.structures.items;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Project;
 
+import javax.swing.*;
 import java.awt.*;
 
 public class Bed  extends RoomItem{
@@ -14,4 +15,5 @@ public class Bed  extends RoomItem{
     public Prototype clone() {
         return new Bed(this.getName(), this.getParent(), this.getX(), this.getY(), this.getDimensions(), this.getRotation());
     }
+
 }
