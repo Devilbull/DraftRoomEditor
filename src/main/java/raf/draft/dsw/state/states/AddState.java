@@ -1,40 +1,125 @@
 package raf.draft.dsw.state.states;
 
+import raf.draft.dsw.core.ElementChooser;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
-import raf.draft.dsw.gui.swing.view.painters.BedPainter;
-import raf.draft.dsw.model.structures.items.Bed;
+import raf.draft.dsw.gui.swing.view.painters.*;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.items.*;
 import raf.draft.dsw.state.State;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
+import java.util.Objects;
 
 public class AddState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
+        // Konvertujemo globalne koordinate u lokalne koordinate sobe
         Point2D localPosition = roomView.toLocalCoordinates(position);
+        String str = ElementChooser.showElementChooser();
 
-        Dimension bedDimensions = askForBedDimensions();
-        if (bedDimensions == null) {
+        // Pitamo korisnika za dimenzije objekta (npr. Door, Bed, Sink, itd.)
+        Dimension elementDimensions = askForDimensions();
+        if (elementDimensions == null) {
             return;
         }
 
-        Bed bed = new Bed("bed1", roomView.getRoom(),
-                (int) localPosition.getX(), (int) localPosition.getY(),
-                bedDimensions, 0);
+        if (Objects.equals(str, "Bed")) {
+            Bed bed = new Bed("Bed", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            BedPainter bedPainter = new BedPainter(bed);
+            roomView.addPainter(bedPainter);
 
-        BedPainter bp = new BedPainter(bed);
-        bp.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
+        } else if (Objects.equals(str, "Door")) {
+            Door door = new Door("Door", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            DoorPainter doorPainter = new DoorPainter(door);
+            roomView.addPainter(doorPainter);
 
-        roomView.addPainter(bp);
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, door);
+        } else if (Objects.equals(str, "Sink")) {
+            Sink sink = new Sink("Sink", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            SinkPainter sinkPainter = new SinkPainter(sink);
+            roomView.addPainter(sinkPainter);
 
-        DraftTree draftTree = MainFrame.getInstance().getDraftTree();
-        DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
-        MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, sink);
+        } else if (Objects.equals(str, "Toilet")) {
+            Toilet toilet = new Toilet("Toilet", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            ToiletPainter toiletPainter = new ToiletPainter(toilet);
+            roomView.addPainter(toiletPainter);
+
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, toilet);
+        } else if (Objects.equals(str, "Table")) {
+            Table table = new Table("Table", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            TablePainter tablePainter = new TablePainter(table);
+            roomView.addPainter(tablePainter);
+
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, table);
+        } else if (Objects.equals(str, "Bathtub")) {
+            Bathtub bathtub = new Bathtub("Bathtub", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            BathtubPainter bathtubPainter = new BathtubPainter(bathtub);
+            roomView.addPainter(bathtubPainter);
+
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bathtub);
+        } else if (Objects.equals(str, "Boiler")) {
+            Boiler boiler = new Boiler("Boiler", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            BoilerPainter boilerPainter = new BoilerPainter(boiler);
+            roomView.addPainter(boilerPainter);
+
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, boiler);
+        } else if (Objects.equals(str, "Wardrobe")) {
+            Wardrobe wardrobe = new Wardrobe("Wardrobe", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            WardrobePainter wardrobePainter = new WardrobePainter(wardrobe);
+            roomView.addPainter(wardrobePainter);
+
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, wardrobe);
+        } else if (Objects.equals(str, "WashingMachine")) {
+            WashingMachine washingMachine = new WashingMachine("WashingMachine", (DraftNode) roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(),
+                    elementDimensions, 0);
+            WashingMachinePainter washingMachinePainter = new WashingMachinePainter(washingMachine);
+            roomView.addPainter(washingMachinePainter);
+
+            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+            MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, washingMachine);
+        }
     }
 
 
@@ -58,7 +143,7 @@ public class AddState implements State {
 //        System.out.println("mouseWheelMoved working");
     }
 
-    private Dimension askForBedDimensions() {
+    private Dimension askForDimensions() {
         JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
 
         JTextField widthField = new JTextField();
@@ -84,13 +169,13 @@ public class AddState implements State {
 
                 if (width <= 0 || height <= 0) {
                     JOptionPane.showMessageDialog(null, "Dimensions must be positive numbers.", "Error", JOptionPane.ERROR_MESSAGE);
-                    return askForBedDimensions();
+                    return askForDimensions();
                 }
 
                 return new Dimension(width, height);
             } catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(null, "Please enter valid numeric values.", "Error", JOptionPane.ERROR_MESSAGE);
-                return askForBedDimensions();
+                return askForDimensions();
             }
         }
 

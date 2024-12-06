@@ -1,0 +1,21 @@
+package raf.draft.dsw.gui.swing.view.painters;
+
+import raf.draft.dsw.model.structures.items.Table;
+
+import java.awt.*;
+import java.awt.geom.Point2D;
+
+public class TablePainter extends RoomElementPainter{
+    private Table table;
+    public TablePainter(Table table) {}
+
+    @Override
+    public void paint(Graphics2D g, double zoom) {
+
+    }
+
+    @Override
+    public boolean elementAt(Point2D point, double zoom) {
+        return false;
+    }
+}

@@ -23,20 +23,21 @@ public class SelectState implements State {
     //Not done after we implement AddState we just need to add SelectedRoomItems and that is it
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
-            startingPoint = position;
+        startingPoint = position;
 
-            roomView.getRoom().notifySubscribers(roomView.getRoom());
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override
     public void mouseDragged(Point2D startingPosition, RoomView roomView) {
-            endingPoint = startingPosition;
-            SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
+        endingPoint = startingPosition;
+        roomView.removeAllSelectionPainters();
+        SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
 
-            roomView.clearPainters();
-            roomView.addPainter(selectionPainter);
 
-            roomView.getRoom().notifySubscribers(roomView.getRoom());
+        roomView.addPainter(selectionPainter);
+
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override
@@ -44,10 +45,10 @@ public class SelectState implements State {
         endingPoint = endingPosition;
         SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
 
-        roomView.clearPainters();
+
         roomView.addPainter(selectionPainter);
 
-
+        roomView.removeAllSelectionPainters();
         startingPoint = null;
         endingPoint = null;
         roomView.getRoom().notifySubscribers(roomView.getRoom());
