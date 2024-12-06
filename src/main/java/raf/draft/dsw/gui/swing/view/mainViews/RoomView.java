@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
+import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
 import raf.draft.dsw.listener.MouseRoomListener;
 import raf.draft.dsw.message.ChangeType;
 import raf.draft.dsw.model.structures.Room;
@@ -27,8 +28,10 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     @Getter
     @Setter
     private double zoom;
+    @Getter
     private ArrayList<RoomElementPainter> selectedElements = new ArrayList<>();
     // selectionList = ListPainter
+    @Getter
     private ArrayList<RoomElementPainter> painters = new ArrayList<>();
     @Setter
     @Getter
@@ -159,6 +162,18 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         double scaleY = (panelHeight / (double) pixelDimensions.height) * zoom;
 
         return Math.min(scaleX, scaleY);
+    }
+
+    //Selection Methods
+    public void selectElement(RoomElementPainter rep) {
+        if (!this.selectedElements.contains(rep)
+                && !(rep instanceof SelectionPainter)) {
+            this.selectedElements.add(rep);
+        }
+    }
+    public void removeAllSelectionPainters() {
+        painters.removeIf(dep -> dep instanceof SelectionPainter);
+        repaint();
     }
 
 
