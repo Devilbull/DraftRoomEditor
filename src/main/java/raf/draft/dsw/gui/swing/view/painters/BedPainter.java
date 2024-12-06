@@ -16,18 +16,20 @@ public class BedPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g) {
+    public void paint(Graphics2D g, double zoom) {
         AffineTransform originalTransform = g.getTransform();
 
-        int width = (int) bed.getDimensions().getWidth();
-        int height = (int) bed.getDimensions().getHeight();
+        double scaledX = bed.getX() * zoom;
+        double scaledY = bed.getY() * zoom;
+        double scaledWidth = bed.getDimensions().getWidth() * zoom;
+        double scaledHeight = bed.getDimensions().getHeight() * zoom;
 
-        Rectangle2D bedRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(), width, height);
+        Rectangle2D bedRectangle = new Rectangle2D.Double(scaledX, scaledY, scaledWidth, scaledHeight);
 
-        int pillowHeight = height / 4;
-        Rectangle2D pillowRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(), width, pillowHeight);
+        double pillowHeight = scaledHeight / 4;
+        Rectangle2D pillowRectangle = new Rectangle2D.Double(scaledX, scaledY, scaledWidth, pillowHeight);
 
-        g.rotate(Math.toRadians(bed.getRotation()), bed.getX() + width / 2.0, bed.getY() + height / 2.0);
+        g.rotate(Math.toRadians(bed.getRotation()), scaledX + scaledWidth / 2.0, scaledY + scaledHeight / 2.0);
 
         g.setColor(Color.LIGHT_GRAY);
         g.fill(bedRectangle);
@@ -46,17 +48,30 @@ public class BedPainter extends RoomElementPainter {
     }
 
     @Override
-    public boolean elementAt(Point2D point) {
-        Rectangle2D bedRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(),
-                bed.getDimensions().getWidth(), bed.getDimensions().getHeight());
+    public boolean elementAt(Point2D point, double zoom) {
+        double scaledX = bed.getX() * zoom;
+        double scaledY = bed.getY() * zoom;
+        double scaledWidth = bed.getDimensions().getWidth() * zoom;
+        double scaledHeight = bed.getDimensions().getHeight() * zoom;
+
+        Rectangle2D bedRectangle = new Rectangle2D.Double(scaledX, scaledY, scaledWidth, scaledHeight);
 
         AffineTransform transform = new AffineTransform();
-        transform.rotate(Math.toRadians(bed.getRotation()),
-                bed.getX() + bed.getDimensions().getWidth() / 2.0,
-                bed.getY() + bed.getDimensions().getHeight() / 2.0);
+        transform.rotate(Math.toRadians(bed.getRotation()), scaledX + scaledWidth / 2.0, scaledY + scaledHeight / 2.0);
 
         Shape rotatedBed = transform.createTransformedShape(bedRectangle);
         return rotatedBed.contains(point);
     }
-}
 
+    public void ensureWithinBounds(Dimension roomDimensions) {
+        int maxX = (int) (roomDimensions.width - bed.getDimensions().getWidth());
+        int maxY = (int) (roomDimensions.height - bed.getDimensions().getHeight());
+
+        if (bed.getX() < 0) bed.setX(0);
+        if (bed.getY() < 0) bed.setY(0);
+        if (bed.getX() > maxX) bed.setX(maxX);
+        if (bed.getY() > maxY) bed.setY(maxY);
+    }
+
+
+}

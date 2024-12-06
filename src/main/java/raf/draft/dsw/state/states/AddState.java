@@ -15,18 +15,22 @@ import java.awt.geom.Point2D;
 public class AddState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
+        Point2D localPosition = roomView.toLocalCoordinates(position);
 
-        Bed bed = new Bed("bed1", roomView.getRoom(), (int) position.getX(), (int) position.getY(), new Dimension(9, 20), 0);
+        Bed bed = new Bed("bed1", roomView.getRoom(),
+                (int) localPosition.getX(), (int) localPosition.getY(),
+                new Dimension(9, 20), 0);
+
         BedPainter bp = new BedPainter(bed);
+        bp.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
 
         roomView.addPainter(bp);
 
         DraftTree draftTree = MainFrame.getInstance().getDraftTree();
-
         DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
-
         MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
     }
+
 
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
