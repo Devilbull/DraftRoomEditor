@@ -9,7 +9,7 @@ import java.awt.geom.Point2D;
 public abstract class RoomElementPainter {
 
     private RoomItem roomItem;
-    public abstract void paint(Graphics2D g);
+    public abstract void paint(Graphics2D g, double zoom);
 
-    public abstract boolean elementAt(Point2D point);
+    public abstract boolean elementAt(Point2D point, double zoom);
 }

@@ -53,38 +53,32 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
-
+        double scale = getScale();
         Dimension pixelDimensions = room.getPixelDimensions();
-
-
-        int panelWidth = getWidth();
-        int panelHeight = getHeight();
-
-
-        double scaleX = (panelWidth / (double) pixelDimensions.width) * zoom;
-        double scaleY = (panelHeight / (double) pixelDimensions.height) * zoom;
-        double scale = Math.min(scaleX, scaleY);
-
-
         int scaledWidth = (int) (pixelDimensions.width * scale);
         int scaledHeight = (int) (pixelDimensions.height * scale);
 
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+        int offsetX = (panelWidth - scaledWidth) / 2; // Смещение по X
+        int offsetY = (panelHeight - scaledHeight) / 2; // Смещение по Y
 
-        int x = (panelWidth - scaledWidth) / 2;
-        int y = (panelHeight - scaledHeight) / 2;
         g2d.setColor(Color.BLACK);
         g2d.setStroke(new BasicStroke(2));
-        g2d.drawRect(x, y, scaledWidth, scaledHeight);
+        g2d.drawRect(offsetX, offsetY, scaledWidth, scaledHeight);
 
+        g2d.translate(offsetX, offsetY);
+        g2d.scale(scale, scale);
 
         for (RoomElementPainter painter : painters) {
-            painter.paint(g2d);
+            painter.paint(g2d, scale);
         }
     }
+
+
     public void zoomIn() {
         setZoom(zoom*1.1);
     }
-
     public void zoomOut() {
         setZoom(zoom/1.1);
     }
@@ -102,13 +96,6 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
 
     @Override
     public void update(Room room) {
-
-        /*
-        * update(Notification notification) {
-        *   new BedPainter( bed ) bp;
-        *   paintersList.add(bp)
-        *   repaint();
-        * */
 
         this.setName(room.getName());
         tabbedPane.changeTabName(this);
@@ -137,4 +124,42 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         painters.clear();
         repaint(); // Očistite i osvežite prikaz
     }
+
+    public Point2D toLocalCoordinates(Point2D globalPoint) {
+        double scale = getScale();
+
+        Dimension pixelDimensions = room.getPixelDimensions();
+        int scaledWidth = (int) (pixelDimensions.width * scale);
+        int scaledHeight = (int) (pixelDimensions.height * scale);
+
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+        int offsetX = (panelWidth - scaledWidth) / 2;
+        int offsetY = (panelHeight - scaledHeight) / 2;
+
+        double localX = (globalPoint.getX() - offsetX) / scale;
+        double localY = (globalPoint.getY() - offsetY) / scale;
+
+        return new Point2D.Double(localX, localY);
+    }
+
+
+    public Point2D toGlobalCoordinates(Point2D localPoint) {
+        double globalX = localPoint.getX() * zoom + getX();
+        double globalY = localPoint.getY() * zoom + getY();
+        return new Point2D.Double(globalX, globalY);
+    }
+
+    public double getScale() {
+        Dimension pixelDimensions = room.getPixelDimensions();
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+
+        double scaleX = (panelWidth / (double) pixelDimensions.width) * zoom;
+        double scaleY = (panelHeight / (double) pixelDimensions.height) * zoom;
+
+        return Math.min(scaleX, scaleY);
+    }
+
+
 }

@@ -30,7 +30,7 @@ public class SelectionPainter extends RoomElementPainter{
 
 
     @Override
-    public void paint(Graphics2D g) {
+    public void paint(Graphics2D g, double zoom) {
         float[] dashPattern = {5, 5};
         g.setStroke(new BasicStroke(2, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
                 1.0f, dashPattern, 0));
@@ -39,7 +39,7 @@ public class SelectionPainter extends RoomElementPainter{
     }
 
     @Override
-    public boolean elementAt(Point2D point) {
+    public boolean elementAt(Point2D point, double zoom) {
         if (point.getX() >= this.startPoint.getX()
                 && point.getY() >= this.startPoint.getY()
                 && point.getX() <= this.startPoint.getX() + this.dimension.getWidth()
