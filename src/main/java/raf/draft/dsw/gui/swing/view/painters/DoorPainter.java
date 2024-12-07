@@ -10,6 +10,7 @@ public class DoorPainter extends RoomElementPainter{
     private Door door;
 
     public DoorPainter(Door door) {
+        roomItem = door;
         this.door = door;
     }
 

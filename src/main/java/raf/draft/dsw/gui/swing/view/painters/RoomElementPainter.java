@@ -8,7 +8,7 @@ import java.awt.geom.Point2D;
 @Getter
 public abstract class RoomElementPainter {
 
-    private RoomItem roomItem;
+    protected RoomItem roomItem;
     public abstract void paint(Graphics2D g, double zoom);
 
     public abstract boolean elementAt(Point2D point, double zoom);

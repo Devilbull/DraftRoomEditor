@@ -9,6 +9,7 @@ public class WashingMachinePainter extends RoomElementPainter{
     private WashingMachine washingMachine;
 
     public WashingMachinePainter(WashingMachine washingMachine) {
+        roomItem = washingMachine;
         this.washingMachine = washingMachine;
     }
 

@@ -1,6 +1,7 @@
 package raf.draft.dsw.state.states;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
+import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
 import raf.draft.dsw.observer.IPublisher;
 import raf.draft.dsw.observer.ISubscriber;
@@ -23,26 +24,39 @@ public class SelectState implements State {
     //Not done after we implement AddState we just need to add SelectedRoomItems and that is it
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
+        roomView.getSelectedElements().clear();
+        System.out.println(position);
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(rep.elementAt(position,roomView.getScale())){
+                roomView.selectElement(rep);
+
+            }
+        }
+        /*
+        System.out.println(roomView.getSelectedElements().size());
+        System.out.println(roomView.getPainters().size());
+        System.out.println(roomView.getSelectedElements().getFirst().getRoomItem().getX());*/
         startingPoint = position;
+
 
         roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override
     public void mouseDragged(Point2D startingPosition, RoomView roomView) {
-        endingPoint = startingPosition;
+        /*endingPoint = startingPosition;
         roomView.removeAllSelectionPainters();
         SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
 
 
         roomView.addPainter(selectionPainter);
 
-        roomView.getRoom().notifySubscribers(roomView.getRoom());
+        roomView.getRoom().notifySubscribers(roomView.getRoom());*/
     }
 
     @Override
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
-        endingPoint = endingPosition;
+        /*endingPoint = endingPosition;
         SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
 
 
@@ -51,7 +65,7 @@ public class SelectState implements State {
         roomView.removeAllSelectionPainters();
         startingPoint = null;
         endingPoint = null;
-        roomView.getRoom().notifySubscribers(roomView.getRoom());
+        roomView.getRoom().notifySubscribers(roomView.getRoom());*/
     }
 
     @Override

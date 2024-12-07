@@ -9,6 +9,7 @@ public class WardrobePainter extends RoomElementPainter{
     private Wardrobe wardrobe;
 
     public WardrobePainter(Wardrobe wardrobe) {
+        roomItem = wardrobe;
         this.wardrobe = wardrobe;
     }
 

@@ -11,6 +11,7 @@ public class BathtubPainter extends RoomElementPainter{
     private Bathtub bathtub;
 
     public BathtubPainter(Bathtub bathtub) {
+        roomItem = bathtub;
         this.bathtub = bathtub;
     }
 

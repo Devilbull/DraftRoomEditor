@@ -10,6 +10,7 @@ public class BoilerPainter extends RoomElementPainter{
     private Boiler boiler;
 
     public BoilerPainter(Boiler boiler) {
+        roomItem = boiler;
         this.boiler = boiler;
     }
 

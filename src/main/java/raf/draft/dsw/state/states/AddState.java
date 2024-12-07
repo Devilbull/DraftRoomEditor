@@ -35,7 +35,7 @@ public class AddState implements State {
                     elementDimensions, 0);
             BedPainter bedPainter = new BedPainter(bed);
             roomView.addPainter(bedPainter);
-
+            bedPainter.ensureWithinBounds(elementDimensions);
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
