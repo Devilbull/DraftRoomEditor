@@ -9,6 +9,7 @@ public class SinkPainter extends RoomElementPainter{
     private Sink sink;
 
     public SinkPainter(Sink sink) {
+        roomItem = sink;
         this.sink = sink;
     }
 

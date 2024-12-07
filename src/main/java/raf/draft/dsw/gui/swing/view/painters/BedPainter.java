@@ -12,6 +12,7 @@ public class BedPainter extends RoomElementPainter {
     private Bed bed;
 
     public BedPainter(Bed bed) {
+        roomItem = bed;
         this.bed = bed;
     }
 

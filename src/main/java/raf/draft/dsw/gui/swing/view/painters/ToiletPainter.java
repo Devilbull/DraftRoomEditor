@@ -9,6 +9,7 @@ public class ToiletPainter extends RoomElementPainter{
     private Toilet toilet;
 
     public ToiletPainter(Toilet toilet) {
+        roomItem = toilet;
         this.toilet = toilet;
     }
 

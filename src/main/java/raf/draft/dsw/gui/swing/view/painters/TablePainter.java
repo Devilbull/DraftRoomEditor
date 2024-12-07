@@ -7,7 +7,10 @@ import java.awt.geom.Point2D;
 
 public class TablePainter extends RoomElementPainter{
     private Table table;
-    public TablePainter(Table table) {}
+    public TablePainter(Table table) {
+        roomItem = table;
+        this.table = table;
+    }
 
     @Override
     public void paint(Graphics2D g, double zoom) {
