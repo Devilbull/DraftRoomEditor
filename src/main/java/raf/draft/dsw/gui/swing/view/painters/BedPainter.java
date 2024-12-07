@@ -17,13 +17,17 @@ public class BedPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double zoom) {
+    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
         AffineTransform originalTransform = g.getTransform();
 
-        double scaledX = bed.getX() * zoom;
-        double scaledY = bed.getY() * zoom;
-        double scaledWidth = bed.getDimensions().getWidth() * zoom;
-        double scaledHeight = bed.getDimensions().getHeight() * zoom;
+        double scaledX = bed.getX() * scale;
+        double scaledY = bed.getY() * scale;
+        double scaledWidth = bed.getDimensions().getWidth() * scale;
+        double scaledHeight = bed.getDimensions().getHeight() * scale;
+
+        System.out.println("BedPainter: ");
+        System.out.println("ScaledX: " + scaledX + ", ScaledY: " + scaledY);
+        System.out.println("ScaledWidth: " + scaledWidth + ", ScaledHeight: " + scaledHeight);
 
         Rectangle2D bedRectangle = new Rectangle2D.Double(scaledX, scaledY, scaledWidth, scaledHeight);
 
@@ -65,8 +69,8 @@ public class BedPainter extends RoomElementPainter {
     }
 
     public void ensureWithinBounds(Dimension roomDimensions) {
-        int maxX = (int) (roomDimensions.width - bed.getDimensions().getWidth());
-        int maxY = (int) (roomDimensions.height - bed.getDimensions().getHeight());
+        int maxX = roomDimensions.width - (int) bed.getDimensions().getWidth();
+        int maxY = roomDimensions.height - (int) bed.getDimensions().getHeight();
 
         if (bed.getX() < 0) bed.setX(0);
         if (bed.getY() < 0) bed.setY(0);

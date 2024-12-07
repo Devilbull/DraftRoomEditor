@@ -59,10 +59,12 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
         }
     }
 
-    public int cmToPixels(double cm) {
-        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
-        final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
-        return (int) (cm * CM_TO_INCH * DPI);
+    private int cmToPixels(double cm) {
+//        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
+//        final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
+//        return (int) (cm * CM_TO_INCH * DPI);
+        final double PIXELS_PER_CM = 10; // 10 пикселей на 1 см
+        return (int) (cm * PIXELS_PER_CM);
     }
     public Dimension getPixelDimensions() {
         return new Dimension(

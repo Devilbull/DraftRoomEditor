@@ -16,14 +16,14 @@ public class BathtubPainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double zoom) {
+    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
         AffineTransform originalTransform = g.getTransform();
 
 
-        double scaledX = bathtub.getX() * zoom;
-        double scaledY = bathtub.getY() * zoom;
-        double scaledWidth = bathtub.getDimensions().getWidth() * zoom;
-        double scaledHeight = bathtub.getDimensions().getHeight() * zoom;
+        double scaledX = bathtub.getX() * scale;
+        double scaledY = bathtub.getY() * scale;
+        double scaledWidth = bathtub.getDimensions().getWidth() * scale;
+        double scaledHeight = bathtub.getDimensions().getHeight() * scale;
 
 
         Rectangle2D bathtubRectangle = new Rectangle2D.Double(scaledX, scaledY, scaledWidth, scaledHeight);

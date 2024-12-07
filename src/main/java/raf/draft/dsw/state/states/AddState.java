@@ -33,12 +33,20 @@ public class AddState implements State {
             Bed bed = new Bed("Bed", (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
+
+            System.out.println("Creating Bed:");
+            System.out.println("X: " + bed.getX() + ", Y: " + bed.getY());
+            System.out.println("Width: " + bed.getDimensions().getWidth() + ", Height: " + bed.getDimensions().getHeight());
+
             BedPainter bedPainter = new BedPainter(bed);
             roomView.addPainter(bedPainter);
-            bedPainter.ensureWithinBounds(elementDimensions);
+//            bedPainter.ensureWithinBounds(elementDimensions);
+            bedPainter.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
+
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
+
         } else if (Objects.equals(str, "Door")) {
             Door door = new Door("Door", (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
@@ -149,9 +157,9 @@ public class AddState implements State {
         JTextField widthField = new JTextField();
         JTextField heightField = new JTextField();
 
-        panel.add(new JLabel("Width (in pixels):"));
+        panel.add(new JLabel("Width (in cm):"));
         panel.add(widthField);
-        panel.add(new JLabel("Height (in pixels):"));
+        panel.add(new JLabel("Height (in cm):"));
         panel.add(heightField);
 
         int result = JOptionPane.showConfirmDialog(

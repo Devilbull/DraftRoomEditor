@@ -4,7 +4,6 @@ import lombok.Getter;
 
 import java.awt.*;
 import java.awt.geom.Dimension2D;
-import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 @Getter
@@ -30,7 +29,7 @@ public class SelectionPainter extends RoomElementPainter{
 
 
     @Override
-    public void paint(Graphics2D g, double zoom) {
+    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
         float[] dashPattern = {5, 5};
         g.setStroke(new BasicStroke(2, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
                 1.0f, dashPattern, 0));

@@ -14,7 +14,7 @@ public class WardrobePainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double zoom) {
+    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
 
     }
 
