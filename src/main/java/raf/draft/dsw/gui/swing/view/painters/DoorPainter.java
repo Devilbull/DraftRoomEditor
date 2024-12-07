@@ -15,13 +15,13 @@ public class DoorPainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double zoom) {
+    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
         AffineTransform originalTransform = g.getTransform();
 
-        double scaledX = door.getX() * zoom;
-        double scaledY = door.getY() * zoom;
-        double scaledWidth = door.getDimensions().getWidth() * zoom;
-        double scaledHeight = door.getDimensions().getHeight() * zoom;
+        double scaledX = door.getX() * scale;
+        double scaledY = door.getY() * scale;
+        double scaledWidth = door.getDimensions().getWidth() * scale;
+        double scaledHeight = door.getDimensions().getHeight() * scale;
 
     }
 

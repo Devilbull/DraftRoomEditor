@@ -13,10 +13,22 @@ public class EditRoomState implements State {
         System.out.println("EditRoomState: mouseClicked");
         roomView.getRoom().showDimensionInputDialog();
         if(roomView.getRoom().getWidth() != 0) {
-            roomView.setPreferredSize(new Dimension(
-                    roomView.getRoom().getPixelDimensions().width,
-                    roomView.getRoom().getPixelDimensions().height
-            ));
+//            roomView.setPreferredSize(new Dimension(
+//                    roomView.getRoom().getPixelDimensions().width,
+//                    roomView.getRoom().getPixelDimensions().height
+//            ));
+
+            // Рассчитываем масштаб для отображения комнаты
+            double scale = roomView.getScale();
+            Dimension scaledDimensions = new Dimension(
+                    (int) (roomView.getRoom().getPixelDimensions().width * scale),
+                    (int) (roomView.getRoom().getPixelDimensions().height * scale)
+            );
+
+            // Устанавливаем размеры roomView с учётом масштаба
+            roomView.setPreferredSize(scaledDimensions);
+
+//            roomView.setPreferredSize(roomView.getRoom().getPixelDimensions());
             roomView.getTabbedPane().getProjectView().startSelectionState();
             roomView.getRoom().notifySubscribers(roomView.getRoom());
         }
