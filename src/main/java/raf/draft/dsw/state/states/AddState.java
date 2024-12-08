@@ -18,9 +18,9 @@ import java.util.Objects;
 
 public class AddState implements State {
     @Override
-    public void mouseClicked(Point2D position, RoomView roomView) {
+    public void mouseClicked(Point2D localPosition, RoomView roomView) {
         // Konvertujemo globalne koordinate u lokalne koordinate sobe
-        Point2D localPosition = roomView.toLocalCoordinates(position);
+
         String str = ElementChooser.showElementChooser();
 
         // Pitamo korisnika za dimenzije objekta (npr. Door, Bed, Sink, itd.)
@@ -30,21 +30,16 @@ public class AddState implements State {
         }
 
         if (Objects.equals(str, "Bed")) {
-            Bed bed = new Bed("Bed", (DraftNode) roomView.getRoom(),
-                    (int) localPosition.getX(), (int) localPosition.getY(),
-                    elementDimensions, 0);
-
-            System.out.println("Creating Bed:");
-            System.out.println("X: " + bed.getX() + ", Y: " + bed.getY());
-            System.out.println("Width: " + bed.getDimensions().getWidth() + ", Height: " + bed.getDimensions().getHeight());
-
-            BedPainter bedPainter = new BedPainter(bed);
-            roomView.addPainter(bedPainter);
-//            bedPainter.ensureWithinBounds(elementDimensions);
-            bedPainter.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
+            Bed bed = new Bed("bed1", roomView.getRoom(),
+                    (int) localPosition.getX(), (int) localPosition.getY(), elementDimensions, 0);
+            BedPainter bp = new BedPainter(bed);
+            bp.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
+            roomView.addPainter(bp);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
+
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
 
         } else if (Objects.equals(str, "Door")) {

@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.view.painters;
 
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.model.structures.items.WashingMachine;
 
 import java.awt.*;
@@ -14,12 +15,13 @@ public class WashingMachinePainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
+    public void paint(Graphics2D g, double scale) {
 
     }
 
+
     @Override
-    public boolean elementAt(Point2D point, double zoom) {
+    public boolean elementAt(Point2D point) {
         return false;
     }
 }

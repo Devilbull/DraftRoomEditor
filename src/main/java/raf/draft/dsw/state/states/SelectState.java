@@ -25,19 +25,14 @@ public class SelectState implements State {
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
         roomView.getSelectedElements().clear();
-        System.out.println(position);
-        for(RoomElementPainter rep : roomView.getPainters()){
-            if(rep.elementAt(position,roomView.getScale())){
-                roomView.selectElement(rep);
 
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(rep.elementAt(position)){
+                roomView.selectElement(rep);
+                System.out.println("Usao");
             }
         }
-        /*
-        System.out.println(roomView.getSelectedElements().size());
-        System.out.println(roomView.getPainters().size());
-        System.out.println(roomView.getSelectedElements().getFirst().getRoomItem().getX());*/
         startingPoint = position;
-
 
         roomView.getRoom().notifySubscribers(roomView.getRoom());
     }

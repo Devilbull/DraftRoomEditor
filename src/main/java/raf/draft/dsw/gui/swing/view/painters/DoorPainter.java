@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.view.painters;
 
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.model.structures.items.Door;
 
 import java.awt.*;
@@ -15,7 +16,7 @@ public class DoorPainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
+    public void paint(Graphics2D g, double scale) {
         AffineTransform originalTransform = g.getTransform();
 
         double scaledX = door.getX() * scale;
@@ -25,8 +26,10 @@ public class DoorPainter extends RoomElementPainter{
 
     }
 
+
+
     @Override
-    public boolean elementAt(Point2D point, double zoom) {
+    public boolean elementAt(Point2D point) {
         return false;
     }
 }
