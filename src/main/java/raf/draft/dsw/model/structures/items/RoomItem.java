@@ -6,9 +6,10 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 import java.awt.*;
 @Getter
-@Setter
 public abstract class RoomItem extends DraftNode implements Prototype{
     //We need to add Location but will ask Dimitrije to make sure i do it right
+
+    @Setter
     private int x, y;
     private Dimension dimensions;
     //goes from 0 to 3 clockwise
@@ -17,24 +18,20 @@ public abstract class RoomItem extends DraftNode implements Prototype{
         super(name, parent);
         this.x = x;
         this.y = y;
-        this.dimensions = toPixelDimensions(dimensions);
+        this.dimensions = dimensions;
         this.rotation = rotation;
     }
 
+    public abstract Prototype clone();
     public int cmToPixels(double cm) {
-//        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
-//        final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
-//        return (int) (cm * CM_TO_INCH * DPI);
-        final double PIXELS_PER_CM = 7; // 10 пикселей на 1 см
-        return (int) (cm * PIXELS_PER_CM);
+        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
+        final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
+        return (int) (cm * CM_TO_INCH * DPI);
     }
-
-    public Dimension toPixelDimensions(Dimension dimension) {
+    public Dimension getPixelDimensions() {
         return new Dimension(
-                cmToPixels(dimension.getWidth()),
-                cmToPixels(dimension.getHeight())
+                cmToPixels(dimensions.width),
+                cmToPixels(dimensions.height)
         );
     }
-
-    public abstract Prototype clone();
 }

@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.view.painters;
 
 import lombok.Getter;
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 
 import java.awt.*;
 import java.awt.geom.Dimension2D;
@@ -29,7 +30,7 @@ public class SelectionPainter extends RoomElementPainter{
 
 
     @Override
-    public void paint(Graphics2D g, double scale, int offsetX, int offsetY) {
+    public void paint(Graphics2D g, double scale) {
         float[] dashPattern = {5, 5};
         g.setStroke(new BasicStroke(2, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
                 1.0f, dashPattern, 0));
@@ -37,8 +38,9 @@ public class SelectionPainter extends RoomElementPainter{
         g.draw(shape);
     }
 
+
     @Override
-    public boolean elementAt(Point2D point, double zoom) {
+    public boolean elementAt(Point2D point) {
         if (point.getX() >= this.startPoint.getX()
                 && point.getY() >= this.startPoint.getY()
                 && point.getX() <= this.startPoint.getX() + this.dimension.getWidth()
