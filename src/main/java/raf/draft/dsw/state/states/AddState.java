@@ -51,7 +51,7 @@ public class AddState implements State {
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
                 if(rep.isThereAnotherObject(localPosition, bp, roomView)){
-                    JOptionPane.showMessageDialog(null, "There are exist another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
             }

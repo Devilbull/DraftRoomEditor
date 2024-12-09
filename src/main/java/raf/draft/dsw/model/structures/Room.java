@@ -18,6 +18,7 @@ import java.awt.*;
 import java.util.ArrayList;
 
 public class Room extends DraftNodeComposite implements IPublisher<Room> {
+    @Getter
     private final ArrayList<ISubscriber<Room>> subscribers = new ArrayList<>();
     @Getter
     @Setter

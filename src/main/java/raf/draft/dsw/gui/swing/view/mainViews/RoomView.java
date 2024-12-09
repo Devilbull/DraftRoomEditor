@@ -70,7 +70,7 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         g2d.setStroke(new BasicStroke(2));
         g2d.drawRect(x, y, scaledWidth, scaledHeight);
 
-        System.out.println("Scale: " + scale);
+
         for (RoomElementPainter painter : painters) {
             painter.paint(g2d,scale);
         }
@@ -120,7 +120,7 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
 
 //               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
                 tabElement.repaint();
-                tabbedPane.revalidate();
+                //tabbedPane.revalidate();
 //                return;
             }
         }

@@ -7,6 +7,7 @@ import raf.draft.dsw.observer.IPublisher;
 import raf.draft.dsw.observer.ISubscriber;
 import raf.draft.dsw.state.State;
 
+import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ public class SelectState implements State {
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
         roomView.getSelectedElements().clear();
-
+        System.out.println(position);
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(position, roomView)){
                 roomView.selectElement(rep);
@@ -39,28 +40,47 @@ public class SelectState implements State {
 
     @Override
     public void mouseDragged(Point2D startingPosition, RoomView roomView) {
-        /*endingPoint = startingPosition;
+        endingPoint = startingPosition;
         roomView.removeAllSelectionPainters();
-        SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
 
+        SelectionPainter selectionPainter = selectionMethod(startingPosition, roomView);;
 
         roomView.addPainter(selectionPainter);
 
-        roomView.getRoom().notifySubscribers(roomView.getRoom());*/
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
+    }
+
+    private SelectionPainter selectionMethod(Point2D startingPosition, RoomView roomView) {
+        SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(!(rep instanceof SelectionPainter)){
+                Point2D point = new Point2D.Double(rep.getRoomItem().getX(), rep.getRoomItem().getY());
+                Dimension size = rep.getRoomItem().getDimensions();
+                if (rep.elementAt(startingPosition,roomView)
+                        || selectionPainter.elementAt(point,roomView)
+                        || selectionPainter.elementAt(new Point2D.Double(point.getX() + size.width, point.getY()),roomView)
+                        || selectionPainter.elementAt(new Point2D.Double(point.getX(), point.getY() + size.height),roomView)
+                        || selectionPainter.elementAt(new Point2D.Double(point.getX() + size.width, point.getY() + size.height),roomView)){
+                    roomView.selectElement(rep);
+                }
+            }
+
+
+        }
+        return selectionPainter;
     }
 
     @Override
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
-        /*endingPoint = endingPosition;
-        SelectionPainter selectionPainter = new SelectionPainter(startingPoint, endingPoint);
-
-
+        endingPoint = endingPosition;
+        SelectionPainter selectionPainter = selectionMethod(endingPoint, roomView);
+        System.out.println(roomView.getSelectedElements().size());
         roomView.addPainter(selectionPainter);
 
         roomView.removeAllSelectionPainters();
         startingPoint = null;
         endingPoint = null;
-        roomView.getRoom().notifySubscribers(roomView.getRoom());*/
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override

@@ -33,7 +33,8 @@ public class TabbedPaneView extends JTabbedPane {
     }
 
     public void loadProject(Project project) {
-        clear();
+        System.out.println("Ulaz Load");
+        //clear();
         this.project = project;
 //        this.syncManager = MainFrame.getInstance().getSyncManager();
         loadRooms();
@@ -81,7 +82,11 @@ public class TabbedPaneView extends JTabbedPane {
 
         for(DraftNode d : project.getChildDraftNodes()){
             if(d instanceof Room){
-               rooms.add( new RoomView((Room)d,this));
+
+                if(((Room) d).getSubscribers().isEmpty()) {
+                    RoomView roomView = new RoomView((Room) d, this);
+                    rooms.add(roomView);
+                }
             }else if(d instanceof Building){
                 Building building = (Building)d;
 
@@ -89,8 +94,11 @@ public class TabbedPaneView extends JTabbedPane {
 
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
-                        RoomView roomView = new RoomView((Room)dt,this);
-                        rooms.add(roomView);
+                        if(((Room) dt).getSubscribers().isEmpty()){
+                            RoomView roomView = new RoomView((Room)dt,this);
+                            rooms.add(roomView);
+                        }
+
                     }
                 }
             }
