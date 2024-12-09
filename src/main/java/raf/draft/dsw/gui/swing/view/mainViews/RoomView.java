@@ -55,22 +55,14 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
-
         Dimension pixelDimensions = room.getPixelDimensions();
-
-
         int panelWidth = getWidth();
         int panelHeight = getHeight();
 
-
-        double scaleX = (panelWidth / (double) pixelDimensions.width) ;
-        double scaleY = (panelHeight / (double) pixelDimensions.height) ;
-        double scale = Math.min(scaleX, scaleY);
-
+        double scale = getScale();
 
         int scaledWidth = (int) (pixelDimensions.width * scale);
         int scaledHeight = (int) (pixelDimensions.height * scale);
-
 
         int x = (panelWidth - scaledWidth) / 2;
         int y = (panelHeight - scaledHeight) / 2;
@@ -82,6 +74,14 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
         for (RoomElementPainter painter : painters) {
             painter.paint(g2d,scale);
         }
+    }
+    public double getScale() {
+        Dimension pixelDimensions = room.getPixelDimensions();
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+        double scaleX = (panelWidth / (double) pixelDimensions.width) ;
+        double scaleY = (panelHeight / (double) pixelDimensions.height) ;
+        return Math.min(scaleX, scaleY);
     }
     public void zoomIn() {
         setZoom(zoom*1.1);

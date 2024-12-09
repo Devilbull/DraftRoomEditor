@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.view.painters;
 
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.model.structures.items.Bed;
 
 import java.awt.*;
@@ -49,21 +50,25 @@ public class BedPainter extends RoomElementPainter {
     }
 
     @Override
-    public boolean elementAt(Point2D point) {
+    public boolean elementAt(Point2D point, RoomView roomView) {
+
+        // getScale
+        double scale = roomView.getScale();
+
         Point2D bpPosition = new  Point2D.Double(bed.getX(), bed.getY());
-        Dimension2D bpSize = bed.getDimensions();
+        Dimension2D bpSize = bed.getPixelDimensions();
 
         if(point.getX() >= bpPosition.getX() && point.getY() >= bpPosition.getY()
-                && point.getX() <= bpPosition.getX()+bpSize.getWidth()
-                && point.getY() <= bpPosition.getY() + bpSize.getHeight())
+                && point.getX() <= bpPosition.getX()+(bpSize.getWidth()*scale)
+                && point.getY() <= bpPosition.getY()+(bpSize.getHeight()*scale))
             return true;
 
         return false;
     }
 
     public void ensureWithinBounds(Dimension roomDimensions) {
-        int maxX = roomDimensions.width - (int) bed.getDimensions().getWidth();
-        int maxY = roomDimensions.height - (int) bed.getDimensions().getHeight();
+        int maxX = roomDimensions.width - (int) bed.getPixelDimensions().getWidth();
+        int maxY = roomDimensions.height - (int) bed.getPixelDimensions().getHeight();
 
         if (bed.getX() < 0) bed.setX(0);
         if (bed.getY() < 0) bed.setY(0);

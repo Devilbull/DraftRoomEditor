@@ -27,7 +27,7 @@ public class SelectState implements State {
         roomView.getSelectedElements().clear();
 
         for(RoomElementPainter rep : roomView.getPainters()){
-            if(rep.elementAt(position)){
+            if(rep.elementAt(position, roomView)){
                 roomView.selectElement(rep);
                 System.out.println("Usao");
             }
