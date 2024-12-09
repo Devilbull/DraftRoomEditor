@@ -21,6 +21,13 @@ public class AddState implements State {
     public void mouseClicked(Point2D localPosition, RoomView roomView) {
         // Konvertujemo globalne koordinate u lokalne koordinate sobe
 
+        // If user clicked at another object
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(rep.elementAt(localPosition, roomView)){
+                return;
+            }
+        }
+
         String str = ElementChooser.showElementChooser();
 
         // Pitamo korisnika za dimenzije objekta (npr. Door, Bed, Sink, itd.)
@@ -33,7 +40,17 @@ public class AddState implements State {
             Bed bed = new Bed("bed1", roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(), elementDimensions, 0);
             BedPainter bp = new BedPainter(bed);
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, bp, roomView)){
+                    JOptionPane.showMessageDialog(null, "There are exist another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            // Checks if object is out of room borders
             bp.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
+
             roomView.addPainter(bp);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();

@@ -29,7 +29,7 @@ public class DoorPainter extends RoomElementPainter{
 
 
     @Override
-    public boolean elementAt(Point2D point) {
+    public boolean elementAt(Point2D point, RoomView roomView) {
         return false;
     }
 }

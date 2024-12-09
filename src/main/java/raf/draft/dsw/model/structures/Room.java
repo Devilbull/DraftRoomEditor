@@ -64,6 +64,7 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
         final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
         return (int) (cm * CM_TO_INCH * DPI);
     }
+
     public Dimension getPixelDimensions() {
         return new Dimension(
                 cmToPixels(this.width),
@@ -95,8 +96,8 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
 
         if (result == JOptionPane.OK_OPTION) {
             try {
-                this.width = Integer.parseInt(widthField.getText());
-                this.height = Integer.parseInt(heightField.getText());
+                 this.width = Integer.parseInt(widthField.getText());
+                 this.height = Integer.parseInt(heightField.getText());
 
                 correctInput = true;
             } catch (NumberFormatException e) {
@@ -104,9 +105,9 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
                 showDimensionInputDialog();
             }
         }else{
-            // MOramo da obrisemo trenutni Room ako kliknemo cancel ili exit na popUp window
-            // jer samo ako unesemo validne velicine trebamo da ga napravimo
-            //   MainFrame.getInstance().getDraftTree().removeNode(this);
+          // MOramo da obrisemo trenutni Room ako kliknemo cancel ili exit na popUp window
+          // jer samo ako unesemo validne velicine trebamo da ga napravimo
+         //   MainFrame.getInstance().getDraftTree().removeNode(this);
             return;
         }
 

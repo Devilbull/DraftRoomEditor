@@ -40,7 +40,7 @@ public class SelectionPainter extends RoomElementPainter{
 
 
     @Override
-    public boolean elementAt(Point2D point) {
+    public boolean elementAt(Point2D point, RoomView roomView) {
         if (point.getX() >= this.startPoint.getX()
                 && point.getY() >= this.startPoint.getY()
                 && point.getX() <= this.startPoint.getX() + this.dimension.getWidth()
