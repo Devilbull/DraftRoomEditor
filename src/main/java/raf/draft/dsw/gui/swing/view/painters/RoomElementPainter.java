@@ -35,4 +35,35 @@ public abstract class RoomElementPainter {
 
         return intersects;
     }
+
+    public boolean ensureWithinBounds(Point2D point, RoomElementPainter painter, RoomView roomView) {
+
+        // Getting coordinates of room
+        Dimension pixelDimensions = roomView.getRoom().getPixelDimensions();
+        int panelWidth = roomView.getWidth();
+        int panelHeight = roomView.getHeight();
+
+        double scale = roomView.getScale();
+
+        int scaledWidth = (int) (pixelDimensions.width * scale);
+        int scaledHeight = (int) (pixelDimensions.height * scale);
+
+        int roomX = (panelWidth - scaledWidth) / 2;
+        int roomY = (panelHeight - scaledHeight) / 2;
+        double roomWidth = pixelDimensions.getWidth() * scale;
+        double roomHeight = pixelDimensions.getHeight() * scale;
+
+        double objectX = point.getX();
+        double objectY = point.getY();
+        double objectWidth = painter.roomItem.getPixelDimensions().getWidth() * scale;
+        double objectHeight = painter.roomItem.getPixelDimensions().getHeight() * scale;
+
+        boolean withinBounds =
+                objectX >= roomX &&
+                        objectY >= roomY &&
+                        objectX + objectWidth <= roomX + roomWidth &&
+                        objectY + objectHeight <= roomY + roomHeight;
+
+        return withinBounds;
+    }
 }

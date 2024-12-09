@@ -66,14 +66,5 @@ public class BedPainter extends RoomElementPainter {
         return false;
     }
 
-    public void ensureWithinBounds(Dimension roomDimensions) {
-        int maxX = roomDimensions.width - (int) bed.getPixelDimensions().getWidth();
-        int maxY = roomDimensions.height - (int) bed.getPixelDimensions().getHeight();
-
-        if (bed.getX() < 0) bed.setX(0);
-        if (bed.getY() < 0) bed.setY(0);
-        if (bed.getX() > maxX) bed.setX(maxX);
-        if (bed.getY() > maxY) bed.setY(maxY);
-    }
 }
 

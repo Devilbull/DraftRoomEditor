@@ -19,7 +19,8 @@ import java.util.Objects;
 public class AddState implements State {
     @Override
     public void mouseClicked(Point2D localPosition, RoomView roomView) {
-        // Konvertujemo globalne koordinate u lokalne koordinate sobe
+
+        System.out.println("localPosition" + localPosition);
 
         // If user clicked at another object
         for(RoomElementPainter rep : roomView.getPainters()){
@@ -41,6 +42,12 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(), elementDimensions, 0);
             BedPainter bp = new BedPainter(bed);
 
+            // Checks if object is out of room borders
+            if (!bp.ensureWithinBounds(localPosition, bp, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
                 if(rep.isThereAnotherObject(localPosition, bp, roomView)){
@@ -48,8 +55,7 @@ public class AddState implements State {
                     return;
                 }
             }
-            // Checks if object is out of room borders
-            bp.ensureWithinBounds(roomView.getRoom().getPixelDimensions());
+
 
             roomView.addPainter(bp);
 
