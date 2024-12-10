@@ -5,6 +5,8 @@ import raf.draft.dsw.model.structures.items.Boiler;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Dimension2D;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 
 public class BoilerPainter extends RoomElementPainter{
@@ -20,27 +22,25 @@ public class BoilerPainter extends RoomElementPainter{
         AffineTransform originalTransform = g.getTransform();
 
 
-        double scaledX = boiler.getX() * scale;
-        double scaledY = boiler.getY() * scale;
-        double scaledWidth = boiler.getDimensions().getWidth() * scale;
-        double scaledHeight = boiler.getDimensions().getHeight() * scale;
+        Dimension pixelDimensions = boiler.getPixelDimensions();
 
-        g.rotate(Math.toRadians(boiler.getRotation()), scaledX + scaledWidth / 2.0, scaledY + scaledHeight / 2.0);
+        int width = (int) (pixelDimensions.getWidth() *scale);
+        int height = (int) (pixelDimensions.getHeight() *scale);
+
+        g.rotate(Math.toRadians(boiler.getRotation()), boiler.getX() + width / 2.0, boiler.getY() + height / 2.0);
         g.setColor(Color.WHITE);
-        g.fillOval((int) scaledX, (int) scaledY, (int) scaledWidth, (int) scaledHeight);
+        g.fillOval(boiler.getX(), boiler.getY(), width, height);
 
 
         g.setColor(Color.BLACK);
-        g.drawOval((int) scaledX, (int) scaledY, (int) scaledWidth, (int) scaledHeight);
+        g.drawOval(boiler.getX(), boiler.getY(), width, height);
 
 
         g.setColor(Color.RED);
-        int xCenter = (int) (scaledX + scaledWidth / 2);
-        int yCenter = (int) (scaledY + scaledHeight / 2);
-
-
-        int size = Math.min((int) scaledWidth, (int) scaledHeight) / 4;
-
+        g.setColor(Color.RED);
+        int xCenter =  (boiler.getX() + width / 2);
+        int yCenter =  (boiler.getY() + height / 2);
+        int size = Math.min( width,  height) / 4;
 
         g.drawLine(xCenter - size, yCenter - size, xCenter + size, yCenter + size);
         g.drawLine(xCenter + size, yCenter - size, xCenter - size, yCenter + size);
@@ -52,6 +52,13 @@ public class BoilerPainter extends RoomElementPainter{
 
     @Override
     public boolean elementAt(Point2D point, RoomView roomView) {
-        return false;
+        double scale = roomView.getScale();
+
+        double width = boiler.getPixelDimensions().getWidth() * scale;
+        double height = boiler.getPixelDimensions().getHeight() * scale;
+
+        Shape elipse = new Ellipse2D.Double(boiler.getX(), boiler.getY(), width, height);
+
+        return elipse.contains(point);
     }
 }

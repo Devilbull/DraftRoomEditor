@@ -1,15 +1,57 @@
 package raf.draft.dsw.state.states;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
+import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.state.State;
 
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
 
 public class EditState implements State {
+    private Point2D originalPosition = null;
+    private Dimension originalDimension = null;
+
+    private Point2D newPosition = null;
+
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
 
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(rep.elementAt(position, roomView)){
+
+                Dimension newElementDimensions = askForProperties(rep);
+                if (newElementDimensions == null) {
+                    return;
+                }
+                rep.getRoomItem().setDimensions(newElementDimensions);
+                rep.getRoomItem().getPixelDimensions();
+
+                rep.getRoomItem().setX((int) newPosition.getX());
+                rep.getRoomItem().setY((int) newPosition.getY());
+                boolean exists = false;
+                for(RoomElementPainter rep2 : roomView.getPainters()){
+                    if(rep2.elementAt(newPosition, roomView)){
+                        exists = true;
+                        break;
+                    }
+                }
+
+
+                if(!rep.ensureWithinBounds(newPosition,rep,roomView) || exists){
+                    rep.getRoomItem().setX((int) originalPosition.getX());
+                    rep.getRoomItem().setY((int) originalPosition.getY());
+                    rep.getRoomItem().setDimensions(originalDimension);
+                    rep.getRoomItem().getPixelDimensions();
+                    JOptionPane.showMessageDialog(null, "You cannot set your object there", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+            }
+        }
+
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override
@@ -30,5 +72,71 @@ public class EditState implements State {
     @Override
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) {
 
+    }
+
+    public  Dimension askForProperties(RoomElementPainter painter) {
+        JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10));
+
+
+        int currentX = painter.getRoomItem().getX();
+        int currentY = painter.getRoomItem().getY();
+        int currentWidth = painter.getRoomItem().getDimensions().width;
+        int currentHeight = painter.getRoomItem().getDimensions().height;
+
+        originalPosition = new Point2D.Double(currentX, currentY);
+        originalDimension = new Dimension(currentWidth, currentHeight);
+
+
+        JTextField xField = new JTextField(String.valueOf(currentX));
+        JTextField yField = new JTextField(String.valueOf(currentY));
+        JTextField widthField = new JTextField(String.valueOf(currentWidth));
+        JTextField heightField = new JTextField(String.valueOf(currentHeight));
+
+
+        panel.add(new JLabel("X (in cm):"));
+        panel.add(xField);
+        panel.add(new JLabel("Y (in cm):"));
+        panel.add(yField);
+        panel.add(new JLabel("Width (in cm):"));
+        panel.add(widthField);
+        panel.add(new JLabel("Height (in cm):"));
+        panel.add(heightField);
+
+
+        int result = JOptionPane.showConfirmDialog(
+                null,
+                panel,
+                "Enter Room Element Properties",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (result == JOptionPane.OK_OPTION) {
+            try {
+
+                int x = Integer.parseInt(xField.getText());
+                int y = Integer.parseInt(yField.getText());
+                int width = Integer.parseInt(widthField.getText());
+                int height = Integer.parseInt(heightField.getText());
+
+
+
+
+
+                if (x < 0 || y < 0 || width <= 0 || height <= 0) {
+                    JOptionPane.showMessageDialog(null, "X, Y must be non-negative and Width, Height must be positive numbers.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return askForProperties(painter);
+                }
+                newPosition = new Point2D.Double(x, y);
+
+
+                return new Dimension(width, height);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Please enter valid numeric values.", "Error", JOptionPane.ERROR_MESSAGE);
+                return askForProperties(painter);
+            }
+        }
+
+        return null;
     }
 }

@@ -5,6 +5,7 @@ import raf.draft.dsw.model.structures.items.Bathtub;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Dimension2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
@@ -21,14 +22,14 @@ public class BathtubPainter extends RoomElementPainter{
         AffineTransform originalTransform = g.getTransform();
 
 
-        double scaledX = bathtub.getX() * scale;
-        double scaledY = bathtub.getY() * scale;
-        double scaledWidth = bathtub.getDimensions().getWidth() * scale;
-        double scaledHeight = bathtub.getDimensions().getHeight() * scale;
+        Dimension pixelDimensions = bathtub.getPixelDimensions();
+
+        int width = (int) (pixelDimensions.getWidth() *scale);
+        int height = (int) (pixelDimensions.getHeight() *scale);
 
 
-        Rectangle2D bathtubRectangle = new Rectangle2D.Double(scaledX, scaledY, scaledWidth, scaledHeight);
-        g.rotate(Math.toRadians(bathtub.getRotation()), scaledX + scaledWidth / 2.0, scaledY + scaledHeight / 2.0);
+        Rectangle2D bathtubRectangle = new Rectangle2D.Double(bathtub.getX(), bathtub.getY(), width, height);
+        g.rotate(Math.toRadians(bathtub.getRotation()), bathtub.getX() + width / 2.0, bathtub.getY() + height / 2.0);
         g.setColor(Color.LIGHT_GRAY);
         g.fill(bathtubRectangle);
 
@@ -36,10 +37,10 @@ public class BathtubPainter extends RoomElementPainter{
         g.setStroke(new BasicStroke(2));
         g.draw(bathtubRectangle);
 
-        double ellipseWidth = scaledWidth * 0.8;
-        double ellipseHeight = scaledHeight * 0.8;
-        double ellipseX = scaledX + (scaledWidth - ellipseWidth) / 2;
-        double ellipseY = scaledY + (scaledHeight - ellipseHeight) / 2;
+        double ellipseWidth = width * 0.8;
+        double ellipseHeight = height * 0.8;
+        double ellipseX = bathtub.getX() + (width - ellipseWidth) / 2;
+        double ellipseY = bathtub.getY() + (height - ellipseHeight) / 2;
 
 
         g.setColor(Color.BLACK);
@@ -52,6 +53,13 @@ public class BathtubPainter extends RoomElementPainter{
 
     @Override
     public boolean elementAt(Point2D point, RoomView roomView) {
-        return false;
+        double scale = roomView.getScale();
+
+        Point2D bpPosition = new  Point2D.Double(bathtub.getX(), bathtub.getY());
+        Dimension2D bpSize = bathtub.getPixelDimensions();
+
+        return point.getX() >= bpPosition.getX() && point.getY() >= bpPosition.getY()
+                && point.getX() <= bpPosition.getX() + (bpSize.getWidth() * scale)
+                && point.getY() <= bpPosition.getY() + (bpSize.getHeight() * scale);
     }
 }

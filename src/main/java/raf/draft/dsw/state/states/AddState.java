@@ -20,7 +20,6 @@ public class AddState implements State {
     @Override
     public void mouseClicked(Point2D localPosition, RoomView roomView) {
 
-        System.out.println("localPosition" + localPosition);
 
         // If user clicked at another object
         for(RoomElementPainter rep : roomView.getPainters()){
@@ -32,7 +31,7 @@ public class AddState implements State {
         String str = ElementChooser.showElementChooser();
 
         // Pitamo korisnika za dimenzije objekta (npr. Door, Bed, Sink, itd.)
-        Dimension elementDimensions = askForDimensions();
+        Dimension elementDimensions = ElementChooser.askForDimensions();
         if (elementDimensions == null) {
             return;
         }
@@ -169,42 +168,5 @@ public class AddState implements State {
 //        System.out.println("mouseWheelMoved working");
     }
 
-    private Dimension askForDimensions() {
-        JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
 
-        JTextField widthField = new JTextField();
-        JTextField heightField = new JTextField();
-
-        panel.add(new JLabel("Width (in cm):"));
-        panel.add(widthField);
-        panel.add(new JLabel("Height (in cm):"));
-        panel.add(heightField);
-
-        int result = JOptionPane.showConfirmDialog(
-                null,
-                panel,
-                "Enter Bed Dimensions",
-                JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE
-        );
-
-        if (result == JOptionPane.OK_OPTION) {
-            try {
-                int width = Integer.parseInt(widthField.getText());
-                int height = Integer.parseInt(heightField.getText());
-
-                if (width <= 0 || height <= 0) {
-                    JOptionPane.showMessageDialog(null, "Dimensions must be positive numbers.", "Error", JOptionPane.ERROR_MESSAGE);
-                    return askForDimensions();
-                }
-
-                return new Dimension(width, height);
-            } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(null, "Please enter valid numeric values.", "Error", JOptionPane.ERROR_MESSAGE);
-                return askForDimensions();
-            }
-        }
-
-        return null;
-    }
 }
