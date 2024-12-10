@@ -31,11 +31,22 @@ public abstract class RoomItem extends DraftNode implements Prototype{
         return (int) (cm * CM_TO_INCH * DPI);
     }
 
+    public double pixelsToCm(int pixels) {
+        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (напр., 96 на стандартном экране)
+        final double INCH_TO_CM = 2.54; // 1 дюйм = 2.54 см
+        return (pixels / DPI) * INCH_TO_CM;
+    }
+
     public Dimension getPixelDimensions() {
         return new Dimension(
                 cmToPixels(dimensions.width),
                 cmToPixels(dimensions.height)
         );
+    }
+
+    public void setPixelDimenstion(Dimension dimension) {
+        dimensions.width = (int) pixelsToCm(dimension.width);
+        dimensions.height = (int) pixelsToCm(dimension.height);
     }
 
     public abstract Prototype clone();
