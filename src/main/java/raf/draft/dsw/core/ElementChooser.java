@@ -95,7 +95,7 @@ public class ElementChooser {
             }
         });
 
-        // Dodajemo dugmadi na panel
+
         panel.add(doorButton);
         panel.add(bedButton);
         panel.add(tableButton);
@@ -106,9 +106,9 @@ public class ElementChooser {
         panel.add(sinkButton);
         panel.add(toiletButton);
 
-        // Kreiramo pop-up prozor
+
         int option = JOptionPane.showOptionDialog(
-                null,  // frame koji poziva prozor
+                null,
                 panel,  // panel sa dugmadi
                 "Select Element to Add",  // Naslov prozora
                 JOptionPane.DEFAULT_OPTION,  // Opcije za dugmadi
@@ -118,11 +118,51 @@ public class ElementChooser {
                 null   // Nema podrazumevanog dugmeta
         );
 
-        // Provera da li je korisnik zatvorio prozor bez izbora
+
         if (option == JOptionPane.CLOSED_OPTION) {
             System.out.println("Dialog closed without selection.");
         }
 
         return  str[0];
     }
+
+    public static Dimension askForDimensions() {
+        JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
+
+        JTextField widthField = new JTextField();
+        JTextField heightField = new JTextField();
+
+        panel.add(new JLabel("Width (in cm):"));
+        panel.add(widthField);
+        panel.add(new JLabel("Height (in cm):"));
+        panel.add(heightField);
+
+        int result = JOptionPane.showConfirmDialog(
+                null,
+                panel,
+                "Enter Bed Dimensions",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (result == JOptionPane.OK_OPTION) {
+            try {
+                int width = Integer.parseInt(widthField.getText());
+                int height = Integer.parseInt(heightField.getText());
+
+                if (width <= 0 || height <= 0) {
+                    JOptionPane.showMessageDialog(null, "Dimensions must be positive numbers.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return askForDimensions();
+                }
+
+                return new Dimension(width, height);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Please enter valid numeric values.", "Error", JOptionPane.ERROR_MESSAGE);
+                return askForDimensions();
+            }
+        }
+
+        return null;
+    }
+
 }
