@@ -4,10 +4,7 @@ import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.model.structures.items.Bed;
 
 import java.awt.*;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Dimension2D;
-import java.awt.geom.Point2D;
-import java.awt.geom.Rectangle2D;
+import java.awt.geom.*;
 
 public class BedPainter extends RoomElementPainter {
 
