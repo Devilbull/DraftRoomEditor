@@ -33,14 +33,14 @@ public class BedPainter extends RoomElementPainter {
         g.setColor(Color.LIGHT_GRAY);
         g.fill(bedRectangle);
 
-        g.setColor(Color.BLACK);
+        g.setColor(bed.getColor());
         g.setStroke(new BasicStroke(2));
         g.draw(bedRectangle);
 
         g.setColor(Color.WHITE);
         g.fill(pillowRectangle);
 
-        g.setColor(Color.BLACK);
+        g.setColor(bed.getColor());
         g.draw(pillowRectangle);
 
         g.setTransform(originalTransform);

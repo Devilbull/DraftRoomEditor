@@ -27,7 +27,7 @@ public class WardrobePainter extends RoomElementPainter{
         int height = (int) (pixelDimensions.getHeight() *scale);
 
 
-        g.setColor(Color.BLACK);
+        g.setColor(wardrobe.getColor());
         g.drawRect(wardrobe.getX(), wardrobe.getY(), width, height);
 
         //line in mid

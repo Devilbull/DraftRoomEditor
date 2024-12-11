@@ -25,14 +25,15 @@ public class SelectState implements State {
     //Not done after we implement AddState we just need to add SelectedRoomItems and that is it
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
+        unMarkSelectedElements(roomView);
         roomView.getSelectedElements().clear();
         System.out.println(position);
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(position, roomView)){
                 roomView.selectElement(rep);
-                System.out.println("Usao");
             }
         }
+        markSelectedElements(roomView);
         startingPoint = position;
 
         roomView.getRoom().notifySubscribers(roomView.getRoom());
@@ -42,7 +43,7 @@ public class SelectState implements State {
     public void mouseDragged(Point2D startingPosition, RoomView roomView) {
         endingPoint = startingPosition;
         roomView.removeAllSelectionPainters();
-
+        markSelectedElements(roomView);
         SelectionPainter selectionPainter = selectionMethod(startingPosition, roomView);;
 
         roomView.addPainter(selectionPainter);
@@ -75,6 +76,8 @@ public class SelectState implements State {
         endingPoint = endingPosition;
         SelectionPainter selectionPainter = selectionMethod(endingPoint, roomView);
         System.out.println(roomView.getSelectedElements().size());
+
+        markSelectedElements(roomView);
         roomView.addPainter(selectionPainter);
 
         roomView.removeAllSelectionPainters();
@@ -86,6 +89,24 @@ public class SelectState implements State {
     @Override
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) {
 
+    }
+
+    public void markSelectedElements(RoomView roomView) {
+        for(RoomElementPainter rep : roomView.getSelectedElements()){
+            if(!(rep instanceof SelectionPainter)){
+
+                rep.getRoomItem().setColor(Color.BLUE);
+            }
+        }
+
+    }
+    public void unMarkSelectedElements(RoomView roomView){
+        for(RoomElementPainter rep : roomView.getSelectedElements()){
+            if(!(rep instanceof SelectionPainter)){
+                System.out.println(rep.getRoomItem().getName());
+                rep.getRoomItem().setColor(Color.BLACK);
+            }
+        }
     }
 
 

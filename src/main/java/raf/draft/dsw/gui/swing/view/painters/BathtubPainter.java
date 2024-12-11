@@ -33,7 +33,7 @@ public class BathtubPainter extends RoomElementPainter{
         g.setColor(Color.LIGHT_GRAY);
         g.fill(bathtubRectangle);
 
-        g.setColor(Color.BLACK);
+        g.setColor(bathtub.getColor());
         g.setStroke(new BasicStroke(2));
         g.draw(bathtubRectangle);
 

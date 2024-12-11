@@ -32,7 +32,7 @@ public class BoilerPainter extends RoomElementPainter{
         g.fillOval(boiler.getX(), boiler.getY(), width, height);
 
 
-        g.setColor(Color.BLACK);
+        g.setColor(boiler.getColor());
         g.drawOval(boiler.getX(), boiler.getY(), width, height);
 
 
