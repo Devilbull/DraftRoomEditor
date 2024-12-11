@@ -44,7 +44,7 @@ public abstract class RoomItem extends DraftNode implements Prototype{
         );
     }
 
-    public void setPixelDimenstion(Dimension dimension) {
+    public void setPixelDimension(Dimension dimension) {
         dimensions.width = (int) pixelsToCm(dimension.width);
         dimensions.height = (int) pixelsToCm(dimension.height);
     }

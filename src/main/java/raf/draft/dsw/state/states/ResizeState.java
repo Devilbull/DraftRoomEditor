@@ -1,18 +1,23 @@
 package raf.draft.dsw.state.states;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
+import raf.draft.dsw.gui.swing.view.painters.ResizePainter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
+import raf.draft.dsw.model.structures.items.RoomItem;
 import raf.draft.dsw.state.State;
 
 import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 
 public class ResizeState implements State {
 
-    private Point2D startingPoint = null;
-//    private Point2D endingPoint = null;
-    private RoomElementPainter selectedElement = null;
+    private RoomItem selectedElement;
+    private Rectangle2D[] points;
+    private Point2D[] lastPoints = new Point2D[3];
+    private int pos = -1;
+
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
 
@@ -21,59 +26,77 @@ public class ResizeState implements State {
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
 
-        System.out.println("ResizeState: mousePressed");
+        if (!roomView.getSelectedElements().isEmpty()) {
 
-        for (RoomElementPainter rep : roomView.getPainters()) {
-//            Point2D bottomRightCorner = new Point2D.Double(
-//                    rep.getRoomItem().getX() + rep.getRoomItem().getPixelDimensions().getWidth(),
-//                    rep.getRoomItem().getY() + rep.getRoomItem().getPixelDimensions().getHeight()
-//            );
+            RoomElementPainter rep = roomView.getSelectedElements().getFirst();
 
-//            if (position.distance(bottomRightCorner) <= 5) {
-            if (rep.elementAt(position, roomView)) {
-                selectedElement = rep;
-                startingPoint = position;
+            ResizePainter resizePainter = new ResizePainter(rep, roomView.getScale());
+            roomView.addPainter(resizePainter);
 
-                System.out.println("ResizeState: mousePressed: tapped at right down corner");
+            this.selectedElement = rep.getRoomItem();
+            this.points = resizePainter.points;
 
-                break;
+            roomView.getSelectedElements().clear();
+        }
+
+
+        if (points != null) {
+            for (int i = 0; i < points.length; i++) {
+                if (points[i].contains(position)) {
+                    pos = i;
+                    // initialize preDrag points
+                    for(int j = 0; j < 3; j++){
+                        lastPoints[j] = new Point2D.Double(points[j].getX(), points[j].getY());
+                    }
+                    return;
+                }
             }
         }
+
     }
 
     @Override
-    public void mouseDragged(Point2D startingPosition, RoomView roomView) {
+    public void mouseDragged(Point2D secondPosition, RoomView roomView) {
 
-        System.out.println("ResizeState: mouseDragged");
-
-        if (selectedElement == null || startingPoint == null) {
+        if (pos == -1)
             return;
+        if(pos != 2){ //if 2, it's a shape drag
+            points[pos].setRect(secondPosition.getX(),secondPosition.getY(),points[pos].getWidth(),
+                    points[pos].getHeight());
+            int otherEnd = (pos==1)?2:1; //Get the end other than what is being dragged (top-left or bottom-right)
+            //Get the x,y of the centre of the line joining the 2 new diagonal vertices, which will be new points[2]
+            double newPoint2X = points[otherEnd].getX() + (points[pos].getX() - points[otherEnd].getX())/2;
+            double newPoint2Y = points[otherEnd].getY() + (points[pos].getY() - points[otherEnd].getY())/2;
+            points[2].setRect(newPoint2X, newPoint2Y, points[2].getWidth(), points[2].getHeight());
+        }
+        else{ //Shape drag, 1,2,3 points/marker rects need to move equal amounts
+            double deltaX = secondPosition.getX() - lastPoints[2].getX();
+            double deltaY = secondPosition.getY() - lastPoints[2].getY();
+            for(int j = 0; j < 3; j++)
+                points[j].setRect((lastPoints[j].getX() + deltaX),(lastPoints[j].getY() + deltaY),points[j].getWidth(),
+                        points[j].getHeight());
+
         }
 
-        System.out.println("StartingPosition: " + startingPosition);
-        System.out.println("startingPoint: " + startingPoint);
-        double deltaX = startingPosition.getX() - startingPoint.getX();
-        double deltaY = startingPosition.getY() - startingPoint.getY();
+        double scale = roomView.getScale();
 
-        Dimension newDimensions = new Dimension(
-                (int) Math.max(10,selectedElement.getRoomItem().getPixelDimensions().getWidth() + deltaX),
-                (int) Math.max(10,selectedElement.getRoomItem().getPixelDimensions().getHeight() + deltaY)
-        );
-        System.out.println("PixelDimenstion before: " + selectedElement.getRoomItem().getPixelDimensions());
-        selectedElement.getRoomItem().setPixelDimenstion(newDimensions);
-        System.out.println("PixelDimenstion after: " + selectedElement.getRoomItem().getPixelDimensions());
+        int x = (int) points[0].getCenterX();
+        int y = (int) points[0].getCenterY();
+        int width = (int)(Math.abs(points[1].getCenterX()-points[0].getCenterX()) / scale);
+        int height = (int)(Math.abs(points[1].getCenterY()- points[0].getCenterY()) / scale);
 
-//        startingPoint = startingPosition;
+        selectedElement.setX(x);
+        selectedElement.setY(y);
+        selectedElement.setPixelDimension(new Dimension(width, height));
 
         roomView.getRoom().notifySubscribers(roomView.getRoom());
+
+
     }
 
     @Override
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
-        System.out.println("ResizeState: mouseReleased");
-
-        selectedElement = null;
-        startingPoint = null;
+        pos = -1;
     }
 
     @Override
