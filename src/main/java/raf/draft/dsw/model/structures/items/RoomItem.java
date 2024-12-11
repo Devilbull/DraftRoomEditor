@@ -17,6 +17,9 @@ public abstract class RoomItem extends DraftNode implements Prototype{
     @Getter
     //goes from 0 to 3 clockwise
     private int rotation;
+    @Getter
+    @Setter
+    private Color color = Color.BLACK;
     public RoomItem(String name, DraftNode parent,int x,int y, Dimension dimensions, int rotation) {
         super(name, parent);
         this.x = x;
