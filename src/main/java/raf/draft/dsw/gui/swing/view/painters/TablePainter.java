@@ -8,7 +8,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Dimension2D;
 import java.awt.geom.Point2D;
 
-public class TablePainter extends RoomElementPainter {
+public class TablePainter extends RoomElementPainter{
     private Table table;
 
     public TablePainter(Table table) {

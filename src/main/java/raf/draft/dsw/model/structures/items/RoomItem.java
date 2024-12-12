@@ -5,6 +5,8 @@ import lombok.Setter;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 import java.awt.*;
+import java.util.Objects;
+
 @Setter
 public abstract class RoomItem extends DraftNode implements Prototype{
     //We need to add Location but will ask Dimitrije to make sure i do it right
@@ -50,6 +52,19 @@ public abstract class RoomItem extends DraftNode implements Prototype{
     public void setPixelDimension(Dimension dimension) {
         dimensions.width = (int) pixelsToCm(dimension.width);
         dimensions.height = (int) pixelsToCm(dimension.height);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof RoomItem roomItem)) return false;
+        if (!super.equals(o)) return false;
+        return x == roomItem.x && y == roomItem.y;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), x, y);
     }
 
     public abstract Prototype clone();

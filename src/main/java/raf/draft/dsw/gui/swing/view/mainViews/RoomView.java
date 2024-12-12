@@ -5,17 +5,15 @@ import lombok.Setter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
 import raf.draft.dsw.listener.MouseRoomListener;
-import raf.draft.dsw.message.ChangeType;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.items.Prototype;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseWheelEvent;
-import java.awt.event.MouseWheelListener;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
+
 @Getter
 public class RoomView extends JPanel implements ISubscriber<Room> {
 
@@ -28,6 +26,8 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
 
     @Setter
     private double zoom;
+    @Getter
+    private ArrayList<Prototype> clipboard = new ArrayList<>();
 
     private ArrayList<RoomElementPainter> selectedElements = new ArrayList<>();
     // selectionList = ListPainter

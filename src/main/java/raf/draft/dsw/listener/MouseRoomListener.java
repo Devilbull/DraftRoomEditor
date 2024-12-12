@@ -31,7 +31,7 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
             roomView.getTabbedPane().getProjectView().startEditRoomState();
 
         }
-        System.out.println("mousePressed");
+
         roomView.getTabbedPane().getProjectView().getStateManager().getCurrentState().mousePressed(
                 e.getPoint(),roomView);
     }
@@ -45,7 +45,7 @@ public class MouseRoomListener implements MouseListener, MouseMotionListener, Mo
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
 
-        System.out.println("Mouse Wheel Moved ");
+
         double zoom = roomView.getZoom();
         double myXLocationNoZoom = e.getPoint().getX()*(1/ zoom);
         double myYLocationNoZoom = e.getPoint().getY()*(1/ zoom);

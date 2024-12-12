@@ -16,7 +16,8 @@ public class RoomToolBar extends JToolBar {
         add(MainFrame.getInstance().getActionManager().getAction(ActionType.DELETE_ELEMENT));
         add(MainFrame.getInstance().getActionManager().getAction(ActionType.ROTATE_ELEMENT));
         add(MainFrame.getInstance().getActionManager().getAction(ActionType.RESIZE_ELEMENT));
-        add(MainFrame.getInstance().getActionManager().getAction(ActionType.COPY_PASTE_ELEMENT));
+        add(MainFrame.getInstance().getActionManager().getAction(ActionType.COPY_ELEMENT));
+        add(MainFrame.getInstance().getActionManager().getAction(ActionType.PASTE_ELEMENT));
         add(MainFrame.getInstance().getActionManager().getAction(ActionType.EDIT_ROOM));
         add(MainFrame.getInstance().getActionManager().getAction(ActionType.EDIT_ELEMENT));
         add(MainFrame.getInstance().getActionManager().getAction(ActionType.ZOOM));

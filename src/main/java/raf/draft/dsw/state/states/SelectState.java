@@ -3,15 +3,11 @@ package raf.draft.dsw.state.states;
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
-import raf.draft.dsw.observer.IPublisher;
-import raf.draft.dsw.observer.ISubscriber;
 import raf.draft.dsw.state.State;
 
 import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
-import java.util.ArrayList;
-import java.util.List;
 
 public class SelectState implements State {
 
@@ -27,10 +23,11 @@ public class SelectState implements State {
     public void mousePressed(Point2D position, RoomView roomView) {
         unMarkSelectedElements(roomView);
         roomView.getSelectedElements().clear();
-        System.out.println(position);
+
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(position, roomView)){
                 roomView.selectElement(rep);
+                System.out.println(rep.getRoomItem().getX() + " " + rep.getRoomItem().getY());
             }
         }
         markSelectedElements(roomView);

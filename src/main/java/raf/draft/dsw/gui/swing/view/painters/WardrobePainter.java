@@ -8,7 +8,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Dimension2D;
 import java.awt.geom.Point2D;
 
-public class WardrobePainter extends RoomElementPainter{
+public class WardrobePainter extends RoomElementPainter {
     private Wardrobe wardrobe;
 
     public WardrobePainter(Wardrobe wardrobe) {

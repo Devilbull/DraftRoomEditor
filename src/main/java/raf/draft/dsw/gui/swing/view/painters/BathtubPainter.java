@@ -9,7 +9,7 @@ import java.awt.geom.Dimension2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-public class BathtubPainter extends RoomElementPainter{
+public class BathtubPainter extends RoomElementPainter {
     private Bathtub bathtub;
 
     public BathtubPainter(Bathtub bathtub) {
