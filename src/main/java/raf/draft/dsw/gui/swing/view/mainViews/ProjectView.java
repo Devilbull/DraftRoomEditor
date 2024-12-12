@@ -42,7 +42,8 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
     }
     public void startZoomState() { stateManager.setZoomState();}
     public void startAddState() {stateManager.setAddState();}
-    public void startCopyPasteState() {stateManager.setCopyPasteState();}
+    public void startCopyState() {stateManager.setCopyState();}
+    public void startPasteState() {stateManager.setPasteState();}
     public void startDeleteState() {stateManager.setDeleteState();}
     public void startMoveState() {stateManager.setMoveState();}
     public void startEditState() {stateManager.setEditState();}

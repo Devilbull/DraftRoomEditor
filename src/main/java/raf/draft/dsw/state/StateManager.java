@@ -9,7 +9,8 @@ public class StateManager {
     //Add State,Edit Room State,Select State,Resize State,Rotate State,
     // Copy and Paste States,Move State,Zoom State,Edit State,Delete state
     private final AddState addState = new AddState();
-    private final CopyPasteState copyPasteState = new CopyPasteState();
+    private final CopyState copyState = new CopyState();
+    private final PasteState pasteState = new PasteState();
     private final MoveState moveState = new MoveState();
     private final DeleteState deleteState = new DeleteState();
     private final EditState editState = new EditState();
@@ -22,9 +23,10 @@ public class StateManager {
     public void setAddState(){
         currentState = addState;
     }
-    public void setCopyPasteState(){
-        currentState = copyPasteState;
+    public void setCopyState(){
+        currentState = copyState;
     }
+    public void setPasteState(){currentState = pasteState;}
     public void setMoveState(){
         currentState = moveState;
     }

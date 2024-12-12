@@ -6,7 +6,7 @@ import raf.draft.dsw.model.structures.items.Toilet;
 import java.awt.*;
 import java.awt.geom.Point2D;
 
-public class ToiletPainter extends RoomElementPainter{
+public class ToiletPainter extends RoomElementPainter {
     private Toilet toilet;
 
     public ToiletPainter(Toilet toilet) {

@@ -5,10 +5,9 @@ import raf.draft.dsw.model.structures.items.Sink;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 
-public class SinkPainter extends RoomElementPainter{
+public class SinkPainter extends RoomElementPainter {
     private Sink sink;
 
     public SinkPainter(Sink sink) {

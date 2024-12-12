@@ -71,10 +71,16 @@ public enum ActionType {
             return new ResizeStateAction();
         }
     },
-    COPY_PASTE_ELEMENT{
+    COPY_ELEMENT{
         @Override
         public Action createAction() {
-            return new CopyPasteStateAction();
+            return new CopyStateAction();
+        }
+    },
+    PASTE_ELEMENT{
+        @Override
+        public Action createAction() {
+            return new PasteStateAction();
         }
     },
     EDIT_ROOM{

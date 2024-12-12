@@ -1,15 +1,23 @@
 package raf.draft.dsw.state.states;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
+import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.state.State;
 
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
 
-public class CopyPasteState implements State {
+public class CopyState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(rep.elementAt(position,roomView) && !roomView.getClipboard().contains(rep.getRoomItem())){
+                roomView.getClipboard().add(rep.getRoomItem());
 
+            }
+        }
+
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override

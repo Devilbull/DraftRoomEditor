@@ -8,137 +8,95 @@ import raf.draft.dsw.state.State;
 import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
-import java.util.ArrayList;
+import java.awt.geom.Rectangle2D;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MoveState implements State {
-    private Point2D startingPoint = null;
-    private Point2D endingPoint = null;
-    private boolean moveBack = false;
-    private ArrayList<Point2D> moveBackPoints = new ArrayList<>();
+    private Point2D previousPoint = null;
+    private final Map<RoomElementPainter, Point2D> repInitialPositions = new HashMap<>();
 
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) { }
 
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
-        roomView.popSelectionPainter();
-        moveBackPoints.clear();
+        repInitialPositions.clear();
         for (RoomElementPainter rep : roomView.getSelectedElements()) {
-            Point2D lastPosition = new Point2D.Double(rep.getRoomItem().getX(), rep.getRoomItem().getY());
-            moveBackPoints.add(lastPosition);
+            Point2D currentPosition = new Point2D.Double(rep.getRoomItem().getX(), rep.getRoomItem().getY());
+            repInitialPositions.put(rep, currentPosition);
         }
-        startingPoint = position;
+        previousPoint = position;
     }
 
     @Override
     public void mouseDragged(Point2D startingPosition, RoomView roomView) {
-        iLikeToMoveIt(startingPosition, roomView, false);
-        startingPoint = endingPoint;
+        if (previousPoint == null) return;
+
+
+        Point2D point = new Point2D.Double(startingPosition.getX() - previousPoint.getX(), startingPosition.getY() - previousPoint.getY());
+        iLikeToMoveIt(point, roomView);
+
+
+        previousPoint = startingPosition;
     }
 
     @Override
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
-        if (!moveBack) {
-            iLikeToMoveIt(endingPosition, roomView, true);
-        } else {
-            for (int i = 0; i < moveBackPoints.size(); i++) {
-                if (i < roomView.getSelectedElements().size()) {
-                    RoomElementPainter painter = roomView.getSelectedElements().get(i);
-                    painter.getRoomItem().setX((int) moveBackPoints.get(i).getX());
-                    painter.getRoomItem().setY((int) moveBackPoints.get(i).getY());
-                }
-            }
-        }
-        moveBackPoints.clear();
-        startingPoint = null;
-        endingPoint = null;
-        moveBack = false;
-        System.out.println(roomView.getSelectedElements().size());
+        handleCollision(roomView);
+        repInitialPositions.clear();
+        previousPoint = null;
         roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) { }
 
-    public void iLikeToMoveIt(Point2D endingPosition, RoomView roomView, boolean release) {
-        endingPoint = endingPosition;
-        Point2D change = new Point2D.Double(endingPoint.getX() - startingPoint.getX(), endingPoint.getY() - startingPoint.getY());
 
-        ArrayList<RoomElementPainter> changedPainters = changeRoomItemCoordinates(change, roomView);
-
-        if (moveBack && release) {
-            for (int i = 0; i < moveBackPoints.size(); i++) {
-                if (i < changedPainters.size()) {
-                    changedPainters.get(i).getRoomItem().setX((int) moveBackPoints.get(i).getX());
-                    changedPainters.get(i).getRoomItem().setY((int) moveBackPoints.get(i).getY());
-                }
-            }
+    private void iLikeToMoveIt(Point2D point, RoomView roomView) {
+        for (RoomElementPainter rep : roomView.getSelectedElements()) {
+            int newX = (int) (rep.getRoomItem().getX() + point.getX());
+            int newY = (int) (rep.getRoomItem().getY() + point.getY());
+            rep.getRoomItem().setX(newX);
+            rep.getRoomItem().setY(newY);
         }
-
         roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
-    public ArrayList<RoomElementPainter> changeRoomItemCoordinates(Point2D change, RoomView roomView) {
-        ArrayList<RoomElementPainter> changedPainters = roomView.getPainters();
-        ArrayList<RoomElementPainter> selectedPainters = roomView.getSelectedElements();
 
-        if (selectedPainters.isEmpty()) {
-            for (RoomElementPainter rep : changedPainters) {
-                if (!(rep instanceof SelectionPainter)) {
-                    rep.getRoomItem().setX((int) (rep.getRoomItem().getX() + change.getX()));
-                    rep.getRoomItem().setY((int) (rep.getRoomItem().getY() + change.getY()));
-                }
-            }
-        } else {
-            for (RoomElementPainter rep : selectedPainters) {
-                if (!(rep instanceof SelectionPainter)) {
-                    rep.getRoomItem().setX((int) (rep.getRoomItem().getX() + change.getX()));
-                    rep.getRoomItem().setY((int) (rep.getRoomItem().getY() + change.getY()));
-                }
+    private void handleCollision(RoomView roomView) {
+        for (RoomElementPainter rep : roomView.getSelectedElements()) {
+            if (checkCollision(rep, roomView) ||
+                    !rep.ensureWithinBounds(new Point(rep.getRoomItem().getX(), rep.getRoomItem().getY()), rep, roomView)) {
+                moveBackToInitialPosition(rep);
             }
         }
-
-        checkCollision(changedPainters, roomView);
-
-        return changedPainters;
-    }
-
-    private void checkCollision(ArrayList<RoomElementPainter> changedPainters, RoomView roomView) {
-        for (int i = 0; i < changedPainters.size(); i++) {
-            RoomElementPainter rep = changedPainters.get(i);
-            if (!(rep instanceof SelectionPainter)) {
-                Rectangle r1 = new Rectangle(rep.getRoomItem().getX(), rep.getRoomItem().getY(),
-                        rep.getRoomItem().getDimensions().width,
-                        rep.getRoomItem().getDimensions().height);
-
-                for (int j = 0; j < changedPainters.size(); j++) {
-                    if (i == j) continue;
-                    RoomElementPainter other = changedPainters.get(j);
-                    if (!(other instanceof SelectionPainter)) {
-                        Rectangle r2 = new Rectangle(other.getRoomItem().getX(), other.getRoomItem().getY(),
-                                other.getRoomItem().getDimensions().width,
-                                other.getRoomItem().getDimensions().height);
-
-                        if (r1.intersects(r2) || !rep.ensureWithinBounds(new Point((int) r1.getX(), (int) r1.getY()),rep,roomView)) {
-                            moveBack = true;
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-        if(changedPainters.size() == 1){
-            RoomElementPainter rep = changedPainters.getFirst();
-            Rectangle r1 = new Rectangle(rep.getRoomItem().getX(), rep.getRoomItem().getY(),
-                    rep.getRoomItem().getDimensions().width,
-                    rep.getRoomItem().getDimensions().height);
-            if(!rep.ensureWithinBounds(new Point((int) r1.getX(), (int) r1.getY()),rep,roomView)){
-                moveBack = true;
-                return;
-            }
-        }
-        moveBack = false;
     }
 
 
+    private boolean checkCollision(RoomElementPainter currentPainter, RoomView roomView) {
+        Rectangle r1 = new Rectangle(currentPainter.getRoomItem().getX(), currentPainter.getRoomItem().getY(),
+                currentPainter.getRoomItem().getDimensions().width, currentPainter.getRoomItem().getDimensions().height);
+
+        for (RoomElementPainter rep : roomView.getPainters()) {
+            if (currentPainter == rep || rep instanceof SelectionPainter) continue;
+
+            Rectangle2D r2 = new Rectangle2D.Double(rep.getRoomItem().getX(), rep.getRoomItem().getY(),
+                    rep.getRoomItem().getDimensions().width, rep.getRoomItem().getDimensions().height);
+
+            if (r1.intersects(r2)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    private void moveBackToInitialPosition(RoomElementPainter painter) {
+        Point2D initialPosition = repInitialPositions.get(painter);
+        if (initialPosition != null) {
+            painter.getRoomItem().setX((int) initialPosition.getX());
+            painter.getRoomItem().setY((int) initialPosition.getY());
+        }
+    }
 }

@@ -4,11 +4,9 @@ import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.model.structures.items.Door;
 
 import java.awt.*;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Dimension2D;
 import java.awt.geom.Point2D;
 
-public class DoorPainter extends RoomElementPainter{
+public class DoorPainter extends RoomElementPainter {
     private Door door;
 
     public DoorPainter(Door door) {

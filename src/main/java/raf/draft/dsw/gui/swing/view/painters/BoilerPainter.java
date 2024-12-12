@@ -5,11 +5,10 @@ import raf.draft.dsw.model.structures.items.Boiler;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Dimension2D;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 
-public class BoilerPainter extends RoomElementPainter{
+public class BoilerPainter extends RoomElementPainter {
     private Boiler boiler;
 
     public BoilerPainter(Boiler boiler) {

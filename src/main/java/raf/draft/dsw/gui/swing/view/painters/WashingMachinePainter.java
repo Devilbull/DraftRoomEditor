@@ -6,7 +6,7 @@ import raf.draft.dsw.model.structures.items.WashingMachine;
 import java.awt.*;
 import java.awt.geom.Point2D;
 
-public class WashingMachinePainter extends RoomElementPainter{
+public class WashingMachinePainter extends RoomElementPainter {
     private WashingMachine washingMachine;
 
     public WashingMachinePainter(WashingMachine washingMachine) {
