@@ -4,7 +4,9 @@ import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.ResizePainter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.RoomItem;
+import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.state.State;
 
 import javax.swing.*;
@@ -123,7 +125,8 @@ public class ResizeState implements State {
         selectedElement.getRoomItem().setY(y);
         selectedElement.getRoomItem().setPixelDimension(new Dimension(width, height));
 
-        roomView.getRoom().notifySubscribers(roomView.getRoom());
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
+        roomView.getRoom().notifySubscribers(syncEvent);
 
 
     }

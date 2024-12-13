@@ -17,9 +17,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class Room extends DraftNodeComposite implements IPublisher<Room> {
+public class Room extends DraftNodeComposite implements IPublisher<SyncEvent> {
     @Getter
-    private final ArrayList<ISubscriber<Room>> subscribers = new ArrayList<>();
+    private final ArrayList<ISubscriber<SyncEvent>> subscribers = new ArrayList<>();
     @Getter
     @Setter
     private int height = 0;
@@ -36,7 +36,8 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
     public void addChild(DraftNode node) {
         if(node instanceof RoomItem){
             getChildDraftNodes().add(node);
-            ((Room)(node.getParent())).notifySubscribers((Room) node.getParent());
+            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) node.getParent());
+            ((Room)(node.getParent())).notifySubscribers(syncEvent);
         }
         else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
@@ -44,19 +45,19 @@ public class Room extends DraftNodeComposite implements IPublisher<Room> {
     }
 
     @Override
-    public void addSubscriber(ISubscriber<Room> subscriber) {
+    public void addSubscriber(ISubscriber<SyncEvent> subscriber) {
         subscribers.add(subscriber);
     }
 
     @Override
-    public void removeSubscriber(ISubscriber<Room> subscriber) {
+    public void removeSubscriber(ISubscriber<SyncEvent> subscriber) {
         subscribers.remove(subscriber);
     }
 
     @Override
-    public void notifySubscribers(Room room) {
-        for(ISubscriber<Room> subscriber : subscribers){
-            subscriber.update(room);
+    public void notifySubscribers(SyncEvent syncEvent) {
+        for(ISubscriber<SyncEvent> subscriber : subscribers){
+            subscriber.update(syncEvent);
         }
     }
 

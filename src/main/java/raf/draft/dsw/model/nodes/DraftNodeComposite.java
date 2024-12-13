@@ -61,7 +61,8 @@ public abstract class DraftNodeComposite extends DraftNode {
                 ((Project) parent.getParent()).notifySubscribers(syncEvent);
             }
         } else if (node instanceof RoomItem) {
-
+            syncEvent = new SyncEvent(SyncEvent.EventType.REMOVE_ROOM_ITEM, (RoomItem) node);
+            ((Room) parent).notifySubscribers(syncEvent);
         }
 //        else {
 //            syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
@@ -97,7 +98,8 @@ public abstract class DraftNodeComposite extends DraftNode {
         if (draftNode instanceof Project) {
             ((Project) draftNode).notifySubscribers(new SyncEvent(SyncEvent.EventType.RELOAD));
         } else if (draftNode instanceof Room) {
-            ((Room) draftNode).notifySubscribers((Room) draftNode);
+            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) draftNode);
+            ((Room) draftNode).notifySubscribers(syncEvent);
         }
 
     }

@@ -2,6 +2,8 @@ package raf.draft.dsw.state.states;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
+import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.state.State;
 
 import javax.swing.*;
@@ -51,7 +53,8 @@ public class EditState implements State {
             }
         }
 
-        roomView.getRoom().notifySubscribers(roomView.getRoom());
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
+        roomView.getRoom().notifySubscribers(syncEvent);
     }
 
     @Override

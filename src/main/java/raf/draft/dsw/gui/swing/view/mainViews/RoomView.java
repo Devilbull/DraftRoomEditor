@@ -7,6 +7,7 @@ import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
 import raf.draft.dsw.listener.MouseRoomListener;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.Prototype;
+import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.ISubscriber;
 
 import javax.swing.*;
@@ -15,7 +16,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
 @Getter
-public class RoomView extends JPanel implements ISubscriber<Room> {
+public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
     private Room room;
 
@@ -52,15 +53,6 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     }
     @Override
     protected void paintComponent(Graphics g) {
-
-        for (RoomElementPainter selectedElement : selectedElements) {
-            System.out.println("SelectedElements: " + selectedElement);
-        }
-
-        for (RoomElementPainter painter : painters) {
-            System.out.println("RoomElementPainter: " + painter);
-        }
-
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
@@ -95,7 +87,6 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     public void zoomIn() {
         setZoom(zoom*1.1);
     }
-
     public void zoomOut() {
         setZoom(zoom/1.1);
     }
@@ -112,36 +103,40 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     }
 
     @Override
-    public void update(Room room) {
+    public void update(SyncEvent syncEvent) {
 
-        /*
-         * update(Notification notification) {
-         *   new BedPainter( bed ) bp;
-         *   paintersList.add(bp)
-         *   repaint();
-         * */
+        if (syncEvent.getEventType() == SyncEvent.EventType.RELOAD) {
+            this.setName(room.getName());
+            tabbedPane.changeTabName(this);
 
-        this.setName(room.getName());
-        tabbedPane.changeTabName(this);
-
-        for(RoomView tabElement : tabbedPane.getRooms()) {
-            if(tabElement.getRoom().equals(room)){
+            for(RoomView tabElement : tabbedPane.getRooms()) {
+                if(tabElement.getRoom().equals(room)){
 
 //               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
-                tabElement.repaint();
-                //tabbedPane.revalidate();
+                    tabElement.repaint();
+                    //tabbedPane.revalidate();
 //                return;
+                }
+            }
+        } else if (syncEvent.getEventType() == SyncEvent.EventType.REMOVE_ROOM_ITEM) {
+            for (RoomElementPainter painter : painters) {
+                if ((painter.getRoomItem()).equals(syncEvent.getRoomItem())){
+                    this.removePainter(painter);
+                    break;
+                }
             }
         }
 
         repaint();
-
-
     }
 
     public void addPainter(RoomElementPainter painter) {
         painters.add(painter);
 //        repaint(); // Osigurajte osvežavanje
+    }
+
+    public void removePainter(RoomElementPainter painter) {
+        painters.remove(painter);
     }
 
     public void clearPainters() {
