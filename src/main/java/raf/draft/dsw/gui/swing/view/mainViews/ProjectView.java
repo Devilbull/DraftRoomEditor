@@ -59,6 +59,8 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
             setupView(tabbedPane.getProject());
         } else if (projectEvent.getEventType() == SyncEvent.EventType.CLEAR) {
             totalClear();
+        } else if (projectEvent.getEventType() == SyncEvent.EventType.REMOVE_ROOM) {
+            tabbedPane.removeRoom(projectEvent.getRoom());
         }
 
 

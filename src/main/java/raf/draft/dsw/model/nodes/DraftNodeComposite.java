@@ -8,6 +8,7 @@ import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.items.RoomItem;
 import raf.draft.dsw.model.sync.SyncEvent;
 
 import java.util.ArrayList;
@@ -49,19 +50,33 @@ public abstract class DraftNodeComposite extends DraftNode {
         SyncEvent syncEvent;
         if (node instanceof Project) {
             syncEvent = new SyncEvent(SyncEvent.EventType.CLEAR);
-        } else {
-            syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-        }
-
-        if (parent instanceof Project) {
-            ((Project) parent).notifySubscribers(syncEvent);
-        } else if (parent instanceof Building) {
-            ((Project) parent.getParent()).notifySubscribers(syncEvent);
-        } else if (parent instanceof Room) {
-            ((Room) parent).notifySubscribers((Room) parent);
-        } else if (parent instanceof ProjectExplorer) {
             ((Project) node).notifySubscribers(syncEvent);
+        } else if (node instanceof Building) {
+
+        } else if (node instanceof Room) {
+            syncEvent = new SyncEvent(SyncEvent.EventType.REMOVE_ROOM, (Room) node);
+            if (parent instanceof Project) {
+                ((Project) parent).notifySubscribers(syncEvent);
+            } else if (parent instanceof Building) {
+                ((Project) parent.getParent()).notifySubscribers(syncEvent);
+            }
+        } else if (node instanceof RoomItem) {
+
         }
+//        else {
+//            syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
+//        }
+//
+//
+//        if (parent instanceof Project) {
+//            ((Project) parent).notifySubscribers(syncEvent);
+//        } else if (parent instanceof Building) {
+//            ((Project) parent.getParent()).notifySubscribers(syncEvent);
+//        } else if (parent instanceof Room) {
+//            ((Room) parent).notifySubscribers((Room) parent);
+//        } else if (parent instanceof ProjectExplorer) {
+//            ((Project) node).notifySubscribers(syncEvent);
+//        }
     }
 
     public void rename(DraftNode draftNode, String[] newValues) {

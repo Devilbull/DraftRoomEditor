@@ -24,8 +24,6 @@ public class TabbedPaneView extends JTabbedPane {
     private Map<Building, Color> buildingColors = new HashMap<>();
     @Getter
     private ProjectView projectView;
-//    @Getter
-//    private SyncManager syncManager;
 
     public TabbedPaneView(ProjectView projectView){
         super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
@@ -114,9 +112,9 @@ public class TabbedPaneView extends JTabbedPane {
 
     private Color generateRandomLightColor() {
         Random random = new Random();
-        int red = 128 + random.nextInt(128);   // Генерация от 128 до 255
-        int green = 128 + random.nextInt(128); // Генерация от 128 до 255
-        int blue = 128 + random.nextInt(128);  // Генерация от 128 до 255
+        int red = 128 + random.nextInt(128);
+        int green = 128 + random.nextInt(128);
+        int blue = 128 + random.nextInt(128);
         return new Color(red, green, blue);
     }
 
@@ -124,6 +122,7 @@ public class TabbedPaneView extends JTabbedPane {
     public void removeRoom(DraftNode draftNode){
         for(RoomView tabElement : rooms){
             if(tabElement.getRoom().equals(draftNode)){
+                rooms.remove(tabElement);
                 remove(tabElement);
                 revalidate();
                 return;
