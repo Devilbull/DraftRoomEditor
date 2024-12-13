@@ -69,6 +69,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             DoorPainter doorPainter = new DoorPainter(door);
+
+            // Checks if object is out of room borders
+            if (!doorPainter.ensureWithinBounds(localPosition, doorPainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, doorPainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(doorPainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -79,6 +94,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             SinkPainter sinkPainter = new SinkPainter(sink);
+
+            // Checks if object is out of room borders
+            if (!sinkPainter.ensureWithinBounds(localPosition, sinkPainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, sinkPainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(sinkPainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -89,6 +119,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             ToiletPainter toiletPainter = new ToiletPainter(toilet);
+
+            // Checks if object is out of room borders
+            if (!toiletPainter.ensureWithinBounds(localPosition, toiletPainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, toiletPainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(toiletPainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -99,6 +144,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             TablePainter tablePainter = new TablePainter(table);
+
+            // Checks if object is out of room borders
+            if (!tablePainter.ensureWithinBounds(localPosition, tablePainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, tablePainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(tablePainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -109,6 +169,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             BathtubPainter bathtubPainter = new BathtubPainter(bathtub);
+
+            // Checks if object is out of room borders
+            if (!bathtubPainter.ensureWithinBounds(localPosition, bathtubPainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, bathtubPainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(bathtubPainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -119,6 +194,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             BoilerPainter boilerPainter = new BoilerPainter(boiler);
+
+            // Checks if object is out of room borders
+            if (!boilerPainter.ensureWithinBounds(localPosition, boilerPainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, boilerPainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(boilerPainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -129,6 +219,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             WardrobePainter wardrobePainter = new WardrobePainter(wardrobe);
+
+            // Checks if object is out of room borders
+            if (!wardrobePainter.ensureWithinBounds(localPosition, wardrobePainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, wardrobePainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(wardrobePainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
@@ -139,6 +244,21 @@ public class AddState implements State {
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             WashingMachinePainter washingMachinePainter = new WashingMachinePainter(washingMachine);
+
+            // Checks if object is out of room borders
+            if (!washingMachinePainter.ensureWithinBounds(localPosition, washingMachinePainter, roomView)) {
+                JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // If another object exist at the same position
+            for(RoomElementPainter rep : roomView.getPainters()){
+                if(rep.isThereAnotherObject(localPosition, washingMachinePainter, roomView)){
+                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
             roomView.addPainter(washingMachinePainter);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();

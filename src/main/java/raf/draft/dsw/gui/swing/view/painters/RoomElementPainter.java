@@ -14,6 +14,7 @@ public abstract class RoomElementPainter {
     public abstract void paint(Graphics2D g, double scale);
 
     public abstract boolean elementAt(Point2D point, RoomView roomView);
+
     public boolean isThereAnotherObject(Point2D point, RoomElementPainter painter, RoomView roomView) {
 
         // getScale
