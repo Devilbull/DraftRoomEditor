@@ -29,7 +29,7 @@ public class BathtubPainter extends RoomElementPainter {
 
 
         Rectangle2D bathtubRectangle = new Rectangle2D.Double(bathtub.getX(), bathtub.getY(), width, height);
-        g.rotate(Math.toRadians(bathtub.getRotation()), bathtub.getX() + width / 2.0, bathtub.getY() + height / 2.0);
+        g.rotate(Math.toRadians(90*bathtub.getRotation()), bathtub.getX() + width / 2.0, bathtub.getY() + height / 2.0);
         g.setColor(Color.LIGHT_GRAY);
         g.fill(bathtubRectangle);
 

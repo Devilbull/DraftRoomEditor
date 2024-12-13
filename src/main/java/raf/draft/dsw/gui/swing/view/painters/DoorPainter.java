@@ -4,7 +4,9 @@ import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.model.structures.items.Door;
 
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
+import java.awt.geom.QuadCurve2D;
 
 public class DoorPainter extends RoomElementPainter {
     private Door door;
@@ -17,6 +19,32 @@ public class DoorPainter extends RoomElementPainter {
     @Override
     public void paint(Graphics2D g, double scale) {
 
+        AffineTransform originalTransform = g.getTransform();
+
+
+        Dimension pixelDimensions = door.getPixelDimensions();
+        int width = (int) (pixelDimensions.getWidth() * scale);
+        int height = (int) (pixelDimensions.getHeight() * scale);
+        g.rotate(Math.toRadians(90*door.getRotation()), door.getX() + width / 2.0, door.getY() + height / 2.0);
+
+        int rightLine = door.getX() + width;
+
+
+        g.drawLine(rightLine, door.getY(), rightLine, door.getY() + height);
+
+
+
+
+        int ctrlX = (door.getX() + rightLine) / 2;
+        int ctrlY = door.getY() + height - (int) (height * 0.8);
+
+
+        QuadCurve2D curve = new QuadCurve2D.Float(door.getX(), door.getY() + height, ctrlX, ctrlY, rightLine, door.getY());
+
+        g.draw(curve);
+
+
+        g.setTransform(originalTransform);
     }
 
 

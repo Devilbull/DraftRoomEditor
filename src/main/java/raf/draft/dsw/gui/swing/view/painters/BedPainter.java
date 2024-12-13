@@ -28,7 +28,7 @@ public class BedPainter extends RoomElementPainter {
         int pillowHeight = height / 4;
         Rectangle2D pillowRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(), width, pillowHeight);
 
-        g.rotate(Math.toRadians(bed.getRotation()), bed.getX() + width / 2.0, bed.getY() + height / 2.0);
+        g.rotate(Math.toRadians(90*(bed.getRotation())), bed.getX() + width / 2.0, bed.getY() + height / 2.0);
 
         g.setColor(Color.LIGHT_GRAY);
         g.fill(bedRectangle);

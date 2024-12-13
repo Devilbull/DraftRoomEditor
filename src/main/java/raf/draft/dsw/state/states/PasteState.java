@@ -202,7 +202,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }
         }
-
+        roomView.getClipboard().clear();
         roomView.getRoom().notifySubscribers(roomView.getRoom());
 
     }
