@@ -52,6 +52,15 @@ public class RoomView extends JPanel implements ISubscriber<Room> {
     }
     @Override
     protected void paintComponent(Graphics g) {
+
+        for (RoomElementPainter selectedElement : selectedElements) {
+            System.out.println("SelectedElements: " + selectedElement);
+        }
+
+        for (RoomElementPainter painter : painters) {
+            System.out.println("RoomElementPainter: " + painter);
+        }
+
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
