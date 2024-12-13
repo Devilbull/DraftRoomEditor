@@ -29,7 +29,7 @@ public class SelectState implements State {
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(position, roomView)){
                 roomView.selectElement(rep);
-                System.out.println(rep.getRoomItem().getX() + " " + rep.getRoomItem().getY());
+
             }
         }
         markSelectedElements(roomView);

@@ -26,7 +26,7 @@ public class BoilerPainter extends RoomElementPainter {
         int width = (int) (pixelDimensions.getWidth() *scale);
         int height = (int) (pixelDimensions.getHeight() *scale);
 
-        g.rotate(Math.toRadians(boiler.getRotation()), boiler.getX() + width / 2.0, boiler.getY() + height / 2.0);
+        g.rotate(Math.toRadians(90*boiler.getRotation()), boiler.getX() + width / 2.0, boiler.getY() + height / 2.0);
         g.setColor(Color.WHITE);
         g.fillOval(boiler.getX(), boiler.getY(), width, height);
 

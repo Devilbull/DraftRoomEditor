@@ -24,7 +24,7 @@ public class TablePainter extends RoomElementPainter{
 
         int width = (int) (pixelDimensions.getWidth() * scale);
         int height = (int) (pixelDimensions.getHeight() * scale);
-
+        g.rotate(Math.toRadians(90*table.getRotation()), table.getX() + width / 2.0, table.getY() + height / 2.0);
 
         g.setColor(table.getColor());
         g.drawRect(table.getX(), table.getY(), width, height);

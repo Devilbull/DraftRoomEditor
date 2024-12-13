@@ -26,7 +26,7 @@ public class WardrobePainter extends RoomElementPainter {
         int width = (int) (pixelDimensions.getWidth() *scale);
         int height = (int) (pixelDimensions.getHeight() *scale);
 
-
+        g.rotate(Math.toRadians(90*wardrobe.getRotation()), wardrobe.getX() + width / 2.0, wardrobe.getY() + height / 2.0);
         g.setColor(wardrobe.getColor());
         g.drawRect(wardrobe.getX(), wardrobe.getY(), width, height);
 

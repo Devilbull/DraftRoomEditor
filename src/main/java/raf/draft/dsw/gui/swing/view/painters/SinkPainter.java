@@ -23,6 +23,9 @@ public class SinkPainter extends RoomElementPainter {
 
         int width = (int) (pixelDimensions.getWidth() * scale);
         int height = (int) (pixelDimensions.getHeight() * scale);
+
+        g.rotate(Math.toRadians(90*sink.getRotation()), sink.getX() + width / 2.0, sink.getY() + height / 2.0);
+        
         int x = sink.getX();
         int y = sink.getY();
 

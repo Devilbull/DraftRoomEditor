@@ -1,6 +1,7 @@
 package raf.draft.dsw.state.states;
 
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
+import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.state.State;
 
 import java.awt.event.MouseWheelEvent;
@@ -10,6 +11,13 @@ public class RotateState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
 
+        for(RoomElementPainter rep : roomView.getPainters()){
+            if(rep.elementAt(position, roomView)){
+                int x = rep.getRoomItem().getRotation();
+                rep.getRoomItem().setRotation((x+1)%4);
+            }
+        }
+        roomView.getRoom().notifySubscribers(roomView.getRoom());
     }
 
     @Override
