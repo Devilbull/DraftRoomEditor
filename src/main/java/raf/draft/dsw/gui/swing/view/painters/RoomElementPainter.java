@@ -15,7 +15,7 @@ public abstract class RoomElementPainter {
 
     public abstract boolean elementAt(Point2D point, RoomView roomView);
 
-    public boolean isThereAnotherObject(Point2D point, RoomElementPainter painter, RoomView roomView) {
+    public boolean isThereAnotherObject(Point2D point, Dimension dimension, RoomView roomView) {
 
         // getScale
         double scale = roomView.getScale();
@@ -25,8 +25,8 @@ public abstract class RoomElementPainter {
 
         double newX = point.getX();
         double newY = point.getY();
-        double newWidth = painter.roomItem.getPixelDimensions().getWidth() * scale;
-        double newHeight = painter.roomItem.getPixelDimensions().getHeight() * scale;
+        double newWidth = dimension.getWidth() * scale;
+        double newHeight = dimension.getHeight() * scale;
 
         boolean intersects =
                 newX < bpPosition.getX() + (bpSize.getWidth()*scale) &&
@@ -37,7 +37,7 @@ public abstract class RoomElementPainter {
         return intersects;
     }
 
-    public boolean ensureWithinBounds(Point2D point, RoomElementPainter painter, RoomView roomView) {
+    public boolean ensureWithinBounds(Point2D point, Dimension dimension, RoomView roomView) {
 
         // Getting coordinates of room
         Dimension pixelDimensions = roomView.getRoom().getPixelDimensions();
@@ -56,8 +56,8 @@ public abstract class RoomElementPainter {
 
         double objectX = point.getX();
         double objectY = point.getY();
-        double objectWidth = painter.roomItem.getPixelDimensions().getWidth() * scale;
-        double objectHeight = painter.roomItem.getPixelDimensions().getHeight() * scale;
+        double objectWidth = dimension.getWidth() * scale;
+        double objectHeight = dimension.getHeight() * scale;
 
         boolean withinBounds =
                 objectX >= roomX &&

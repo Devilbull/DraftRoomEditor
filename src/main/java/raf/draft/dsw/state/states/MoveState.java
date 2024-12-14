@@ -71,7 +71,7 @@ public class MoveState implements State {
     private void handleCollision(RoomView roomView) {
         for (RoomElementPainter rep : roomView.getSelectedElements()) {
             if (checkCollision(rep, roomView) ||
-                    !rep.ensureWithinBounds(new Point(rep.getRoomItem().getX(), rep.getRoomItem().getY()), rep, roomView)) {
+                    !rep.ensureWithinBounds(new Point(rep.getRoomItem().getX(), rep.getRoomItem().getY()), rep.getRoomItem().getPixelDimensions(), roomView)) {
                 moveBackToInitialPosition(rep);
             }
         }

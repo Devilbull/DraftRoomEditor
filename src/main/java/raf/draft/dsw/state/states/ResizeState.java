@@ -14,18 +14,48 @@ import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ResizeState implements State {
+
+    public class InitialShape<Point2D, Dimension> {
+        private java.awt.geom.Point2D coordinates;
+        private java.awt.Dimension dimension;
+
+        public InitialShape(java.awt.geom.Point2D coordinates, java.awt.Dimension dimension) {
+            this.coordinates = coordinates;
+            this.dimension = dimension;
+        }
+
+        public java.awt.geom.Point2D getCoordinates() {
+            return coordinates;
+        }
+
+        public void setCoordinates(java.awt.geom.Point2D coordinates) {
+            this.coordinates = coordinates;
+        }
+
+        public java.awt.Dimension getDimension() {
+            return dimension;
+        }
+
+        public void setDimension(java.awt.Dimension dimension) {
+            this.dimension = dimension;
+        }
+    }
+
 
     private RoomElementPainter selectedElement;
     private Rectangle2D[] points;
     private Point2D[] lastPoints = new Point2D[3];
     private int pos = -1;
+    private InitialShape initialShape;
 
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
         if (!selectedElement.elementAt(position, roomView)) {
-            selectedElement.getRoomItem().setColor(Color.BLACK);
+//            selectedElement.getRoomItem().setColor(Color.BLACK);
             roomView.getPainters().removeIf(rep -> rep instanceof ResizePainter);
             roomView.repaint();
         }
@@ -40,10 +70,13 @@ public class ResizeState implements State {
             System.out.println("ResizeState: Inside mousePressed");
             RoomElementPainter rep = roomView.getSelectedElements().getFirst();
 
+            initialShape = new InitialShape<>(position, rep.getRoomItem().getPixelDimensions());
+
             ResizePainter resizePainter = new ResizePainter(rep, roomView.getScale());
             roomView.addPainter(resizePainter);
 
             this.selectedElement = rep;
+            selectedElement.getRoomItem().setColor(Color.BLACK);
             this.points = resizePainter.points;
 
             roomView.getSelectedElements().clear();
@@ -91,21 +124,18 @@ public class ResizeState implements State {
 
         double scale = roomView.getScale();
 
-        int x = (int) points[0].getCenterX();
-        int y = (int) points[0].getCenterY();
+        double x = points[0].getCenterX();
+        double y = points[0].getCenterY();
         int width = (int)(Math.abs(points[1].getCenterX()-points[0].getCenterX()) / scale);
         int height = (int)(Math.abs(points[1].getCenterY()- points[0].getCenterY()) / scale);
 
-        // Checks if object is out of room borders
-        if (!selectedElement.ensureWithinBounds(new Point2D.Double(points[0].getCenterX(), points[0].getCenterY()), selectedElement, roomView)) {
-            JOptionPane.showMessageDialog(null, "You cannot resize object out of room", "Error", JOptionPane.ERROR_MESSAGE);
 
-//            int last_x = (int) points[2].getCenterX();
-//            int last_y = (int) points[2].getCenterY();
-//            selectedElement.getRoomItem().setX(last_x);
-//            selectedElement.getRoomItem().setY(last_y);
-//
-//            roomView.getRoom().notifySubscribers(roomView.getRoom());
+        // Checks if object is out of room borders
+        if (!selectedElement.ensureWithinBounds(new Point2D.Double(x, y), new Dimension(width, height), roomView)) {
+            moveBackToInitialPosition(selectedElement);
+
+            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
+            roomView.getRoom().notifySubscribers(syncEvent);
 
             return;
         }
@@ -113,16 +143,20 @@ public class ResizeState implements State {
         // If another object exist at the same position
         for (RoomElementPainter rep : roomView.getPainters()) {
             if (!(rep instanceof ResizePainter) && !(rep.equals(selectedElement))) {
-                if (rep.isThereAnotherObject(new Point2D.Double(points[0].getCenterX(), points[0].getCenterY()), selectedElement, roomView)) {
-                    JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
+                if (rep.isThereAnotherObject(new Point2D.Double(x, y), new Dimension(width, height), roomView)) {
+                    moveBackToInitialPosition(selectedElement);
+
+                    SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
+                    roomView.getRoom().notifySubscribers(syncEvent);
+
                     return;
                 }
             }
 
         }
 
-        selectedElement.getRoomItem().setX(x);
-        selectedElement.getRoomItem().setY(y);
+        selectedElement.getRoomItem().setX((int) x);
+        selectedElement.getRoomItem().setY((int) y);
         selectedElement.getRoomItem().setPixelDimension(new Dimension(width, height));
 
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
@@ -139,5 +173,13 @@ public class ResizeState implements State {
     @Override
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) {
 
+    }
+
+    private void moveBackToInitialPosition(RoomElementPainter painter) {
+        if (initialShape != null) {
+            painter.getRoomItem().setX((int) initialShape.getCoordinates().getX());
+            painter.getRoomItem().setY((int) initialShape.getCoordinates().getY());
+            painter.getRoomItem().setPixelDimension(new Dimension(initialShape.getDimension()));
+        }
     }
 }
