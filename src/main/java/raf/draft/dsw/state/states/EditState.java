@@ -41,7 +41,7 @@ public class EditState implements State {
                 }
 
 
-                if(!rep.ensureWithinBounds(newPosition,rep,roomView) || exists){
+                if(!rep.ensureWithinBounds(newPosition,rep.getRoomItem().getPixelDimensions(),roomView) || exists){
                     rep.getRoomItem().setX((int) originalPosition.getX());
                     rep.getRoomItem().setY((int) originalPosition.getY());
                     rep.getRoomItem().setDimensions(originalDimension);

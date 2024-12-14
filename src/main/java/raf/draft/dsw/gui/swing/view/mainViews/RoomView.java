@@ -2,6 +2,8 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.gui.swing.view.painters.ResizePainter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.gui.swing.view.painters.SelectionPainter;
 import raf.draft.dsw.listener.MouseRoomListener;
@@ -9,6 +11,7 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.Prototype;
 import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.ISubscriber;
+import raf.draft.dsw.state.states.ResizeState;
 
 import javax.swing.*;
 import java.awt.*;
@@ -104,6 +107,10 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
     @Override
     public void update(SyncEvent syncEvent) {
+
+        if (MainFrame.getInstance().getDesktop().getStateManager().getCurrentState() != MainFrame.getInstance().getDesktop().getStateManager().getResizeState()) {
+            painters.removeIf(rep -> rep instanceof ResizePainter);
+        }
 
         if (syncEvent.getEventType() == SyncEvent.EventType.RELOAD) {
             this.setName(room.getName());

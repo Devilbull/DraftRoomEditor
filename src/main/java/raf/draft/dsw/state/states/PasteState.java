@@ -86,7 +86,7 @@ public class PasteState implements State {
             if(proto instanceof Bed){
                 BedPainter bp = new BedPainter((Bed) proto);
 
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -100,7 +100,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof Bathtub){
                 BathtubPainter bp = new BathtubPainter((Bathtub) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -113,7 +113,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof Toilet){
                 ToiletPainter bp = new ToiletPainter((Toilet) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -126,7 +126,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof Wardrobe){
                 WardrobePainter bp = new WardrobePainter((Wardrobe) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -139,7 +139,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof WashingMachine){
                 WashingMachinePainter bp = new WashingMachinePainter((WashingMachine) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -152,7 +152,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof Sink){
                 SinkPainter bp = new SinkPainter((Sink) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -165,7 +165,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof Boiler){
                 BoilerPainter bp = new BoilerPainter((Boiler) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -178,7 +178,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else if(proto instanceof Table){
                 TablePainter bp = new TablePainter((Table) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -191,7 +191,7 @@ public class PasteState implements State {
                 MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, (RoomItem) proto);
             }else {
                 DoorPainter bp = new DoorPainter((Door) proto);
-                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp, roomView)) {
+                if (!bp.ensureWithinBounds(new Point(bp.getRoomItem().getX(),bp.getRoomItem().getY()), bp.getRoomItem().getPixelDimensions(), roomView)) {
                     JOptionPane.showMessageDialog(null, "Your pasted object is out of room", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }

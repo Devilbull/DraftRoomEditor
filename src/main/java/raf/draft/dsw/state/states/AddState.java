@@ -42,14 +42,14 @@ public class AddState implements State {
             BedPainter bp = new BedPainter(bed);
 
             // Checks if object is out of room borders
-            if (!bp.ensureWithinBounds(localPosition, bp, roomView)) {
+            if (!bp.ensureWithinBounds(localPosition, bp.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, bp, roomView)){
+                if(rep.isThereAnotherObject(localPosition, bp.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -71,14 +71,14 @@ public class AddState implements State {
             DoorPainter doorPainter = new DoorPainter(door);
 
             // Checks if object is out of room borders
-            if (!doorPainter.ensureWithinBounds(localPosition, doorPainter, roomView)) {
+            if (!doorPainter.ensureWithinBounds(localPosition, doorPainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, doorPainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, doorPainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -96,14 +96,14 @@ public class AddState implements State {
             SinkPainter sinkPainter = new SinkPainter(sink);
 
             // Checks if object is out of room borders
-            if (!sinkPainter.ensureWithinBounds(localPosition, sinkPainter, roomView)) {
+            if (!sinkPainter.ensureWithinBounds(localPosition, sinkPainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, sinkPainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, sinkPainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -121,14 +121,14 @@ public class AddState implements State {
             ToiletPainter toiletPainter = new ToiletPainter(toilet);
 
             // Checks if object is out of room borders
-            if (!toiletPainter.ensureWithinBounds(localPosition, toiletPainter, roomView)) {
+            if (!toiletPainter.ensureWithinBounds(localPosition, toiletPainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, toiletPainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, toiletPainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -146,14 +146,14 @@ public class AddState implements State {
             TablePainter tablePainter = new TablePainter(table);
 
             // Checks if object is out of room borders
-            if (!tablePainter.ensureWithinBounds(localPosition, tablePainter, roomView)) {
+            if (!tablePainter.ensureWithinBounds(localPosition, tablePainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, tablePainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, tablePainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -171,14 +171,14 @@ public class AddState implements State {
             BathtubPainter bathtubPainter = new BathtubPainter(bathtub);
 
             // Checks if object is out of room borders
-            if (!bathtubPainter.ensureWithinBounds(localPosition, bathtubPainter, roomView)) {
+            if (!bathtubPainter.ensureWithinBounds(localPosition, bathtubPainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, bathtubPainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, bathtubPainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -196,14 +196,14 @@ public class AddState implements State {
             BoilerPainter boilerPainter = new BoilerPainter(boiler);
 
             // Checks if object is out of room borders
-            if (!boilerPainter.ensureWithinBounds(localPosition, boilerPainter, roomView)) {
+            if (!boilerPainter.ensureWithinBounds(localPosition, boilerPainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, boilerPainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, boilerPainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -221,14 +221,14 @@ public class AddState implements State {
             WardrobePainter wardrobePainter = new WardrobePainter(wardrobe);
 
             // Checks if object is out of room borders
-            if (!wardrobePainter.ensureWithinBounds(localPosition, wardrobePainter, roomView)) {
+            if (!wardrobePainter.ensureWithinBounds(localPosition, wardrobePainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, wardrobePainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, wardrobePainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -246,14 +246,14 @@ public class AddState implements State {
             WashingMachinePainter washingMachinePainter = new WashingMachinePainter(washingMachine);
 
             // Checks if object is out of room borders
-            if (!washingMachinePainter.ensureWithinBounds(localPosition, washingMachinePainter, roomView)) {
+            if (!washingMachinePainter.ensureWithinBounds(localPosition, washingMachinePainter.getRoomItem().getPixelDimensions(), roomView)) {
                 JOptionPane.showMessageDialog(null, "You cannot create object out of room", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // If another object exist at the same position
             for(RoomElementPainter rep : roomView.getPainters()){
-                if(rep.isThereAnotherObject(localPosition, washingMachinePainter, roomView)){
+                if(rep.isThereAnotherObject(localPosition, washingMachinePainter.getRoomItem().getPixelDimensions(), roomView)){
                     JOptionPane.showMessageDialog(null, "There already exists another object", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
