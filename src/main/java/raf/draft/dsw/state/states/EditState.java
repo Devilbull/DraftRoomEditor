@@ -19,7 +19,7 @@ public class EditState implements State {
 
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
-
+        int i = 0;
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(position, roomView)){
 
@@ -33,11 +33,15 @@ public class EditState implements State {
                 rep.getRoomItem().setX((int) newPosition.getX());
                 rep.getRoomItem().setY((int) newPosition.getY());
                 boolean exists = false;
+                int j = 0;
                 for(RoomElementPainter rep2 : roomView.getPainters()){
-                    if(rep2.elementAt(newPosition, roomView)){
+                    boolean x = rep2.elementAt(newPosition, roomView);
+                    boolean y = i != j;
+                    if( y && x){
                         exists = true;
                         break;
                     }
+                    j++;
                 }
 
 
@@ -51,6 +55,7 @@ public class EditState implements State {
                 }
 
             }
+            i++;
         }
 
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());

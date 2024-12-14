@@ -38,7 +38,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
     private ArrayList<RoomElementPainter> painters = new ArrayList<>();
     @Setter
 
-    private Point2D zoomPoint = new Point2D.Double(0, 0);
+    private Point2D zoomPoint = new Point2D.Double();
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
         this.room = room;
@@ -76,7 +76,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
 
         for (RoomElementPainter painter : painters) {
-            painter.paint(g2d,scale);
+            painter.paint(g2d,scale,zoom);
         }
     }
     public double getScale() {
@@ -94,10 +94,10 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
         setZoom(zoom/1.1);
     }
     public void setZoom(double zoom) {
-        if(zoom > 3)
-            this.zoom = 3;
-        else if (zoom < 0.3)
-            this.zoom = 0.3;
+        if(zoom > 2)
+            this.zoom = 2;
+        else if (zoom < 0.5)
+            this.zoom = 0.5;
         else
             this.zoom = zoom;
 

@@ -5,6 +5,7 @@ import raf.draft.dsw.model.structures.items.Door;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.QuadCurve2D;
 
@@ -17,7 +18,7 @@ public class DoorPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
 
         AffineTransform originalTransform = g.getTransform();
 
@@ -29,7 +30,7 @@ public class DoorPainter extends RoomElementPainter {
 
         int rightLine = door.getX() + width;
 
-
+        g.setColor(door.getColor());
         g.drawLine(rightLine, door.getY(), rightLine, door.getY() + height);
 
 
@@ -40,7 +41,7 @@ public class DoorPainter extends RoomElementPainter {
 
 
         QuadCurve2D curve = new QuadCurve2D.Float(door.getX(), door.getY() + height, ctrlX, ctrlY, rightLine, door.getY());
-
+        g.setColor(door.getColor());
         g.draw(curve);
 
 
@@ -51,6 +52,37 @@ public class DoorPainter extends RoomElementPainter {
 
     @Override
     public boolean elementAt(Point2D point, RoomView roomView) {
-        return false;
+        double scale = roomView.getScale();
+        Dimension pixelDimensions = door.getPixelDimensions();
+
+        double width = pixelDimensions.getWidth() * scale;
+        double height = pixelDimensions.getHeight() * scale;
+
+
+        double centerX = door.getX() + width / 2.0;
+        double centerY = door.getY() + height / 2.0;
+
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * door.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        Path2D path = new Path2D.Double();
+        path.moveTo(door.getX(), door.getY() + height);
+
+
+        double ctrlX = (door.getX() + door.getX() + width) / 2.0;
+        double ctrlY = door.getY() + height - (height * 0.8);
+        path.quadTo(ctrlX, ctrlY, door.getX() + width, door.getY());
+
+
+        path.lineTo(door.getX() + width, door.getY() + height);
+        path.lineTo(door.getX(), door.getY() + height);
+        path.closePath();
+
+
+        return path.contains(rotatedPoint);
     }
+
 }

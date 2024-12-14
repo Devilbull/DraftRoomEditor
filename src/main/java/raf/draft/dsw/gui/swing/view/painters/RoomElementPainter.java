@@ -7,11 +7,13 @@ import raf.draft.dsw.model.structures.items.RoomItem;
 import java.awt.*;
 import java.awt.geom.Dimension2D;
 import java.awt.geom.Point2D;
+import java.util.Objects;
+
 @Getter
 public abstract class RoomElementPainter {
 
     protected RoomItem roomItem;
-    public abstract void paint(Graphics2D g, double scale);
+    public abstract void paint(Graphics2D g, double scale,double zoom);
 
     public abstract boolean elementAt(Point2D point, RoomView roomView);
 
@@ -36,6 +38,7 @@ public abstract class RoomElementPainter {
 
         return intersects;
     }
+
 
     public boolean ensureWithinBounds(Point2D point, Dimension dimension, RoomView roomView) {
 

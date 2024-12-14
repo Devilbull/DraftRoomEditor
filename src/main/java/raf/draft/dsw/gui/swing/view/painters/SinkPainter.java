@@ -16,7 +16,7 @@ public class SinkPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
         AffineTransform originalTransform = g.getTransform();
 
         Dimension pixelDimensions = sink.getPixelDimensions();
@@ -69,16 +69,29 @@ public class SinkPainter extends RoomElementPainter {
         int height = (int) (pixelDimensions.getHeight() * scale);
         int x = sink.getX();
         int y = sink.getY();
-        int x1 = x;                   // Top left
+
+
+        double centerX = x + width / 2.0;
+        double centerY = y + height / 2.0;
+
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * sink.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        int x1 = x;
         int y1 = y;
-        int x2 = x + width;           // top right
+        int x2 = x + width;
         int y2 = y;
-        int x3 = x + width / 2;       // bot center
+        int x3 = x + width / 2;
         int y3 = y + height;
+
         int[] xPoints = { x1, x2, x3 };
         int[] yPoints = { y1, y2, y3 };
-        Shape trouga = new Polygon(xPoints, yPoints, 3);
+        Shape triangle = new Polygon(xPoints, yPoints, 3);
 
-        return trouga.contains(point);
+
+        return triangle.contains(rotatedPoint);
     }
 }

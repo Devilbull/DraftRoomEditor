@@ -30,7 +30,7 @@ public class SelectionPainter extends RoomElementPainter {
 
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
         float[] dashPattern = {5, 5};
         g.setStroke(new BasicStroke(2, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
                 1.0f, dashPattern, 0));

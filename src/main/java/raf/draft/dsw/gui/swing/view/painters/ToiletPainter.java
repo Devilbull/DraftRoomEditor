@@ -15,7 +15,7 @@ public class ToiletPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
 
     }
 

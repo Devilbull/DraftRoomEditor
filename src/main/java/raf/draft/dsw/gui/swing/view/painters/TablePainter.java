@@ -17,7 +17,7 @@ public class TablePainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
         AffineTransform originalTransform = g.getTransform();
 
         Dimension pixelDimensions = table.getPixelDimensions();
@@ -63,14 +63,24 @@ public class TablePainter extends RoomElementPainter{
     public boolean elementAt(Point2D point, RoomView roomView) {
         double scale = roomView.getScale();
 
-        Point2D tpPosition = new  Point2D.Double(table.getX(), table.getY());
-        Dimension2D tpSize = table.getPixelDimensions();
 
-        if(point.getX() >= tpPosition.getX() && point.getY() >= tpPosition.getY()
-                && point.getX() <= tpPosition.getX()+(tpSize.getWidth()*scale)
-                && point.getY() <= tpPosition.getY()+(tpSize.getHeight()*scale))
-            return true;
+        double centerX = table.getX() + (table.getPixelDimensions().getWidth() * scale) / 2.0;
+        double centerY = table.getY() + (table.getPixelDimensions().getHeight() * scale) / 2.0;
 
-        return false;
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * table.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        double tableX = table.getX();
+        double tableY = table.getY();
+        double tableWidth = table.getPixelDimensions().getWidth() * scale;
+        double tableHeight = table.getPixelDimensions().getHeight() * scale;
+
+
+        return rotatedPoint.getX() >= tableX && rotatedPoint.getY() >= tableY
+                && rotatedPoint.getX() <= tableX + tableWidth
+                && rotatedPoint.getY() <= tableY + tableHeight;
     }
 }

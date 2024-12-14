@@ -31,7 +31,7 @@ public class ResizePainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
 
         for (int i = 0; i < points.length; i++) {
             g.fill(points[i]);

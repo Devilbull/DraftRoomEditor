@@ -17,7 +17,7 @@ public class BoilerPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -56,8 +56,19 @@ public class BoilerPainter extends RoomElementPainter {
         double width = boiler.getPixelDimensions().getWidth() * scale;
         double height = boiler.getPixelDimensions().getHeight() * scale;
 
-        Shape elipse = new Ellipse2D.Double(boiler.getX(), boiler.getY(), width, height);
 
-        return elipse.contains(point);
+        double centerX = boiler.getX() + width / 2.0;
+        double centerY = boiler.getY() + height / 2.0;
+
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * boiler.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        Shape ellipse = new Ellipse2D.Double(boiler.getX(), boiler.getY(), width, height);
+
+
+        return ellipse.contains(rotatedPoint);
     }
 }

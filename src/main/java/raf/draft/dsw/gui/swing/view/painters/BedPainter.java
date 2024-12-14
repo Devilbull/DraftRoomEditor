@@ -16,8 +16,10 @@ public class BedPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g,double scale) {
+    public void paint(Graphics2D g,double scale,double zoom) {
         AffineTransform originalTransform = g.getTransform();
+
+
         Dimension pixelDimensions = bed.getPixelDimensions();
 
         int width = (int) (pixelDimensions.getWidth() *scale);
@@ -48,19 +50,27 @@ public class BedPainter extends RoomElementPainter {
 
     @Override
     public boolean elementAt(Point2D point, RoomView roomView) {
-
-        // getScale
         double scale = roomView.getScale();
 
-        Point2D bpPosition = new  Point2D.Double(bed.getX(), bed.getY());
-        Dimension2D bpSize = bed.getPixelDimensions();
 
-        if(point.getX() >= bpPosition.getX() && point.getY() >= bpPosition.getY()
-                && point.getX() <= bpPosition.getX()+(bpSize.getWidth()*scale)
-                && point.getY() <= bpPosition.getY()+(bpSize.getHeight()*scale))
-            return true;
+        double centerX = bed.getX() + (bed.getPixelDimensions().getWidth() * scale) / 2.0;
+        double centerY = bed.getY() + (bed.getPixelDimensions().getHeight() * scale) / 2.0;
 
-        return false;
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * bed.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        double bedX = bed.getX();
+        double bedY = bed.getY();
+        double bedWidth = bed.getPixelDimensions().getWidth() * scale;
+        double bedHeight = bed.getPixelDimensions().getHeight() * scale;
+
+
+        return rotatedPoint.getX() >= bedX && rotatedPoint.getY() >= bedY
+                && rotatedPoint.getX() <= bedX + bedWidth
+                && rotatedPoint.getY() <= bedY + bedHeight;
     }
 
 }

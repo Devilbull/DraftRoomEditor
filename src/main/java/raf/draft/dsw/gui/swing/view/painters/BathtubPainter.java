@@ -18,7 +18,7 @@ public class BathtubPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -55,11 +55,22 @@ public class BathtubPainter extends RoomElementPainter {
     public boolean elementAt(Point2D point, RoomView roomView) {
         double scale = roomView.getScale();
 
-        Point2D bpPosition = new  Point2D.Double(bathtub.getX(), bathtub.getY());
-        Dimension2D bpSize = bathtub.getPixelDimensions();
+        double centerX = bathtub.getX() + (bathtub.getPixelDimensions().getWidth() * scale) / 2.0;
+        double centerY = bathtub.getY() + (bathtub.getPixelDimensions().getHeight() * scale) / 2.0;
 
-        return point.getX() >= bpPosition.getX() && point.getY() >= bpPosition.getY()
-                && point.getX() <= bpPosition.getX() + (bpSize.getWidth() * scale)
-                && point.getY() <= bpPosition.getY() + (bpSize.getHeight() * scale);
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * bathtub.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        double bathtubX = bathtub.getX();
+        double bathtubY = bathtub.getY();
+        double bathtubWidth = bathtub.getPixelDimensions().getWidth() * scale;
+        double bathtubHeight = bathtub.getPixelDimensions().getHeight() * scale;
+
+        return rotatedPoint.getX() >= bathtubX && rotatedPoint.getY() >= bathtubY
+                && rotatedPoint.getX() <= bathtubX + bathtubWidth
+                && rotatedPoint.getY() <= bathtubY + bathtubHeight;
     }
 }

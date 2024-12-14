@@ -17,7 +17,7 @@ public class WardrobePainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale) {
+    public void paint(Graphics2D g, double scale,double zoom) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -56,11 +56,24 @@ public class WardrobePainter extends RoomElementPainter {
     public boolean elementAt(Point2D point, RoomView roomView) {
         double scale = roomView.getScale();
 
-        Point2D wpPosition = new  Point2D.Double(wardrobe.getX(), wardrobe.getY());
-        Dimension2D wpSize = wardrobe.getPixelDimensions();
 
-        return point.getX() >= wpPosition.getX() && point.getY() >= wpPosition.getY()
-                && point.getX() <= wpPosition.getX() + (wpSize.getWidth() * scale)
-                && point.getY() <= wpPosition.getY() + (wpSize.getHeight() * scale);
+        double centerX = wardrobe.getX() + (wardrobe.getPixelDimensions().getWidth() * scale) / 2.0;
+        double centerY = wardrobe.getY() + (wardrobe.getPixelDimensions().getHeight() * scale) / 2.0;
+
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(Math.toRadians(-90 * wardrobe.getRotation()), centerX, centerY);
+        Point2D rotatedPoint = transform.transform(point, null);
+
+
+        double wardrobeX = wardrobe.getX();
+        double wardrobeY = wardrobe.getY();
+        double wardrobeWidth = wardrobe.getPixelDimensions().getWidth() * scale;
+        double wardrobeHeight = wardrobe.getPixelDimensions().getHeight() * scale;
+
+
+        return rotatedPoint.getX() >= wardrobeX && rotatedPoint.getY() >= wardrobeY
+                && rotatedPoint.getX() <= wardrobeX + wardrobeWidth
+                && rotatedPoint.getY() <= wardrobeY + wardrobeHeight;
     }
 }

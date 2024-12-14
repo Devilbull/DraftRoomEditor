@@ -9,7 +9,7 @@ import java.awt.geom.Point2D;
 public class ZoomState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
-        roomView.setZoomPoint(position);
+       // roomView.setZoomPoint(position);
     }
 
     @Override
@@ -29,10 +29,13 @@ public class ZoomState implements State {
 
     @Override
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) {
-        roomView.setZoomPoint(position);
+       /* roomView.setZoomPoint(position);
+
         if (e.getWheelRotation() == -1)
             roomView.zoomIn();
         else if (e.getWheelRotation() == 1)
             roomView.zoomOut();
+
+        */
     }
 }
