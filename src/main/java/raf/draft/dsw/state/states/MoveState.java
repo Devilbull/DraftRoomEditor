@@ -79,14 +79,17 @@ public class MoveState implements State {
 
 
     private boolean checkCollision(RoomElementPainter currentPainter, RoomView roomView) {
+
+        double scale = roomView.getScale();
+
         Rectangle r1 = new Rectangle(currentPainter.getRoomItem().getX(), currentPainter.getRoomItem().getY(),
-                currentPainter.getRoomItem().getDimensions().width, currentPainter.getRoomItem().getDimensions().height);
+                (int) (currentPainter.getRoomItem().getPixelDimensions().width * scale), (int) (currentPainter.getRoomItem().getPixelDimensions().height * scale));
 
         for (RoomElementPainter rep : roomView.getPainters()) {
             if (currentPainter == rep || rep instanceof SelectionPainter) continue;
 
             Rectangle2D r2 = new Rectangle2D.Double(rep.getRoomItem().getX(), rep.getRoomItem().getY(),
-                    rep.getRoomItem().getDimensions().width, rep.getRoomItem().getDimensions().height);
+                    (int) (rep.getRoomItem().getPixelDimensions().width * scale), (int) (rep.getRoomItem().getPixelDimensions().height * scale));
 
             if (r1.intersects(r2)) {
                 return true;
