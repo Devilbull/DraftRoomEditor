@@ -18,7 +18,7 @@ public class BathtubPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale,double zoom) {
+    public void paint(Graphics2D g, double scale,double oldScale) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -27,6 +27,10 @@ public class BathtubPainter extends RoomElementPainter {
         int width = (int) (pixelDimensions.getWidth() *scale);
         int height = (int) (pixelDimensions.getHeight() *scale);
 
+        if(oldScale != 0){
+            bathtub.setX((int) ((bathtub.getX()/oldScale)*scale));
+            bathtub.setY((int) ((bathtub.getY()/oldScale)*scale));
+        }
 
         Rectangle2D bathtubRectangle = new Rectangle2D.Double(bathtub.getX(), bathtub.getY(), width, height);
         g.rotate(Math.toRadians(90*bathtub.getRotation()), bathtub.getX() + width / 2.0, bathtub.getY() + height / 2.0);

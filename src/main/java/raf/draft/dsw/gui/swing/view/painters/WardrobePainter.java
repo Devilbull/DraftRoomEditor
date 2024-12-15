@@ -17,7 +17,7 @@ public class WardrobePainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale,double zoom) {
+    public void paint(Graphics2D g, double scale,double oldScale) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -25,6 +25,11 @@ public class WardrobePainter extends RoomElementPainter {
 
         int width = (int) (pixelDimensions.getWidth() *scale);
         int height = (int) (pixelDimensions.getHeight() *scale);
+
+        if(oldScale != 0){
+            wardrobe.setX((int) ((wardrobe.getX()/oldScale)*scale));
+            wardrobe.setY((int) ((wardrobe.getY()/oldScale)*scale));
+        }
 
         g.rotate(Math.toRadians(90*wardrobe.getRotation()), wardrobe.getX() + width / 2.0, wardrobe.getY() + height / 2.0);
         g.setColor(wardrobe.getColor());

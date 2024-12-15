@@ -16,7 +16,7 @@ public class BedPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g,double scale,double zoom) {
+    public void paint(Graphics2D g,double scale,double oldScale) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -24,6 +24,12 @@ public class BedPainter extends RoomElementPainter {
 
         int width = (int) (pixelDimensions.getWidth() *scale);
         int height = (int) (pixelDimensions.getHeight() *scale);
+
+        if(oldScale != 0){
+            bed.setX((int) ((bed.getX()/oldScale)*scale));
+            bed.setY((int) ((bed.getY()/oldScale)*scale));
+        }
+
 
         Rectangle2D bedRectangle = new Rectangle2D.Double(bed.getX(), bed.getY(), width, height);
 

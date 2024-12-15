@@ -17,13 +17,20 @@ public class TablePainter extends RoomElementPainter{
     }
 
     @Override
-    public void paint(Graphics2D g, double scale,double zoom) {
+    public void paint(Graphics2D g, double scale,double oldScale) {
         AffineTransform originalTransform = g.getTransform();
 
         Dimension pixelDimensions = table.getPixelDimensions();
 
         int width = (int) (pixelDimensions.getWidth() * scale);
         int height = (int) (pixelDimensions.getHeight() * scale);
+
+        if(oldScale != 0){
+            table.setX((int) ((table.getX()/oldScale)*scale));
+            table.setY((int) ((table.getY()/oldScale)*scale));
+        }
+
+
         g.rotate(Math.toRadians(90*table.getRotation()), table.getX() + width / 2.0, table.getY() + height / 2.0);
 
         g.setColor(table.getColor());
