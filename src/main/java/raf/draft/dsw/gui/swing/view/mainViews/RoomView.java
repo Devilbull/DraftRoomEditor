@@ -27,6 +27,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
     private String name;
 
     private TabbedPaneView tabbedPane;
+    private double oldScale = 0;
 
     @Setter
     private double zoom;
@@ -76,8 +77,9 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
 
         for (RoomElementPainter painter : painters) {
-            painter.paint(g2d,scale,zoom);
+            painter.paint(g2d,scale,oldScale);
         }
+        oldScale = scale;
     }
     public double getScale() {
         Dimension pixelDimensions = room.getPixelDimensions();

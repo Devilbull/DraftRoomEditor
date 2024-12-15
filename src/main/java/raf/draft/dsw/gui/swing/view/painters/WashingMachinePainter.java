@@ -15,7 +15,7 @@ public class WashingMachinePainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale,double zoom) {
+    public void paint(Graphics2D g, double scale,double oldScale) {
 
     }
 

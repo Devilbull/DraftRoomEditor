@@ -16,13 +16,18 @@ public class SinkPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale,double zoom) {
+    public void paint(Graphics2D g, double scale,double oldScale) {
         AffineTransform originalTransform = g.getTransform();
 
         Dimension pixelDimensions = sink.getPixelDimensions();
 
         int width = (int) (pixelDimensions.getWidth() * scale);
         int height = (int) (pixelDimensions.getHeight() * scale);
+
+        if(oldScale != 0){
+            sink.setX((int) ((sink.getX()/oldScale)*scale));
+            sink.setY((int) ((sink.getY()/oldScale)*scale));
+        }
 
         g.rotate(Math.toRadians(90*sink.getRotation()), sink.getX() + width / 2.0, sink.getY() + height / 2.0);
         

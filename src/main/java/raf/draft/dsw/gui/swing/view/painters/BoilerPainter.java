@@ -17,7 +17,7 @@ public class BoilerPainter extends RoomElementPainter {
     }
 
     @Override
-    public void paint(Graphics2D g, double scale,double zoom) {
+    public void paint(Graphics2D g, double scale,double oldScale) {
         AffineTransform originalTransform = g.getTransform();
 
 
@@ -25,6 +25,11 @@ public class BoilerPainter extends RoomElementPainter {
 
         int width = (int) (pixelDimensions.getWidth() *scale);
         int height = (int) (pixelDimensions.getHeight() *scale);
+
+        if(oldScale != 0){
+            boiler.setX((int) ((boiler.getX()/oldScale)*scale));
+            boiler.setY((int) ((boiler.getY()/oldScale)*scale));
+        }
 
         g.rotate(Math.toRadians(90*boiler.getRotation()), boiler.getX() + width / 2.0, boiler.getY() + height / 2.0);
         g.setColor(Color.WHITE);
