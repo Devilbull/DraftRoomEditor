@@ -75,7 +75,6 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
         g2d.setStroke(new BasicStroke(2));
         g2d.drawRect(x, y, scaledWidth, scaledHeight);
 
-
         for (RoomElementPainter painter : painters) {
             painter.paint(g2d,scale,oldScale);
         }
@@ -158,6 +157,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
                 && !(rep instanceof SelectionPainter)) {
             this.selectedElements.add(rep);
         }
+
     }
     //More than one element selected
     public void removeAllSelectionPainters() {
