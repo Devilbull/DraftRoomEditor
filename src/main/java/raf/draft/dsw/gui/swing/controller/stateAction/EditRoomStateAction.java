@@ -15,7 +15,7 @@ public class EditRoomStateAction extends AbstractRoomAction {
         putValue(SHORT_DESCRIPTION, "Edit room");
     }
     public void actionPerformed(ActionEvent e) {
-        System.out.println("Edit Room");
+
         MainFrame.getInstance().getDesktop().startEditRoomState();
     }
 }

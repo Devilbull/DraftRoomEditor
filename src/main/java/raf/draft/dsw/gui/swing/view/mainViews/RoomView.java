@@ -17,6 +17,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 @Getter
 public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
@@ -40,6 +42,8 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
     @Setter
 
     private Point2D zoomPoint = new Point2D.Double();
+
+    private Map<String, Integer> elementCounters = new HashMap<>();
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
         this.room = room;
@@ -168,5 +172,14 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
     public void popSelectionPainter() {
         if (!painters.isEmpty() && painters.get(painters.size() - 1) instanceof SelectionPainter)
             painters.remove(painters.size() - 1);
+    }
+
+
+
+    public int getNextElementCount(String elementType) {
+        elementCounters.putIfAbsent(elementType, 0);
+        int nextCount = elementCounters.get(elementType) + 1;
+        elementCounters.put(elementType, nextCount);
+        return nextCount;
     }
 }

@@ -57,20 +57,20 @@ public class ToiletPainter extends RoomElementPainter {
         // Draw tank
         g.setColor(Color.WHITE);
         g.fill(tank);
-        g.setColor(Color.BLACK);
+        g.setColor(roomItem.getColor());
         g.setStroke(new BasicStroke(2));
         g.draw(tank);
 
         // Draw bowl
         g.setColor(Color.WHITE);
         g.fill(bowl);
-        g.setColor(Color.BLACK);
+        g.setColor(roomItem.getColor());
         g.draw(bowl);
 
         // Draw base
         g.setColor(Color.LIGHT_GRAY);
         g.fill(base);
-        g.setColor(Color.BLACK);
+        g.setColor(roomItem.getColor());
         g.draw(base);
 
         g.setTransform(originalTransform);

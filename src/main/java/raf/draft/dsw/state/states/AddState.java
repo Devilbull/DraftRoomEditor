@@ -37,8 +37,11 @@ public class AddState implements State {
         }
 
         if (Objects.equals(str, "Bed")) {
-            Bed bed = new Bed("bed1", roomView.getRoom(),
+            int count = roomView.getNextElementCount("Bed");
+            Bed bed = new Bed("Bed "+count, roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(), elementDimensions, 0);
+
+
             BedPainter bp = new BedPainter(bed);
 
             // Checks if object is out of room borders
@@ -65,7 +68,8 @@ public class AddState implements State {
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bed);
 
         } else if (Objects.equals(str, "Door")) {
-            Door door = new Door("Door", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Door");
+            Door door = new Door("Door "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             DoorPainter doorPainter = new DoorPainter(door);
@@ -90,7 +94,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, door);
         } else if (Objects.equals(str, "Sink")) {
-            Sink sink = new Sink("Sink", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Sink");
+            Sink sink = new Sink("Sink "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             SinkPainter sinkPainter = new SinkPainter(sink);
@@ -115,7 +120,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, sink);
         } else if (Objects.equals(str, "Toilet")) {
-            Toilet toilet = new Toilet("Toilet", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Toilet");
+            Toilet toilet = new Toilet("Toilet "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             ToiletPainter toiletPainter = new ToiletPainter(toilet);
@@ -140,7 +146,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, toilet);
         } else if (Objects.equals(str, "Table")) {
-            Table table = new Table("Table", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Table");
+            Table table = new Table("Table "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             TablePainter tablePainter = new TablePainter(table);
@@ -165,7 +172,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, table);
         } else if (Objects.equals(str, "Bathtub")) {
-            Bathtub bathtub = new Bathtub("Bathtub", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Bathtub");
+            Bathtub bathtub = new Bathtub("Bathtub " +count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             BathtubPainter bathtubPainter = new BathtubPainter(bathtub);
@@ -190,7 +198,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, bathtub);
         } else if (Objects.equals(str, "Boiler")) {
-            Boiler boiler = new Boiler("Boiler", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Boiler");
+            Boiler boiler = new Boiler("Boiler "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             BoilerPainter boilerPainter = new BoilerPainter(boiler);
@@ -215,7 +224,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, boiler);
         } else if (Objects.equals(str, "Wardrobe")) {
-            Wardrobe wardrobe = new Wardrobe("Wardrobe", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("Wardrobe");
+            Wardrobe wardrobe = new Wardrobe("Wardrobe "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             WardrobePainter wardrobePainter = new WardrobePainter(wardrobe);
@@ -240,7 +250,8 @@ public class AddState implements State {
             DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), roomView.getRoom());
             MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, wardrobe);
         } else if (Objects.equals(str, "WashingMachine")) {
-            WashingMachine washingMachine = new WashingMachine("WashingMachine", (DraftNode) roomView.getRoom(),
+            int count = roomView.getNextElementCount("WashingMachine");
+            WashingMachine washingMachine = new WashingMachine("WashingMachine "+count, (DraftNode) roomView.getRoom(),
                     (int) localPosition.getX(), (int) localPosition.getY(),
                     elementDimensions, 0);
             WashingMachinePainter washingMachinePainter = new WashingMachinePainter(washingMachine);

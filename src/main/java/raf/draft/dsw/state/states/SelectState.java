@@ -23,7 +23,7 @@ public class SelectState implements State {
     //Not done after we implement AddState we just need to add SelectedRoomItems and that is it
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
-        System.out.println(position);
+
         unMarkSelectedElements(roomView);
         roomView.getSelectedElements().clear();
 
@@ -77,7 +77,6 @@ public class SelectState implements State {
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
         endingPoint = endingPosition;
         SelectionPainter selectionPainter = selectionMethod(endingPoint, roomView);
-        System.out.println(roomView.getSelectedElements().size());
 
         markSelectedElements(roomView);
         roomView.addPainter(selectionPainter);
@@ -106,7 +105,6 @@ public class SelectState implements State {
     public void unMarkSelectedElements(RoomView roomView){
         for(RoomElementPainter rep : roomView.getSelectedElements()){
             if(!(rep instanceof SelectionPainter)){
-                System.out.println(rep.getRoomItem().getName());
                 rep.getRoomItem().setColor(Color.BLACK);
             }
         }
