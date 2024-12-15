@@ -31,7 +31,7 @@ public class TabbedPaneView extends JTabbedPane {
     }
 
     public void loadProject(Project project) {
-        System.out.println("Ulaz Load");
+
         //clear();
 
         this.project = project;
