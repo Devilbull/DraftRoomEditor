@@ -1,5 +1,7 @@
 package raf.draft.dsw.gui.swing.controller;
 
+import raf.draft.dsw.gui.swing.controller.commandAction.RedoAction;
+import raf.draft.dsw.gui.swing.controller.commandAction.UndoAction;
 import raf.draft.dsw.gui.swing.controller.stateAction.*;
 
 import javax.swing.*;
@@ -99,6 +101,18 @@ public enum ActionType {
         @Override
         public Action createAction() {
             return new ZoomStateAction();
+        }
+    },
+    REDO{
+        @Override
+        public Action createAction() {
+            return new RedoAction();
+        }
+    },
+    UNDO{
+        @Override
+        public Action createAction() {
+            return new UndoAction();
         }
     };
 
