@@ -182,4 +182,15 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
         elementCounters.put(elementType, nextCount);
         return nextCount;
     }
+
+    public void decreaseElementCount(String elementType) {
+        if (elementCounters.containsKey(elementType)) {
+            int count = elementCounters.get(elementType) - 1;
+            if (count <= 0) {
+                elementCounters.remove(elementType);
+            } else {
+                elementCounters.put(elementType, count);
+            }
+        }
+    }
 }
