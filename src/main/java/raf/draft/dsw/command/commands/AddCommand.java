@@ -281,6 +281,7 @@ public class AddCommand extends AbstractCommand {
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(location, roomView)){
                 elementToBeDeleted = rep;
+                roomView.decreaseElementCount(rep.getRoomItem().getName().split(" ")[0]);
                 break;
             }
         }
