@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.controller.commandAction;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
 
 import javax.swing.*;
@@ -16,6 +17,6 @@ public class RedoAction extends AbstractRoomAction {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
-
+        ApplicationFramework.getInstance().getCommandManager().doCommand();
     }
 }

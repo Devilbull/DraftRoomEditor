@@ -19,6 +19,7 @@ import raf.draft.dsw.model.sync.SyncEvent;
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
+import java.awt.*;
 
 public class DraftTreeImplementation implements DraftTree {
 
@@ -128,6 +129,11 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public DraftTreeItem getRoot() {
         return (DraftTreeItem) treeModel.getRoot();
+    }
+
+    @Override
+    public Component getDraftTreeView() {
+        return treeView;
     }
 
 }
