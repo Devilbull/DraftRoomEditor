@@ -1,5 +1,7 @@
 package raf.draft.dsw.state.states;
 
+import raf.draft.dsw.command.commands.CopyCommand;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.model.structures.Room;
@@ -12,15 +14,11 @@ import java.awt.geom.Point2D;
 public class CopyState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
-        for(RoomElementPainter rep : roomView.getPainters()){
-            if(rep.elementAt(position,roomView) && !roomView.getClipboard().contains(rep.getRoomItem())){
-                roomView.getClipboard().add(rep.getRoomItem());
 
-            }
-        }
+        CopyCommand copyCommand = new CopyCommand(roomView,position);
 
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
-        roomView.getRoom().notifySubscribers(syncEvent);
+        ApplicationFramework.getInstance().getCommandManager().addCommand(copyCommand);
+
     }
 
     @Override
