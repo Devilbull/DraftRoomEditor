@@ -1,5 +1,7 @@
 package raf.draft.dsw.state.states;
 
+import raf.draft.dsw.command.commands.RotateCommand;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
 import raf.draft.dsw.model.structures.Room;
@@ -17,18 +19,9 @@ public class RotateState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
         boolean rightyTightyLeftyLoosey = askForRotation();
-        int direction = rightyTightyLeftyLoosey ? 1 : -1;
+        RotateCommand rotateCommand = new RotateCommand(roomView,position,rightyTightyLeftyLoosey);
+        ApplicationFramework.getInstance().getCommandManager().addCommand(rotateCommand);
 
-        for(RoomElementPainter rep : roomView.getPainters()){
-            if(rep.elementAt(position, roomView)){
-                int currentRotation = rep.getRoomItem().getRotation();
-                int newRotation = (currentRotation + direction + 4) % 4;
-                rep.getRoomItem().setRotation(newRotation);
-            }
-        }
-
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
-        roomView.getRoom().notifySubscribers(syncEvent);
     }
 
     @Override
@@ -50,7 +43,6 @@ public class RotateState implements State {
     public void mouseWheelMoved(Point2D position, RoomView roomView, MouseWheelEvent e) {
 
     }
-
     public static Boolean askForRotation() {
         JPanel panel = new JPanel(new GridLayout(1, 2, 10, 10));
 
@@ -86,4 +78,5 @@ public class RotateState implements State {
 
         return rotationResult[0];
     }
+
 }
