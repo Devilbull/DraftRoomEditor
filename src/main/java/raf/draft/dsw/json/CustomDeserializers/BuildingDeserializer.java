@@ -1,0 +1,44 @@
+package raf.draft.dsw.json.CustomDeserializers;
+
+import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.model.structures.Building;
+import raf.draft.dsw.model.structures.Room;
+
+import java.io.IOException;
+
+public class BuildingDeserializer extends StdDeserializer<Building> {
+    public BuildingDeserializer() {
+        this(null);
+    }
+
+    protected BuildingDeserializer(Class<?> vc) {
+        super(vc);
+    }
+
+    @Override
+    public Building deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JacksonException {
+        JsonNode node = jsonParser.getCodec().readTree(jsonParser);
+        String name = node.get("building name").asText();
+
+        DraftNodeComposite currentParent = (DraftNodeComposite) deserializationContext.getAttribute("currentParent");
+
+        Building newBuilding = new Building(name, currentParent);
+
+        deserializationContext.setAttribute("currentParent", newBuilding);
+
+        if (node.get("building elements").isArray()) {
+            for (JsonNode element : node.get("building elements")) {
+                newBuilding.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+            }
+        }
+
+        deserializationContext.setAttribute("currentParent", currentParent);
+
+        return newBuilding;
+    }
+}

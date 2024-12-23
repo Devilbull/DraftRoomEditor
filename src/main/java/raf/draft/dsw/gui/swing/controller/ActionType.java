@@ -2,6 +2,8 @@ package raf.draft.dsw.gui.swing.controller;
 
 import raf.draft.dsw.gui.swing.controller.commandAction.RedoAction;
 import raf.draft.dsw.gui.swing.controller.commandAction.UndoAction;
+import raf.draft.dsw.gui.swing.controller.serializerAction.LoadProjectAction;
+import raf.draft.dsw.gui.swing.controller.serializerAction.SaveProjectAction;
 import raf.draft.dsw.gui.swing.controller.stateAction.*;
 
 import javax.swing.*;
@@ -114,9 +116,16 @@ public enum ActionType {
         public Action createAction() {
             return new UndoAction();
         }
+    },
+    SAVE{
+        @Override
+        public Action createAction() { return new SaveProjectAction(); }
+    },
+    LOAD{
+        @Override
+        public Action createAction() { return new LoadProjectAction(); }
     };
 
-    // Абстрактный метод для создания действий
     public abstract Action createAction();
 }
 

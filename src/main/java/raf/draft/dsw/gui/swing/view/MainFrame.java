@@ -15,6 +15,8 @@ import javax.swing.JOptionPane;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
+import java.nio.file.Paths;
 
 @Getter
 @Setter
@@ -30,8 +32,8 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
     private JToolBar toolBar2;
 
     private ProjectView desktop;
-//    private SyncManager syncManager;
 
+    private JFileChooser fileChooser;
 
     private MainFrame(){
 
@@ -95,5 +97,17 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
         split.setDividerLocation(250);
         split.setOneTouchExpandable(true);
 
+    }
+
+    public File displayFileChooser(String type) {
+        fileChooser = new JFileChooser();
+        if (type.equals("save"))
+            fileChooser.showSaveDialog(this);
+        else if (type.equals("open template")) {
+            fileChooser.setCurrentDirectory(new File(String.valueOf(Paths.get("src\\main\\resources\\templates").toAbsolutePath())));
+            fileChooser.showOpenDialog(this);
+        } else
+            fileChooser.showOpenDialog(this);
+        return fileChooser.getSelectedFile();
     }
 }

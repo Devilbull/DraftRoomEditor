@@ -45,6 +45,10 @@ public class MessageGenerator implements IPublisher<Message> {
             msg = new Message(ErrorType.NODE_CANNOT_BE_RENAMED.name(), MessageType.ERROR);
             notifySubscribers(msg);
         }
+        if(e.equals(ErrorType.SELECT_PROJECT)){
+            msg = new Message(ErrorType.SELECT_PROJECT.name(), MessageType.ERROR);
+            notifySubscribers(msg);
+        }
 
     }
     @Override
