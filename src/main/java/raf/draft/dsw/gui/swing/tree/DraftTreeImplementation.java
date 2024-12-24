@@ -41,6 +41,11 @@ public class DraftTreeImplementation implements DraftTree {
     @Override
     public void addChild(DraftTreeItem parent, RoomItem roomItem) {
 
+        if (parent == null) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
+            return;
+        }
+
         if (!(parent.getDraftNode() instanceof DraftNodeComposite parentNode)) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
             return;
@@ -69,6 +74,12 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public void addExistingChild(DraftTreeItem parent, DraftNode child) {
+
+        if (parent == null) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
+            return;
+        }
+
         if (!(parent.getDraftNode() instanceof DraftNodeComposite parentNode)) {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
             return;
