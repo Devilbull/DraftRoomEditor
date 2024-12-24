@@ -28,7 +28,6 @@ public class ProjectDeserializer extends StdDeserializer<Project> {
     @Override
     public Project deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JacksonException {
         JsonNode node = jsonParser.getCodec().readTree(jsonParser);
-//        System.out.println(node);
 
         String name = node.get("project name").asText();
         String author = node.get("author").asText();
@@ -39,19 +38,28 @@ public class ProjectDeserializer extends StdDeserializer<Project> {
         newProject.setAuthor(author);
         newProject.setResource_path(path);
 
+        DraftTree tree = MainFrame.getInstance().getDraftTree();
+        DraftTreeItem root = tree.getRoot();
+        tree.addExistingChild(root, newProject);
+
+        DraftTreeItem project = tree.findDraftTreeItem(root, newProject);
+
         deserializationContext.setAttribute("currentParent", newProject);
 
         if (node.get("children").isArray()) {
             for (JsonNode element : node.get("children")) {
-                // System.out.println(element);
                 if (element.get("type").asText().equals("building"))
-                    newProject.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class));
-                else if (element.get("type").asText().equals("boom"))
-                    newProject.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+
+                    MainFrame.getInstance().getDraftTree().addExistingChild(project, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class));
+//                    newProject.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class));
+                else if (element.get("type").asText().equals("room"))
+
+                    MainFrame.getInstance().getDraftTree().addExistingChild(project, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+//                    newProject.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+
             }
         }
 
-        //System.out.println(newProject.getChildren().get(0).getName());
 
         return newProject;
     }

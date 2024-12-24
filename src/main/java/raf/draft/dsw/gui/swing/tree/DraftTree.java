@@ -13,6 +13,7 @@ public interface DraftTree {
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
     DraftTreeItem getSelectedNode();
     void addChild(DraftTreeItem parent, RoomItem roomItem);
+    void addExistingChild(DraftTreeItem parent, DraftNode child);
     void removeNode(DraftTreeItem node);
     void renameNode(DraftTreeItem node, String[] newValues);
     DraftTreeItem findDraftTreeItem(DraftTreeItem tree, DraftNode node);

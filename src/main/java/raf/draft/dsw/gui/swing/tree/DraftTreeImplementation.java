@@ -68,6 +68,22 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
     @Override
+    public void addExistingChild(DraftTreeItem parent, DraftNode child) {
+        if (!(parent.getDraftNode() instanceof DraftNodeComposite parentNode)) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
+            return;
+        }
+
+        DraftTreeItem draftTreeItem = new DraftTreeItem(child);
+        parent.add(draftTreeItem);
+
+        parentNode.addChild(child);
+
+        treeView.expandPath(treeView.getSelectionPath());
+        SwingUtilities.updateComponentTreeUI(treeView);
+    }
+
+    @Override
     public DraftTreeItem getSelectedNode() {
         return (DraftTreeItem) treeView.getLastSelectedPathComponent();
     }
@@ -108,12 +124,10 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public DraftTreeItem findDraftTreeItem(DraftTreeItem root, DraftNode draftNode) {
-        // Проверяем текущий узел
         if (root.getDraftNode().equals(draftNode)) {
             return root;
         }
 
-        // Рекурсивно обходим дочерние узлы
         for (int i = 0; i < root.getChildCount(); i++) {
             DraftTreeItem child = (DraftTreeItem) root.getChildAt(i);
             DraftTreeItem result = findDraftTreeItem(child, draftNode);
@@ -122,7 +136,6 @@ public class DraftTreeImplementation implements DraftTree {
             }
         }
 
-        // Если ничего не найдено, возвращаем null
         return null;
     }
 

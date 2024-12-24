@@ -23,6 +23,8 @@ public class RoomSerializer extends StdSerializer<Room> {
 
         jsonGenerator.writeStringField("room name", room.getName());
         jsonGenerator.writeStringField("type", "room");
+        jsonGenerator.writeNumberField("width", room.getWidth());
+        jsonGenerator.writeNumberField("height", room.getHeight());
         jsonGenerator.writeArrayFieldStart("room elements");
         for (DraftNode cn : room.getChildDraftNodes())
             jsonGenerator.writeObject(cn);

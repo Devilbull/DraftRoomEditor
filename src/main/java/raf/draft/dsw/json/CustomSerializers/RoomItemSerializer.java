@@ -20,7 +20,7 @@ public class RoomItemSerializer extends StdSerializer<RoomItem> {
     public void serialize(RoomItem roomItem, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
         jsonGenerator.writeStartObject();
 
-        jsonGenerator.writeStringField("type", roomItem.getClass().getSimpleName());
+        jsonGenerator.writeStringField("type", roomItem.getClass().getName());
 
         jsonGenerator.writeStringField("name", roomItem.getName());
         jsonGenerator.writeNumberField("x", roomItem.getX());

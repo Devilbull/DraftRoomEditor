@@ -2,13 +2,17 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.command.commands.AddCommand;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.items.RoomItem;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -88,10 +92,7 @@ public class TabbedPaneView extends JTabbedPane {
 
         for(DraftNode d : project.getChildDraftNodes()){
             if(d instanceof Room){
-                if(((Room) d).getSubscribers().isEmpty()) {
-                    RoomView roomView = new RoomView((Room) d, this);
-                    rooms.add(roomView);
-                }
+                createRoomViewsAndRoomItems(d);
             }else if(d instanceof Building){
                 Building building = (Building)d;
 
@@ -99,15 +100,27 @@ public class TabbedPaneView extends JTabbedPane {
 
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
-                        if(((Room) dt).getSubscribers().isEmpty()){
-                            RoomView roomView = new RoomView((Room)dt,this);
-                            rooms.add(roomView);
-                        }
-
+                        createRoomViewsAndRoomItems(d);
                     }
                 }
             }
         }
+    }
+
+    private void createRoomViewsAndRoomItems(DraftNode room) {
+        if(((Room) room).getSubscribers().isEmpty()) {
+            RoomView roomView = new RoomView((Room) room, this);
+            rooms.add(roomView);
+
+            if (!((Room) room).getChildDraftNodes().isEmpty()) {
+                for (DraftNode roomItem : ((Room) room).getChildDraftNodes()) {
+                    RoomItem rI = (RoomItem) roomItem;
+                    AddCommand addCommand = new AddCommand(roomView, new Point2D.Double(rI.getX(), rI.getY()), rI.getClass().getSimpleName(), rI.getDimensions());
+                    ApplicationFramework.getInstance().getCommandManager().addCommand(addCommand);
+                }
+            }
+        }
+
     }
 
     private Color generateRandomLightColor() {
