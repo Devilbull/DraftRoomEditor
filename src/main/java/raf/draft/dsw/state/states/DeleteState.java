@@ -1,5 +1,7 @@
 package raf.draft.dsw.state.states;
 
+import raf.draft.dsw.command.commands.DeleteCommand;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
@@ -13,21 +15,9 @@ import java.awt.geom.Point2D;
 public class DeleteState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
+        DeleteCommand deleteCommand = new DeleteCommand(roomView,position);
+        ApplicationFramework.getInstance().getCommandManager().addCommand(deleteCommand);
 
-        RoomElementPainter elementToBeDeleted = null;
-
-        for(RoomElementPainter rep : roomView.getPainters()){
-            if(rep.elementAt(position, roomView)){
-                elementToBeDeleted = rep;
-                break;
-            }
-        }
-
-        if (elementToBeDeleted != null) {
-            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
-            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
-            MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
-        }
     }
 
     @Override
