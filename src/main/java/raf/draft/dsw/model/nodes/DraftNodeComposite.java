@@ -64,20 +64,7 @@ public abstract class DraftNodeComposite extends DraftNode {
             syncEvent = new SyncEvent(SyncEvent.EventType.REMOVE_ROOM_ITEM, (RoomItem) node);
             ((Room) parent).notifySubscribers(syncEvent);
         }
-//        else {
-//            syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-//        }
-//
-//
-//        if (parent instanceof Project) {
-//            ((Project) parent).notifySubscribers(syncEvent);
-//        } else if (parent instanceof Building) {
-//            ((Project) parent.getParent()).notifySubscribers(syncEvent);
-//        } else if (parent instanceof Room) {
-//            ((Room) parent).notifySubscribers((Room) parent);
-//        } else if (parent instanceof ProjectExplorer) {
-//            ((Project) node).notifySubscribers(syncEvent);
-//        }
+
     }
 
     public void rename(DraftNode draftNode, String[] newValues) {
