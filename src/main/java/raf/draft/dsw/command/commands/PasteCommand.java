@@ -117,10 +117,11 @@ public class PasteCommand extends AbstractCommand {
        for(Prototype proto : addedPainters){
            int currentOffset = elementOffsets.getOrDefault(proto, baseOffset);
            elementOffsets.put(proto, currentOffset - baseOffset);
-            elementToBeDeleted = roomView.getPainters().getLast();
+           elementToBeDeleted = createPainterForPrototype(proto);
 
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
-            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
+           assert elementToBeDeleted != null;
+           DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
             MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
 
         }
