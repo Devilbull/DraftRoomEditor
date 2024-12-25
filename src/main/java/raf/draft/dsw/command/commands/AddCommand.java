@@ -4,8 +4,6 @@ import raf.draft.dsw.command.AbstractCommand;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.*;
-import raf.draft.dsw.model.nodes.DraftNode;
-import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.*;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
