@@ -34,14 +34,19 @@ public class BuildingDeserializer extends StdDeserializer<Building> {
 
         DraftTree tree = MainFrame.getInstance().getDraftTree();
         DraftTreeItem root = tree.getRoot();
-        DraftTreeItem building = tree.findDraftTreeItem(root, newBuilding);
+
+        tree.addExistingChild(tree.findDraftTreeItem(root, currentParent), newBuilding);
+
+//        DraftTreeItem building = tree.findDraftTreeItem(root, newBuilding);
 
         deserializationContext.setAttribute("currentParent", newBuilding);
 
         if (node.get("building elements").isArray()) {
             for (JsonNode element : node.get("building elements")) {
-                MainFrame.getInstance().getDraftTree().addExistingChild(building, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
-//                newBuilding.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+
+                deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class);
+//                MainFrame.getInstance().getDraftTree().addExistingChild(building, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+
             }
         }
 

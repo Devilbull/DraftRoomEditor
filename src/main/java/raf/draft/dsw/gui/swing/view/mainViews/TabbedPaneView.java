@@ -35,20 +35,10 @@ public class TabbedPaneView extends JTabbedPane {
     }
 
     public void loadProject(Project project) {
-
-        //clear();
-
         this.project = project;
-//        this.syncManager = MainFrame.getInstance().getSyncManager();
         loadRooms();
         addTabs();
-        /*System.out.println(rooms.size());
-       for(RoomView room : rooms){
-           if(room.getRoom() == null){
-               this.removeRoom();
-           }
-       }
-        System.out.println(rooms.size());*/
+
         revalidate();
     }
 
@@ -100,7 +90,7 @@ public class TabbedPaneView extends JTabbedPane {
 
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
-                        createRoomViewsAndRoomItems(d);
+                        createRoomViewsAndRoomItems(dt);
                     }
                 }
             }
@@ -111,16 +101,21 @@ public class TabbedPaneView extends JTabbedPane {
         if(((Room) room).getSubscribers().isEmpty()) {
             RoomView roomView = new RoomView((Room) room, this);
             rooms.add(roomView);
+        }
+    }
 
-            if (!((Room) room).getChildDraftNodes().isEmpty()) {
-                for (DraftNode roomItem : ((Room) room).getChildDraftNodes()) {
+    public void addExistingRoomItems() {
+        for (RoomView roomView : rooms) {
+            Room room = roomView.getRoom();
+
+            if (!room.getChildDraftNodes().isEmpty()) {
+                for (DraftNode roomItem : room.getChildDraftNodes()) {
                     RoomItem rI = (RoomItem) roomItem;
-                    AddCommand addCommand = new AddCommand(roomView, new Point2D.Double(rI.getX(), rI.getY()), rI.getClass().getSimpleName(), rI.getDimensions());
+                    AddCommand addCommand = new AddCommand(roomView, new Point2D.Double(rI.getX(), rI.getY()), rI.getClass().getSimpleName(), rI.getDimensions(), rI);
                     ApplicationFramework.getInstance().getCommandManager().addCommand(addCommand);
                 }
             }
         }
-
     }
 
     private Color generateRandomLightColor() {

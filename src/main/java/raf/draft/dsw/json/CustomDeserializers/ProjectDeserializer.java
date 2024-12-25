@@ -9,6 +9,7 @@ import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
@@ -42,21 +43,23 @@ public class ProjectDeserializer extends StdDeserializer<Project> {
         DraftTreeItem root = tree.getRoot();
         tree.addExistingChild(root, newProject);
 
-        DraftTreeItem project = tree.findDraftTreeItem(root, newProject);
+//        DraftTreeItem project = tree.findDraftTreeItem(root, newProject);
 
         deserializationContext.setAttribute("currentParent", newProject);
 
         if (node.get("children").isArray()) {
             for (JsonNode element : node.get("children")) {
-                if (element.get("type").asText().equals("building"))
+                if (element.get("type").asText().equals("building")) {
 
-                    MainFrame.getInstance().getDraftTree().addExistingChild(project, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class));
-//                    newProject.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class));
-                else if (element.get("type").asText().equals("room"))
+                    deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class);
+//                    MainFrame.getInstance().getDraftTree().addExistingChild(project, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Building.class));
 
-                    MainFrame.getInstance().getDraftTree().addExistingChild(project, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
-//                    newProject.addChild(deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+                } else if (element.get("type").asText().equals("room")) {
 
+                    deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class);
+//                    MainFrame.getInstance().getDraftTree().addExistingChild(project, deserializationContext.readValue(element.traverse(jsonParser.getCodec()), Room.class));
+
+                }
             }
         }
 
