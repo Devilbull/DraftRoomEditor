@@ -14,6 +14,8 @@ import raf.draft.dsw.model.sync.SyncEvent;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class AddCommand extends AbstractCommand {
@@ -21,11 +23,11 @@ public class AddCommand extends AbstractCommand {
     private Point2D location;
     private String elementType;
     private Dimension elementDimensions;
+    private List<RoomElementPainter> addedPainters = new ArrayList<>();
     private RoomItem roomItem;
 
     public AddCommand(RoomView roomView, Point2D location, String elementType, Dimension elementDimensions, RoomItem roomItem) {
         this.roomView = roomView;
-        System.out.println("location = "+ location);
         this.location = location;
         this.elementType = elementType;
         this.elementDimensions = elementDimensions;
@@ -34,7 +36,6 @@ public class AddCommand extends AbstractCommand {
 
     @Override
     public void doCommand() {
-
         if (!isValidElementType(elementType)) {
             JOptionPane.showMessageDialog(null, "Invalid element type", "Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -56,6 +57,7 @@ public class AddCommand extends AbstractCommand {
         roomView.getRoom().notifySubscribers(syncEvent);
 
         if (roomItem == null) {
+            addedPainters.add(elementPainter);
             addElementToTree(elementPainter);
         }
     }
@@ -185,18 +187,15 @@ public class AddCommand extends AbstractCommand {
     public void undoCommand() {
         RoomElementPainter elementToBeDeleted = null;
 
-        for (RoomElementPainter rep : roomView.getPainters()) {
-            if (rep.elementAt(location, roomView)) {
-                elementToBeDeleted = rep;
-                roomView.decreaseElementCount(rep.getRoomItem().getName().split(" ")[0]);
-                break;
-            }
-        }
 
-        if (elementToBeDeleted != null) {
-            DraftTree draftTree = MainFrame.getInstance().getDraftTree();
-            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
-            MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
-        }
+        elementToBeDeleted = addedPainters.getLast();
+        roomView.decreaseElementCount(elementToBeDeleted.getRoomItem().getName().split(" ")[0]);
+
+
+        DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+        DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
+        MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
+
+        addedPainters.remove(elementToBeDeleted);
     }
 }
