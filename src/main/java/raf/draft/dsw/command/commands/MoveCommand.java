@@ -26,6 +26,7 @@ public class MoveCommand extends AbstractCommand {
 
     @Override
     public void doCommand() {
+
         if(finalPositions.isEmpty()) {
             for (RoomElementPainter rep : initialPositions.keySet()) {
                 ogPositions.put(rep, initialPositions.get(rep));
@@ -35,7 +36,7 @@ public class MoveCommand extends AbstractCommand {
                 handleCollision(roomView);
             }
         }else{
-            for(RoomElementPainter rep : ogPositions.keySet()) {
+            for(RoomElementPainter rep : roomView.getSelectedElements()) {
                 Point2D initialPosition = finalPositions.get(rep);
                 if (initialPosition != null) {
                     rep.getRoomItem().setX((int) initialPosition.getX());
