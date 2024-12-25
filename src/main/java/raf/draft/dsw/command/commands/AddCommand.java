@@ -38,26 +38,34 @@ public class AddCommand extends AbstractCommand {
             JOptionPane.showMessageDialog(null, "Invalid element type", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        if(addedPainters.isEmpty()){
+            RoomElementPainter elementPainter = null;
+            if (roomItem != null) {
+                elementPainter = createElementPainter(elementType, true);
+            } else {
+                elementPainter = createElementPainter(elementType, false);
+            }
 
-        RoomElementPainter elementPainter = null;
-        if (roomItem != null) {
-            elementPainter = createElementPainter(elementType, true);
-        } else {
-            elementPainter = createElementPainter(elementType, false);
+            if (elementPainter == null) return;
+
+            if (isObjectOutOfBounds(elementPainter) || isObjectAlreadyExists(elementPainter)) return;
+
+            roomView.addPainter(elementPainter);
+            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
+            roomView.getRoom().notifySubscribers(syncEvent);
+
+            if (roomItem == null) {
+                addedPainters.add(elementPainter);
+                addElementToTree(elementPainter);
+            }
+        }else{
+            roomView.addPainter(addedPainters.getLast());
+            addElementToTree(addedPainters.getLast());
+
+            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
+            roomView.getRoom().notifySubscribers(syncEvent);
         }
 
-        if (elementPainter == null) return;
-
-        if (isObjectOutOfBounds(elementPainter) || isObjectAlreadyExists(elementPainter)) return;
-
-        roomView.addPainter(elementPainter);
-        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-        roomView.getRoom().notifySubscribers(syncEvent);
-
-        if (roomItem == null) {
-            addedPainters.add(elementPainter);
-            addElementToTree(elementPainter);
-        }
     }
 
     private boolean isValidElementType(String type) {
@@ -187,6 +195,9 @@ public class AddCommand extends AbstractCommand {
 
 
         elementToBeDeleted = addedPainters.getLast();
+
+
+
         roomView.decreaseElementCount(elementToBeDeleted.getRoomItem().getName().split(" ")[0]);
 
 
@@ -194,6 +205,6 @@ public class AddCommand extends AbstractCommand {
         DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
         MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
 
-        addedPainters.remove(elementToBeDeleted);
+
     }
 }

@@ -77,6 +77,8 @@ public class EditElementCommand extends AbstractCommand {
 
     @Override
     public void undoCommand() {
+        if(ogPainter == null)
+            return;
         ogPainter.getRoomItem().setX((int) originalPosition.getX());
         ogPainter.getRoomItem().setY((int) originalPosition.getY());
         ogPainter.getRoomItem().setDimensions(originalDimension);
