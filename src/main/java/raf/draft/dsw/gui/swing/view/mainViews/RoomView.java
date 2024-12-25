@@ -123,11 +123,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
             for(RoomView tabElement : tabbedPane.getRooms()) {
                 if(tabElement.getRoom().equals(room)){
-
-//               tabbedPane.setTitleAt(tabbedPane.getTabCount()-1,message.getMessage());
                     tabElement.repaint();
-                    //tabbedPane.revalidate();
-//                return;
                 }
             }
         } else if (syncEvent.getEventType() == SyncEvent.EventType.REMOVE_ROOM_ITEM) {

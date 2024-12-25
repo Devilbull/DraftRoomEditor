@@ -46,7 +46,7 @@ public class RoomDeserializer extends StdDeserializer<Room> {
         DraftTreeItem roomDraftTree = tree.findDraftTreeItem(root, newRoom);
         System.out.println("roomDraftTree = " + roomDraftTree);
 
-//        deserializationContext.setAttribute("currentParent", newRoom);
+        deserializationContext.setAttribute("currentParent", newRoom);
 
         if (node.get("room elements").isArray()) {
             for (JsonNode element : node.get("room elements")) {
@@ -75,7 +75,7 @@ public class RoomDeserializer extends StdDeserializer<Room> {
             }
         }
 
-//        deserializationContext.setAttribute("currentParent", currentParent);
+        deserializationContext.setAttribute("currentParent", currentParent);
 
         return newRoom;
     }

@@ -1,9 +1,6 @@
 package raf.draft.dsw.gui.swing.controller.serializerAction;
 
-import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
-import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
-import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.json.Json;
 import raf.draft.dsw.model.structures.Project;
@@ -39,33 +36,11 @@ public class LoadProjectAction extends AbstractRoomAction {
         } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
+        MainFrame.getInstance().getDesktop().setupView(newProject);
 
-//        LoadUtility.setupConnectionAnchors(newProject);
+        MainFrame.getInstance().setVisible(true);
 
-        DraftTreeItem treeRoot = ((DraftTreeImplementation) MainFrame.getInstance().getDraftTree()).getRoot();
-//        MainFrame.getInstance().getDraftTree().generateTree();
-        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().addChild(newProject);
-
-//        setupListeners(newProject);
-
-//        MainFrame.getInstance().getDesktop().expandRow(0);
-
+        MainFrame.getInstance().getDesktop().getTabbedPane().addExistingRoomItems();
     }
-
-//    private void setupListeners(ClassyNode node) {
-//        if (node instanceof Project) {
-//            for (ClassyNode pkg : ((Project) node).getChildren()) {
-//                pkg.addSubscriber(MainFrame.getInstance().getPackageView());
-//                setupListeners(pkg);
-//            }
-//        } else if (node instanceof Package) {
-//            for (ClassyNode pkg : ((Package) node).getChildren()) {
-//                if (pkg instanceof Package) {
-//                    pkg.addSubscriber(MainFrame.getInstance().getPackageView());
-//                    setupListeners(pkg);
-//                }
-//            }
-//        }
-//    }
 
 }

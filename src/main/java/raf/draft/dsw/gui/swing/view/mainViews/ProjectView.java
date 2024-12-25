@@ -9,6 +9,7 @@ import raf.draft.dsw.state.StateManager;
 import javax.swing.*;
 
 public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
+    @Getter
     private TabbedPaneView tabbedPane;
     private HeadlineView headlineView;
     @Getter

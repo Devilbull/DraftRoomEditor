@@ -24,7 +24,7 @@ public class RoomItemSerializer extends StdSerializer<RoomItem> {
 
         jsonGenerator.writeStringField("name", roomItem.getName());
         jsonGenerator.writeNumberField("x", roomItem.getX());
-        jsonGenerator.writeNumberField("y", roomItem.getX());
+        jsonGenerator.writeNumberField("y", roomItem.getY());
         jsonGenerator.writeObjectField("dimensions", roomItem.getDimensions());
         jsonGenerator.writeNumberField("rotation",roomItem.getRotation());
 

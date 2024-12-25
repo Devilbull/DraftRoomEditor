@@ -13,6 +13,7 @@ import raf.draft.dsw.model.structures.items.RoomItem;
 
 import java.awt.*;
 import java.io.IOException;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 
 public class RoomItemDeserializer extends StdDeserializer<RoomItem> {
@@ -29,7 +30,7 @@ public class RoomItemDeserializer extends StdDeserializer<RoomItem> {
     public RoomItem deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JacksonException {
         JsonNode node = jsonParser.getCodec().readTree(jsonParser);
 
-//        DraftNodeComposite currentParent = (DraftNodeComposite) deserializationContext.getAttribute("currentParent");
+        DraftNodeComposite currentParent = (DraftNodeComposite) deserializationContext.getAttribute("currentParent");
 
         String className = node.get("type").asText();
 
@@ -38,19 +39,40 @@ public class RoomItemDeserializer extends StdDeserializer<RoomItem> {
         try {
             Class<?> roomItemClass = Class.forName(className);
 
-            newRoomItem = (RoomItem) roomItemClass.getDeclaredConstructor().newInstance();
+//            newRoomItem = (RoomItem) roomItemClass.getDeclaredConstructor().newInstance();
+//
+//            newRoomItem.setName(node.get("room name").asText());
+//            newRoomItem.setX(node.get("x").asInt());
+//            newRoomItem.setY(node.get("y").asInt());
+//
+//            JsonNode dimensionsNode = node.get("dimensions");
+//            if (dimensionsNode != null) {
+//                Dimension dimensions = jsonParser.getCodec().treeToValue(dimensionsNode, Dimension.class);
+//                newRoomItem.setDimensions(dimensions);
+//            }
+//
+//            newRoomItem.setRotation(node.get("rotation").asInt());
+//
+            Constructor<?> constructor = roomItemClass.getDeclaredConstructor(
+                    String.class,
+                    DraftNode.class,
+                    int.class,
+                    int.class,
+                    Dimension.class,
+                    int.class
+            );
 
-            newRoomItem.setName(node.get("room name").asText());
-            newRoomItem.setX(node.get("x").asInt());
-            newRoomItem.setY(node.get("y").asInt());
+            constructor.setAccessible(true);
 
-            JsonNode dimensionsNode = node.get("dimensions");
-            if (dimensionsNode != null) {
-                Dimension dimensions = jsonParser.getCodec().treeToValue(dimensionsNode, Dimension.class);
-                newRoomItem.setDimensions(dimensions);
-            }
+            newRoomItem = (RoomItem) constructor.newInstance(
+                    node.get("name").asText(),
+                    (DraftNode) currentParent,
+                    node.get("x").asInt(),
+                    node.get("y").asInt(),
+                    jsonParser.getCodec().treeToValue(node.get("dimensions"), Dimension.class),
+                    node.get("rotation").asInt()
+            );
 
-            newRoomItem.setRotation(node.get("rotation").asInt());
 
         } catch (ClassNotFoundException e) {
             System.err.println("Error during deserialization: " + e.getMessage());

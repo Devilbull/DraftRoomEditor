@@ -22,7 +22,6 @@ public class AddState implements State {
     @Override
     public void mouseClicked(Point2D localPosition, RoomView roomView) {
 
-
         // If user clicked at another object
         for(RoomElementPainter rep : roomView.getPainters()){
             if(rep.elementAt(localPosition, roomView)){
@@ -36,7 +35,7 @@ public class AddState implements State {
         if (elementDimensions == null) {
             return;
         }
-        AddCommand addCommand = new AddCommand(roomView,localPosition,str,elementDimensions);
+        AddCommand addCommand = new AddCommand(roomView,localPosition,str,elementDimensions, null);
         ApplicationFramework.getInstance().getCommandManager().addCommand(addCommand);
 
     }
