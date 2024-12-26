@@ -104,7 +104,8 @@ public class MainFrame extends JFrame implements ISubscriber<Message> {
         if (type.equals("save"))
             fileChooser.showSaveDialog(this);
         else if (type.equals("open template")) {
-            fileChooser.setCurrentDirectory(new File(String.valueOf(Paths.get("src\\main\\resources\\templates").toAbsolutePath())));
+//            fileChooser.setCurrentDirectory(new File(String.valueOf(Paths.get("src\\main\\resources\\templates").toAbsolutePath())));
+            fileChooser.setCurrentDirectory(Paths.get("src/main/resources/templates").toAbsolutePath().toFile());
             fileChooser.showOpenDialog(this);
         } else
             fileChooser.showOpenDialog(this);

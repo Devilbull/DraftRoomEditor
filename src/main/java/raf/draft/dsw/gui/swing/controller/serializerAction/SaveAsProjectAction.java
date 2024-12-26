@@ -20,7 +20,7 @@ public class SaveAsProjectAction extends AbstractRoomAction {
     public SaveAsProjectAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/save_as.png", 30, 30));
-        putValue(NAME, "Save Project");
+        putValue(NAME, "Save As Project");
         putValue(SHORT_DESCRIPTION, "Save selected project");
     }
 
@@ -28,15 +28,15 @@ public class SaveAsProjectAction extends AbstractRoomAction {
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
 
-        if (selected == null || !(selected.getDraftNode() instanceof Project)) return;
+        if (selected == null) return;
 
-
-        if(!(selected.getDraftNode() instanceof Project project)) {
+        if(!(selected.getDraftNode() instanceof Project)) {
             ApplicationFramework.getInstance()
                     .getMessageGenerator()
                     .generateMessage(ErrorType.SELECT_PROJECT);
             return;
         }
+        Project project = (Project) selected.getDraftNode();
 
         File projectFile;
 

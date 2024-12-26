@@ -2,9 +2,7 @@ package raf.draft.dsw.gui.swing.controller;
 
 import raf.draft.dsw.gui.swing.controller.commandAction.RedoAction;
 import raf.draft.dsw.gui.swing.controller.commandAction.UndoAction;
-import raf.draft.dsw.gui.swing.controller.serializerAction.LoadProjectAction;
-import raf.draft.dsw.gui.swing.controller.serializerAction.SaveAsProjectAction;
-import raf.draft.dsw.gui.swing.controller.serializerAction.SaveProjectAction;
+import raf.draft.dsw.gui.swing.controller.serializerAction.*;
 import raf.draft.dsw.gui.swing.controller.stateAction.*;
 
 import javax.swing.*;
@@ -129,6 +127,14 @@ public enum ActionType {
     LOAD{
         @Override
         public Action createAction() { return new LoadProjectAction(); }
+    },
+    SAVE_TEMPLATE{
+        @Override
+        public Action createAction() { return new SaveTemplateAction(); }
+    },
+    LOAD_TEMPLATE{
+        @Override
+        public Action createAction() { return new LoadTemplateAction(); }
     };
 
     public abstract Action createAction();

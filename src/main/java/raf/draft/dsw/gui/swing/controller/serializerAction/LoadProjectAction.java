@@ -40,7 +40,7 @@ public class LoadProjectAction extends AbstractRoomAction {
 
         MainFrame.getInstance().setVisible(true);
 
-        MainFrame.getInstance().getDesktop().getTabbedPane().addExistingRoomItems();
+        MainFrame.getInstance().getDesktop().getTabbedPane().addExistingRoomItems(null);
     }
 
 }

@@ -49,6 +49,14 @@ public class MessageGenerator implements IPublisher<Message> {
             msg = new Message(ErrorType.SELECT_PROJECT.name(), MessageType.ERROR);
             notifySubscribers(msg);
         }
+        if(e.equals(ErrorType.SELECT_ROOM)){
+            msg = new Message(ErrorType.SELECT_ROOM.name(), MessageType.ERROR);
+            notifySubscribers(msg);
+        }
+        if(e.equals(ErrorType.FILE_ALREADY_EXISTS)){
+            msg = new Message(ErrorType.FILE_ALREADY_EXISTS.name(), MessageType.ERROR);
+            notifySubscribers(msg);
+        }
 
     }
     @Override

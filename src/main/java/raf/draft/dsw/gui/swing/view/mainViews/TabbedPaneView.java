@@ -82,7 +82,7 @@ public class TabbedPaneView extends JTabbedPane {
 
         for(DraftNode d : project.getChildDraftNodes()){
             if(d instanceof Room){
-                createRoomViewsAndRoomItems(d);
+                createRoomViews(d);
             }else if(d instanceof Building){
                 Building building = (Building)d;
 
@@ -90,33 +90,49 @@ public class TabbedPaneView extends JTabbedPane {
 
                 for(DraftNode dt : building.getChildDraftNodes()){
                     if(dt instanceof Room){
-                        createRoomViewsAndRoomItems(dt);
+                        createRoomViews(dt);
                     }
                 }
             }
         }
     }
 
-    private void createRoomViewsAndRoomItems(DraftNode room) {
+    private void createRoomViews(DraftNode room) {
         if(((Room) room).getSubscribers().isEmpty()) {
             RoomView roomView = new RoomView((Room) room, this);
             rooms.add(roomView);
         }
     }
 
-    public void addExistingRoomItems() {
+    /**
+     * if room is given -> func adds children only for this room
+     * otherwise room is null -> func add chuldren for all existing rooms
+     * @param room
+     */
+    public void addExistingRoomItems(Room room) {
         for (RoomView roomView : rooms) {
-            Room room = roomView.getRoom();
+            Room currentRoom = roomView.getRoom();
 
-            if (!room.getChildDraftNodes().isEmpty()) {
-                for (DraftNode roomItem : room.getChildDraftNodes()) {
-                    RoomItem rI = (RoomItem) roomItem;
-                    AddCommand addCommand = new AddCommand(roomView, new Point2D.Double(rI.getX(), rI.getY()), rI.getClass().getSimpleName(), rI.getDimensions(), rI);
-                    ApplicationFramework.getInstance().getCommandManager().addCommand(addCommand);
-                }
+            // skip if current room != given room
+            if (room != null && !currentRoom.equals(room)) {
+                continue;
+            }
+
+            // adding all children to the desktop
+            for (DraftNode roomItem : currentRoom.getChildDraftNodes()) {
+                RoomItem rI = (RoomItem) roomItem;
+                AddCommand addCommand = new AddCommand(
+                        roomView,
+                        new Point2D.Double(rI.getX(), rI.getY()),
+                        rI.getClass().getSimpleName(),
+                        rI.getDimensions(),
+                        rI
+                );
+                ApplicationFramework.getInstance().getCommandManager().addCommand(addCommand);
             }
         }
     }
+
 
     private Color generateRandomLightColor() {
         Random random = new Random();
