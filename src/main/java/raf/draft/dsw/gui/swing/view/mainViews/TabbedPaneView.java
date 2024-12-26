@@ -2,8 +2,11 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.command.CommandManager;
 import raf.draft.dsw.command.commands.AddCommand;
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.controller.ActionType;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
@@ -11,6 +14,8 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.items.RoomItem;
 
 import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import java.awt.*;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
@@ -29,9 +34,25 @@ public class TabbedPaneView extends JTabbedPane {
     @Getter
     private ProjectView projectView;
 
-    public TabbedPaneView(ProjectView projectView){
-        super(JTabbedPane.TOP,JTabbedPane.SCROLL_TAB_LAYOUT);
+    public TabbedPaneView(ProjectView projectView) {
+        super(JTabbedPane.TOP, JTabbedPane.SCROLL_TAB_LAYOUT);
         this.projectView = projectView;
+
+        addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                RoomView currentRoomView = getCurrentRoomView();
+                if (currentRoomView != null) {
+                    updateUndoRedoState(currentRoomView.getCommandManager());
+                }
+            }
+        });
+    }
+
+    private void updateUndoRedoState(CommandManager commandManager) {
+        MainFrame mainFrame = MainFrame.getInstance();
+        mainFrame.getActionManager().getAction(ActionType.UNDO).setEnabled(commandManager.canUndo());
+        mainFrame.getActionManager().getAction(ActionType.REDO).setEnabled(commandManager.canRedo());
     }
 
     public void loadProject(Project project) {
@@ -152,6 +173,14 @@ public class TabbedPaneView extends JTabbedPane {
                 return;
             }
         }
+    }
+
+    public RoomView getCurrentRoomView() {
+        int selectedIndex = getSelectedIndex();
+        if (selectedIndex >= 0) {
+            return (RoomView) getComponentAt(selectedIndex);
+        }
+        return null;
     }
 
 }

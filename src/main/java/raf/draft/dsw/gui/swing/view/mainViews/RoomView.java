@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.command.CommandManager;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.painters.ResizePainter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
@@ -22,7 +23,8 @@ import java.util.Map;
 
 @Getter
 public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
-
+    @Getter
+    private CommandManager commandManager = new CommandManager();
     private Room room;
 
     @Setter

@@ -49,7 +49,7 @@ public class MoveState implements State {
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
 
         MoveCommand moveCommand = new MoveCommand(roomView,repInitialPositions);
-        ApplicationFramework.getInstance().getCommandManager().addCommand(moveCommand);
+        roomView.getCommandManager().addCommand(moveCommand);
         repInitialPositions.clear();
         previousPoint = null;
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());

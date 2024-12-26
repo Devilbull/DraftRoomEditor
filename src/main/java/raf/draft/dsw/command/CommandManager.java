@@ -13,36 +13,43 @@ public class CommandManager {
     private List<AbstractCommand> commands = new ArrayList<AbstractCommand>();
     private int currentCommandIndex = 0;
 
-    public void doCommand(){
-        if(currentCommandIndex < commands.size()){
-            commands.get(currentCommandIndex++).doCommand();
+    public boolean canUndo() {
+        return currentCommandIndex > 0;
+    }
 
+    public boolean canRedo() {
+        return currentCommandIndex < commands.size();
+    }
+
+    private void updateUndoRedoState() {
+        SwingUtilities.invokeLater(() -> {
+            MainFrame.getInstance().getActionManager().getAction(ActionType.UNDO).setEnabled(canUndo());
+            MainFrame.getInstance().getActionManager().getAction(ActionType.REDO).setEnabled(canRedo());
+        });
+    }
+
+    public void doCommand() {
+        if (currentCommandIndex < commands.size()) {
+            commands.get(currentCommandIndex++).doCommand();
             SwingUtilities.updateComponentTreeUI(MainFrame.getInstance().getDraftTree().getDraftTreeView());
-            MainFrame.getInstance().getActionManager().getAction(ActionType.UNDO).setEnabled(true);
-        }
-        if(currentCommandIndex==commands.size()){
-            MainFrame.getInstance().getActionManager().getAction(ActionType.REDO).setEnabled(false);
+            updateUndoRedoState();
         }
     }
 
-    public void undoCommand(){
-        if(currentCommandIndex > 0){
-            MainFrame.getInstance().getActionManager().getAction(ActionType.REDO).setEnabled(true);
+    public void undoCommand() {
+        if (currentCommandIndex > 0) {
             commands.get(--currentCommandIndex).undoCommand();
             SwingUtilities.updateComponentTreeUI(MainFrame.getInstance().getDraftTree().getDraftTreeView());
-        }
-        if(currentCommandIndex==0){
-            MainFrame.getInstance().getActionManager().getAction(ActionType.UNDO).setEnabled(false);
+            updateUndoRedoState();
         }
     }
 
-    public void addCommand(AbstractCommand command){
+    public void addCommand(AbstractCommand command) {
         MainFrame.getInstance().getDesktop().getTabbedPane().getProject().makeChange();
-        while(commands.size() > currentCommandIndex){
+        while (commands.size() > currentCommandIndex) {
             commands.remove(currentCommandIndex);
         }
         commands.add(command);
         doCommand();
     }
-
 }

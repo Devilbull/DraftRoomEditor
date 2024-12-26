@@ -17,7 +17,7 @@ public class CopyState implements State {
 
         CopyCommand copyCommand = new CopyCommand(roomView,position);
 
-        ApplicationFramework.getInstance().getCommandManager().addCommand(copyCommand);
+        roomView.getCommandManager().addCommand(copyCommand);
 
     }
 

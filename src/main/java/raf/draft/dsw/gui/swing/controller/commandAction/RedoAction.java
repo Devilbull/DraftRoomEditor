@@ -2,6 +2,8 @@ package raf.draft.dsw.gui.swing.controller.commandAction;
 
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -17,6 +19,9 @@ public class RedoAction extends AbstractRoomAction {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
-        ApplicationFramework.getInstance().getCommandManager().doCommand();
+        RoomView currentRoomView = MainFrame.getInstance().getDesktop().getTabbedPane().getCurrentRoomView();
+        if (currentRoomView != null) {
+            currentRoomView.getCommandManager().doCommand();
+        }
     }
 }
