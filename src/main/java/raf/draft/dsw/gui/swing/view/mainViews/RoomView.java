@@ -112,6 +112,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
     @Override
     public void update(SyncEvent syncEvent) {
+        MainFrame.getInstance().getDesktop().getTabbedPane().getProject().makeChange();
 
         if (MainFrame.getInstance().getDesktop().getStateManager().getCurrentState() != MainFrame.getInstance().getDesktop().getStateManager().getResizeState()) {
             painters.removeIf(rep -> rep instanceof ResizePainter);

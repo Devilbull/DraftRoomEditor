@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing.controller;
 import raf.draft.dsw.gui.swing.controller.commandAction.RedoAction;
 import raf.draft.dsw.gui.swing.controller.commandAction.UndoAction;
 import raf.draft.dsw.gui.swing.controller.serializerAction.LoadProjectAction;
+import raf.draft.dsw.gui.swing.controller.serializerAction.SaveAsProjectAction;
 import raf.draft.dsw.gui.swing.controller.serializerAction.SaveProjectAction;
 import raf.draft.dsw.gui.swing.controller.stateAction.*;
 
@@ -120,6 +121,10 @@ public enum ActionType {
     SAVE{
         @Override
         public Action createAction() { return new SaveProjectAction(); }
+    },
+    SAVE_AS{
+        @Override
+        public Action createAction() { return new SaveAsProjectAction(); }
     },
     LOAD{
         @Override

@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.view.mainViews;
 
 import lombok.Getter;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.sync.SyncEvent;
 import raf.draft.dsw.observer.ISubscriber;
@@ -56,6 +57,7 @@ public class ProjectView extends JPanel implements ISubscriber<SyncEvent> {
 
     @Override
     public void update(SyncEvent projectEvent) {
+        MainFrame.getInstance().getDesktop().getTabbedPane().getProject().makeChange();
         if (projectEvent.getEventType() == SyncEvent.EventType.RELOAD) {
             setupView(tabbedPane.getProject());
         } else if (projectEvent.getEventType() == SyncEvent.EventType.CLEAR) {

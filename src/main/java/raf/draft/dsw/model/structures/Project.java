@@ -23,16 +23,20 @@ public class Project extends DraftNodeComposite implements IPublisher<SyncEvent>
     @Getter
     public String resource_path = "/";
 
+    public boolean changed;
+
     private ArrayList<ISubscriber> subscribers = new ArrayList<>();
 
     public Project(String name, DraftNode parent) {
         super(name, parent);
+        this.changed = true;
     }
 
     @Override
     public void addChild(DraftNode node) {
         if(node instanceof Building || node instanceof Room) {
             getChildDraftNodes().add(node);
+//            this.makeChange();
             this.notifySubscribers(new SyncEvent(SyncEvent.EventType.RELOAD));
         } else{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.NODE_CANNOT_BE_ADDED);
@@ -57,6 +61,20 @@ public class Project extends DraftNodeComposite implements IPublisher<SyncEvent>
         for (ISubscriber<SyncEvent> subscriber : this.subscribers) {
             subscriber.update(event);
         }
+    }
+
+    public void makeChange() {
+        this.changed = true;
+        System.out.println("makeChange: change = " + this.changed);
+    }
+
+    public void resetChange() {
+        this.changed = false;
+        System.out.println("resetChange: change = " + this.changed);
+    }
+
+    public boolean isChanged() {
+        return this.changed;
     }
 
 }
