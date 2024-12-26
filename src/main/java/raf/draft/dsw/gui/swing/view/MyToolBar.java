@@ -16,6 +16,8 @@ public class MyToolBar extends JToolBar {
         add(MainFrame.getInstance().getActionManager().getAction(SAVE));
         add(MainFrame.getInstance().getActionManager().getAction(SAVE_AS));
         add(MainFrame.getInstance().getActionManager().getAction(LOAD));
+        add(MainFrame.getInstance().getActionManager().getAction(SAVE_TEMPLATE));
+        add(MainFrame.getInstance().getActionManager().getAction(LOAD_TEMPLATE));
 
     }
 }
