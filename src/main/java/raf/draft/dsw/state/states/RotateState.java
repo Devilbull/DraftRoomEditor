@@ -20,7 +20,7 @@ public class RotateState implements State {
     public void mouseClicked(Point2D position, RoomView roomView) {
         boolean rightyTightyLeftyLoosey = askForRotation();
         RotateCommand rotateCommand = new RotateCommand(roomView,position,rightyTightyLeftyLoosey);
-        ApplicationFramework.getInstance().getCommandManager().addCommand(rotateCommand);
+        roomView.getCommandManager().addCommand(rotateCommand);
 
     }
 

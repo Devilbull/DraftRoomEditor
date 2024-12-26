@@ -36,7 +36,7 @@ public class AddState implements State {
             return;
         }
         AddCommand addCommand = new AddCommand(roomView,localPosition,str,elementDimensions, null);
-        ApplicationFramework.getInstance().getCommandManager().addCommand(addCommand);
+        roomView.getCommandManager().addCommand(addCommand);
 
     }
 

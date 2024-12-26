@@ -16,7 +16,7 @@ public class DeleteState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
         DeleteCommand deleteCommand = new DeleteCommand(roomView,position);
-        ApplicationFramework.getInstance().getCommandManager().addCommand(deleteCommand);
+        roomView.getCommandManager().addCommand(deleteCommand);
 
     }
 

@@ -36,7 +36,7 @@ public class MoveCommand extends AbstractCommand {
                 handleCollision(roomView);
             }
         }else{
-            for(RoomElementPainter rep : roomView.getSelectedElements()) {
+            for(RoomElementPainter rep : ogPositions.keySet()) {
                 Point2D initialPosition = finalPositions.get(rep);
                 if (initialPosition != null) {
                     rep.getRoomItem().setX((int) initialPosition.getX());

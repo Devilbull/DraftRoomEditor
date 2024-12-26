@@ -2,6 +2,8 @@ package raf.draft.dsw.gui.swing.controller.commandAction;
 
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.controller.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -18,6 +20,9 @@ public class UndoAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        ApplicationFramework.getInstance().getCommandManager().undoCommand();
+        RoomView currentRoomView = MainFrame.getInstance().getDesktop().getTabbedPane().getCurrentRoomView();
+        if (currentRoomView != null) {
+            currentRoomView.getCommandManager().undoCommand();
+        }
     }
 }

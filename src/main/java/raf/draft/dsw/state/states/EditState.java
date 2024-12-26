@@ -19,7 +19,7 @@ public class EditState implements State {
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
         EditElementCommand editElementCommand = new EditElementCommand(roomView,position);
-        ApplicationFramework.getInstance().getCommandManager().addCommand(editElementCommand);
+        roomView.getCommandManager().addCommand(editElementCommand);
     }
 
     @Override
