@@ -37,6 +37,7 @@ public class CommandManager {
     }
 
     public void addCommand(AbstractCommand command){
+        MainFrame.getInstance().getDesktop().getTabbedPane().getProject().makeChange();
         while(commands.size() > currentCommandIndex){
             commands.remove(currentCommandIndex);
         }

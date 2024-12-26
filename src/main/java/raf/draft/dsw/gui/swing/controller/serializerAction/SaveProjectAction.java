@@ -28,7 +28,8 @@ public class SaveProjectAction extends AbstractRoomAction {
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
 
-        if (selected == null) return;
+        // Check that selected can be only Project
+        if (selected == null || !(selected.getDraftNode() instanceof Project) || !((Project) selected.getDraftNode()).isChanged()) return;
 
         if(!(selected.getDraftNode() instanceof Project project)) {
             ApplicationFramework.getInstance()
@@ -53,7 +54,7 @@ public class SaveProjectAction extends AbstractRoomAction {
         } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
-//        project.resetChange();
+        project.resetChange();
         System.out.println("saved");
     }
 }
