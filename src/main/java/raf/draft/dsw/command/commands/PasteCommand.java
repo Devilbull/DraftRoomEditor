@@ -31,7 +31,7 @@ public class PasteCommand extends AbstractCommand {
     public void doCommand() {
         List<Prototype> newItems = new ArrayList<>();
         for(Prototype proto : roomView.getClipboard()){
-            int currentOffset = elementOffsets.getOrDefault(proto, baseOffset);
+
 
             Prototype pastedItem = proto.clone();
 
@@ -39,51 +39,52 @@ public class PasteCommand extends AbstractCommand {
 
             if (pastedItem instanceof Bed) {
                 Bed bed = (Bed) pastedItem;
-                bed.setX(bed.getX() + currentOffset);
-                bed.setY(bed.getY() + currentOffset);
+                bed.setX(bed.getX() + baseOffset);
+                bed.setY(bed.getY() + baseOffset);
                 newItems.add(bed);
             } else if(pastedItem instanceof Bathtub){
                 Bathtub bathtub = (Bathtub) pastedItem;
-                bathtub.setX(bathtub.getX() + currentOffset);
-                bathtub.setY(bathtub.getY() + currentOffset);
+                bathtub.setX(bathtub.getX() + baseOffset);
+                bathtub.setY(bathtub.getY() + baseOffset);
                 newItems.add(bathtub);
             }else if(pastedItem instanceof Toilet){
                 Toilet toilet = (Toilet) pastedItem;
-                toilet.setX(toilet.getX() + currentOffset);
-                toilet.setY(toilet.getY() + currentOffset);
+                toilet.setX(toilet.getX() + baseOffset);
+                toilet.setY(toilet.getY() + baseOffset);
                 newItems.add(toilet);
             }else if(pastedItem instanceof Wardrobe){
                 Wardrobe wardrobe = (Wardrobe) pastedItem;
-                wardrobe.setX(wardrobe.getX() + currentOffset);
-                wardrobe.setY(wardrobe.getY() + currentOffset);
+                wardrobe.setX(wardrobe.getX() + baseOffset);
+                wardrobe.setY(wardrobe.getY() + baseOffset);
                 newItems.add(wardrobe);
             }else if(pastedItem instanceof WashingMachine){
                 WashingMachine washingMachine = (WashingMachine) pastedItem;
-                washingMachine.setX(washingMachine.getX() + currentOffset);
-                washingMachine.setY(washingMachine.getY() + currentOffset);
+                washingMachine.setX(washingMachine.getX() + baseOffset);
+                washingMachine.setY(washingMachine.getY() + baseOffset);
                 newItems.add(washingMachine);
             }else if(pastedItem instanceof Sink){
                 Sink sink = (Sink) pastedItem;
-                sink.setX(sink.getX() + currentOffset);
-                sink.setY(sink.getY() + currentOffset);
+                sink.setX(sink.getX() + baseOffset);
+                sink.setY(sink.getY() + baseOffset);
                 newItems.add(sink);
             }else if(pastedItem instanceof Boiler){
                 Boiler boiler = (Boiler) pastedItem;
-                boiler.setX(boiler.getX() + currentOffset);
-                boiler.setY(boiler.getY() + currentOffset);
+                boiler.setX(boiler.getX() + baseOffset);
+                boiler.setY(boiler.getY() + baseOffset);
                 newItems.add(boiler);
             }else if(pastedItem instanceof Table){
                 Table table = (Table) pastedItem;
-                table.setX(table.getX() + currentOffset);
-                table.setY(table.getY() + currentOffset);
+                table.setX(table.getX() + baseOffset);
+                table.setY(table.getY() + baseOffset);
                 newItems.add(table);
             }else {
                 Door door = (Door) pastedItem;
-                door.setX(door.getX() + currentOffset);
-                door.setY(door.getY() + currentOffset);
+                door.setX(door.getX() + baseOffset);
+                door.setY(door.getY() + baseOffset);
                 newItems.add(door);
             }
-            elementOffsets.put(proto, currentOffset + baseOffset);
+
+
 
         }
 
@@ -108,6 +109,7 @@ public class PasteCommand extends AbstractCommand {
         roomView.getClipboard().clear();
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
         roomView.getRoom().notifySubscribers(syncEvent);
+
     }
 
     @Override
@@ -115,10 +117,12 @@ public class PasteCommand extends AbstractCommand {
         RoomElementPainter elementToBeDeleted = null;
 
        for(Prototype proto : addedPainters){
-           int currentOffset = elementOffsets.getOrDefault(proto, baseOffset);
-           elementOffsets.put(proto, currentOffset - baseOffset);
-           elementToBeDeleted = createPainterForPrototype(proto);
 
+           elementToBeDeleted = createPainterForPrototype(proto);
+           int x = elementToBeDeleted.getRoomItem().getX();
+           int y = elementToBeDeleted.getRoomItem().getY();
+           elementToBeDeleted.getRoomItem().setX(x-baseOffset);
+           elementToBeDeleted.getRoomItem().setY(y-baseOffset);
             DraftTree draftTree = MainFrame.getInstance().getDraftTree();
            assert elementToBeDeleted != null;
            DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), elementToBeDeleted.getRoomItem());
