@@ -1,5 +1,6 @@
 package raf.draft.dsw.state.states;
 
+import raf.draft.dsw.command.commands.ResizeCommand;
 import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.ResizePainter;
 import raf.draft.dsw.gui.swing.view.painters.RoomElementPainter;
@@ -70,7 +71,8 @@ public class ResizeState implements State {
             System.out.println("ResizeState: Inside mousePressed");
             RoomElementPainter rep = roomView.getSelectedElements().getFirst();
 
-            initialShape = new InitialShape<>(position, rep.getRoomItem().getPixelDimensions());
+            Point2D point = new Point(rep.getRoomItem().getX(),rep.getRoomItem().getY());
+            initialShape = new InitialShape<>(point, rep.getRoomItem().getPixelDimensions());
 
             ResizePainter resizePainter = new ResizePainter(rep, roomView.getScale());
             roomView.addPainter(resizePainter);
@@ -96,6 +98,7 @@ public class ResizeState implements State {
                 }
             }
         }
+
 
     }
 
@@ -167,6 +170,22 @@ public class ResizeState implements State {
 
     @Override
     public void mouseReleased(Point2D endingPosition, RoomView roomView) {
+
+        Point2D finalPosition = new Point2D.Double(selectedElement.getRoomItem().getX(), selectedElement.getRoomItem().getY());
+        Dimension finalDimensions = selectedElement.getRoomItem().getPixelDimensions();
+        if(finalPosition.equals(initialShape.getCoordinates())){
+            pos = -1;
+            return;
+        }
+        ResizeCommand resizeCommand = new ResizeCommand(
+                roomView,
+                selectedElement,
+                initialShape.getCoordinates(),
+                initialShape.getDimension(),
+                finalPosition,
+                finalDimensions
+        );
+        roomView.getCommandManager().addCommand(resizeCommand);
         pos = -1;
     }
 

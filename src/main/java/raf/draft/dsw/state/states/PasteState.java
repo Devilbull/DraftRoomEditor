@@ -25,6 +25,8 @@ public class PasteState implements State {
 
     @Override
     public void mouseClicked(Point2D position, RoomView roomView) {
+        if(roomView.getClipboard().isEmpty())
+            return;
         PasteCommand pasteCommand = new PasteCommand(roomView);
         roomView.getCommandManager().addCommand(pasteCommand);
 
