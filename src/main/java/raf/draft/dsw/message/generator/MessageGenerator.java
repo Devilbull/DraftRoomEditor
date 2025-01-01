@@ -57,6 +57,14 @@ public class MessageGenerator implements IPublisher<Message> {
             msg = new Message(ErrorType.FILE_ALREADY_EXISTS.name(), MessageType.ERROR);
             notifySubscribers(msg);
         }
+        if(e.equals(ErrorType.CANNOT_ORGANIZE_ROOM_TO_SELECTED_NODE)){
+            msg = new Message(ErrorType.CANNOT_ORGANIZE_ROOM_TO_SELECTED_NODE.name(), MessageType.WARNING);
+            notifySubscribers(msg);
+        }
+        if(e.equals(ErrorType.ROOM_NOT_INITIALIZE)){
+            msg = new Message(ErrorType.ROOM_NOT_INITIALIZE.name(), MessageType.WARNING);
+            notifySubscribers(msg);
+        }
 
     }
     @Override
