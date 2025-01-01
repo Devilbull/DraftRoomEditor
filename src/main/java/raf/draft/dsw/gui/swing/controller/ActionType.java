@@ -135,6 +135,10 @@ public enum ActionType {
     LOAD_TEMPLATE{
         @Override
         public Action createAction() { return new LoadTemplateAction(); }
+    },
+    ORGANIZE_ROOM{
+        @Override
+        public Action createAction() { return new OrganizeRoomAction(); }
     };
 
     public abstract Action createAction();
