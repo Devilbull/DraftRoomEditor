@@ -6,8 +6,7 @@ import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
-import raf.draft.dsw.model.structures.items.Bed;
-import raf.draft.dsw.model.structures.items.RoomItem;
+import raf.draft.dsw.model.structures.items.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,9 +14,19 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.HashMap;
 
 public class OrganizeRoomAction extends AbstractRoomAction{
+    private final HashMap<String, Integer> elementCounters;
     public OrganizeRoomAction() {
+        elementCounters = new HashMap<>();
+
+        for (String element : new String[]{
+                "Bed", "Bathtub", "Boiler", "Door", "Sink", "Table", "Toilet",
+                "Wardrobe", "WashingMachine"
+        }) {
+            elementCounters.put(element, 0);
+        }
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_N, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/orgRoom.png",40,30));
@@ -42,15 +51,19 @@ public class OrganizeRoomAction extends AbstractRoomAction{
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.ROOM_NOT_INITIALIZE);
             return;
         }
-        showOrganizeRoomDialog(node);
+        showOrganizeRoomDialog(node,0);
 
     }
 
-    public void showOrganizeRoomDialog(DraftNode node) {
+    public void showOrganizeRoomDialog(DraftNode node,int elementNumber) {
 
         JTextField widthField = new JTextField(5);
         JTextField heightField = new JTextField(5);
 
+        int n = ((Room)node).getWidth();
+        int m = ((Room)node).getHeight();
+        final int[] maxN = {0};
+        final int[] maxM = {0};
 
         JComboBox<String> elementsComboBox = new JComboBox<>(new String[]{
                 "Bed","Bathtub","Boiler","Door","Sink","Table","Toilet",
@@ -65,7 +78,8 @@ public class OrganizeRoomAction extends AbstractRoomAction{
         // adding X for every element so it can be deleted
         addedElementsList.setCellRenderer((list, value, index, isSelected, cellHasFocus) -> {
             JPanel panel = new JPanel(new BorderLayout());
-            JLabel itemLabel = new JLabel(value.getName());
+            JLabel itemLabel = new JLabel(value.getName()+" ("+((int)value.getDimensions().getWidth())
+                                                                +" x "+((int)value.getDimensions().getHeight())+")");
             JButton deleteButton = new JButton("X");
 
 
@@ -76,6 +90,7 @@ public class OrganizeRoomAction extends AbstractRoomAction{
             deleteButton.addActionListener(e -> {
 
                 addedElementsModel.removeElement(value);
+
             });
 
 
@@ -98,7 +113,6 @@ public class OrganizeRoomAction extends AbstractRoomAction{
         addedElementsList.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-
                 int index = addedElementsList.locationToIndex(e.getPoint());
                 if (index != -1) {
 
@@ -106,7 +120,19 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                     if (bounds != null && e.getPoint().x > bounds.x + bounds.width - 30) {
                         RoomItem item = addedElementsModel.getElementAt(index);
                         addedElementsModel.removeElement(item);
+                        maxN[0] = 0;
+                        maxM[0] = 0;
+
+
+                        for (int i = 0; i < addedElementsModel.size(); i++) {
+                            RoomItem rItem = addedElementsModel.getElementAt(i);
+                            Dimension itemDimension = rItem.getDimensions();
+                            maxN[0] = Math.max(maxN[0], itemDimension.width);
+                            maxM[0] = Math.max(maxM[0], itemDimension.height);
+                        }
+                        System.out.println(maxN[0]+" "+maxM[0]);
                     }
+
                 }
             }
         });
@@ -118,12 +144,74 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                 int width = Integer.parseInt(widthField.getText());
                 int height = Integer.parseInt(heightField.getText());
                 String selectedItem = (String) elementsComboBox.getSelectedItem();
+                Dimension elementDimensions = new Dimension(width, height);
                 //Adding of elements
-                if (selectedItem != null) {
-
-                    RoomItem newItem = new Bed(selectedItem, node, 0, 0, new Dimension(width, height), 0);
-                    addedElementsModel.addElement(newItem);
+                if(width > maxN[0]){
+                    maxN[0] = width;
                 }
+                if(height > maxM[0]){
+                    maxM[0] = height;
+                }
+                int rows = n/maxN[0];
+                int cols = m/maxM[0];
+
+                if(rows*cols < 1){
+                    JOptionPane.showMessageDialog(null, "Room too small for new element!", "Warning", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                if(addedElementsModel.size() >= rows*cols){
+                    JOptionPane.showMessageDialog(null, "Room is full of element!", "Information", JOptionPane.INFORMATION_MESSAGE);
+                    return;
+                }
+
+                int count = elementCounters.get(selectedItem) + 1;
+                elementCounters.put(selectedItem, count);
+                String itemName = selectedItem + " " + count;
+
+                switch (selectedItem) {
+                    case "Bed":
+                        Bed bed = new Bed(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(bed);
+                        break;
+                    case "Door":
+                        Door door = new Door(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(door);
+                        break;
+                    case "Sink":
+                        Sink sink = new Sink(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(sink);
+                        break;
+                    case "Toilet":
+                        Toilet toilet = new Toilet(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(toilet);
+                        break;
+                    case "Table":
+                        Table table = new Table(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(table);
+                        break;
+                    case "Bathtub":
+                        Bathtub bathtub = new Bathtub(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(bathtub);
+                        break;
+                    case "Boiler":
+                        Boiler boiler = new Boiler(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(boiler);
+                        break;
+                    case "Wardrobe":
+                        Wardrobe wardrobe = new Wardrobe(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(wardrobe);
+                        break;
+                    case "WashingMachine":
+                        WashingMachine washingMachine = new WashingMachine(itemName, ((Room) node), 0, 0, elementDimensions, 0);
+                        addedElementsModel.addElement(washingMachine);
+                        break;
+                    case null:
+                        break;
+                    default:
+                        throw new IllegalStateException("Unexpected value: " + selectedItem);
+                }
+
+
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(
                         null,
