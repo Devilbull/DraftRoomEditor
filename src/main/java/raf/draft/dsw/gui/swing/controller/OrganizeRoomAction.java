@@ -1,8 +1,10 @@
 package raf.draft.dsw.gui.swing.controller;
 
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.gui.swing.view.painters.*;
 import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
@@ -15,18 +17,14 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.HashMap;
+import java.util.Random;
 
 public class OrganizeRoomAction extends AbstractRoomAction{
     private final HashMap<String, Integer> elementCounters;
     public OrganizeRoomAction() {
         elementCounters = new HashMap<>();
 
-        for (String element : new String[]{
-                "Bed", "Bathtub", "Boiler", "Door", "Sink", "Table", "Toilet",
-                "Wardrobe", "WashingMachine"
-        }) {
-            elementCounters.put(element, 0);
-        }
+
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_N, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/orgRoom.png",40,30));
@@ -50,6 +48,12 @@ public class OrganizeRoomAction extends AbstractRoomAction{
         if(((Room) node).getHeight() == 0){
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorType.ROOM_NOT_INITIALIZE);
             return;
+        }
+        for (String element : new String[]{
+                "Bed", "Bathtub", "Boiler", "Door", "Sink", "Table", "Toilet",
+                "Wardrobe", "WashingMachine"
+        }) {
+            elementCounters.put(element, 0);
         }
         showOrganizeRoomDialog(node,0);
 
@@ -130,7 +134,7 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                             maxN[0] = Math.max(maxN[0], itemDimension.width);
                             maxM[0] = Math.max(maxM[0], itemDimension.height);
                         }
-                        System.out.println(maxN[0]+" "+maxM[0]);
+
                     }
 
                 }
@@ -145,11 +149,16 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                 int height = Integer.parseInt(heightField.getText());
                 String selectedItem = (String) elementsComboBox.getSelectedItem();
                 Dimension elementDimensions = new Dimension(width, height);
+                int tmpN = 0;
+                int tmpM = 0;
+
                 //Adding of elements
                 if(width > maxN[0]){
+                    tmpN = maxN[0];
                     maxN[0] = width;
                 }
                 if(height > maxM[0]){
+                    tmpM = maxM[0];
                     maxM[0] = height;
                 }
                 int rows = n/maxN[0];
@@ -160,6 +169,13 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                     return;
                 }
                 if(addedElementsModel.size() >= rows*cols){
+                    if(maxN[0] != tmpN && tmpN != 0){
+                        maxN[0] = tmpN;
+                    }
+                    if(maxM[0] != tmpM && tmpM != 0){
+                        maxM[0] = tmpM;
+                    }
+
                     JOptionPane.showMessageDialog(null, "Room is full of element!", "Information", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
@@ -252,8 +268,134 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                 JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE
         );
+
+
+
         //Msg we can edit them to popUp if something else fails
         if (result == JOptionPane.OK_OPTION) {
+            int cols = n/maxN[0];
+            int rows = m/maxM[0];
+
+
+            Random r = new Random();
+            for (int i = addedElementsModel.getSize() - 1; i > 0; i--) {
+                int j = r.nextInt(i + 1);
+
+                RoomItem temp = addedElementsModel.getElementAt(i);
+                addedElementsModel.set(i, addedElementsModel.getElementAt(j));
+                addedElementsModel.set(j, temp);
+            }
+
+            int[][] matrix = new int[n][m];
+
+            for(int i = 0; i < rows; i++) {
+                for(int j=0; j < cols; j++){
+                    matrix[i][j] = -1;
+                }
+            }
+
+            int top = 0, bottom = rows - 1;
+            int left = 0, right = cols - 1;
+            int count = 0;
+            int k = addedElementsList.getModel().getSize();
+
+            while (top <= bottom && left <= right && count < k) {
+                // top
+                for (int i = left; i <= right && count < k; i++) {
+                    matrix[top][i] = count++;
+                }
+                top++;
+
+                // right
+                for (int i = top; i <= bottom && count < k; i++) {
+                    matrix[i][right] = count++;
+                }
+                right--;
+
+                // bottom
+                for (int i = right; i >= left && count < k; i--) {
+                    matrix[bottom][i] = count++;
+                }
+                bottom--;
+
+                // left
+                for (int i = bottom; i >= top && count < k; i--) {
+                    matrix[i][left] = count++;
+                }
+                left++;
+            }
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (matrix[i][j] != -1) {
+                        int x = (int) (((Room)node).getRoomView().getScale()*cmToPixels(maxN[0] * j) + ((Room) node).getX());
+                        int y = (int) (((Room)node).getRoomView().getScale()*cmToPixels(maxM[0] * i) + ((Room) node).getY());
+                        RoomItem item = addedElementsList.getModel().getElementAt(matrix[i][j]);
+                        item.setX(x);
+                        item.setY(y);
+
+                        String str = item.getName().split(" ")[0];
+                        switch (str) {
+                            case "Bed":
+                                BedPainter bedPainter = new BedPainter((Bed) item);
+                                ((Room) node).getRoomView().getPainters().add(bedPainter);
+                                break;
+
+                            case "Door":
+                                DoorPainter doorPainter = new DoorPainter((Door) item);
+                                ((Room) node).getRoomView().getPainters().add(doorPainter);
+                                break;
+
+                            case "Sink":
+                                SinkPainter sinkPainter = new SinkPainter((Sink) item);
+                                ((Room) node).getRoomView().getPainters().add(sinkPainter);
+                                break;
+
+                            case "Toilet":
+                                ToiletPainter toiletPainter = new ToiletPainter((Toilet) item);
+                                ((Room) node).getRoomView().getPainters().add(toiletPainter);
+                                break;
+
+                            case "Table":
+                                TablePainter tablePainter = new TablePainter((Table) item);
+                                ((Room) node).getRoomView().getPainters().add(tablePainter);
+                                break;
+
+                            case "Bathtub":
+                                BathtubPainter bathtubPainter = new BathtubPainter((Bathtub) item);
+                                ((Room) node).getRoomView().getPainters().add(bathtubPainter);
+                                break;
+
+                            case "Boiler":
+                                BoilerPainter boilerPainter = new BoilerPainter((Boiler) item);
+                                ((Room) node).getRoomView().getPainters().add(boilerPainter);
+                                break;
+
+                            case "Wardrobe":
+                                WardrobePainter wardrobePainter = new WardrobePainter((Wardrobe) item);
+                                ((Room) node).getRoomView().getPainters().add(wardrobePainter);
+                                break;
+
+                            case "WashingMachine":
+                                WashingMachinePainter washingMachinePainter = new WashingMachinePainter((WashingMachine) item);
+                                ((Room) node).getRoomView().getPainters().add(washingMachinePainter);
+                                break;
+
+                            default:
+                                throw new IllegalStateException("Unexpected value: " + str);
+                        }
+
+                        DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+                        DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), node);
+                        MainFrame.getInstance().getDraftTree().addChild(roomDraftTree, item);
+                    }
+                }
+            }
+
+
+
+
+
+
             JOptionPane.showMessageDialog(null, "Room organized successfully!", "Info", JOptionPane.INFORMATION_MESSAGE);
         } else {
             JOptionPane.showMessageDialog(null, "Room creation canceled.", "Info", JOptionPane.INFORMATION_MESSAGE);
@@ -261,6 +403,10 @@ public class OrganizeRoomAction extends AbstractRoomAction{
     }
 
 
-
+    public int cmToPixels(double cm) {
+        final double DPI = Toolkit.getDefaultToolkit().getScreenResolution(); // Dots Per Inch (npr. 96 na standardnom ekranu)
+        final double CM_TO_INCH = 0.393701; // 1 cm = 0.393701 inča
+        return (int) (cm * CM_TO_INCH * DPI);
+    }
 
 }

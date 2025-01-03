@@ -3,6 +3,7 @@ package raf.draft.dsw.model.structures;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.view.mainViews.RoomView;
 import raf.draft.dsw.message.ErrorType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
@@ -24,6 +25,12 @@ public class Room extends DraftNodeComposite implements IPublisher<SyncEvent> {
     @Getter
     @Setter
     private int width = 0;
+    @Getter
+    @Setter
+    private int x,y;
+    @Getter
+    @Setter
+    private RoomView roomView;
     public Room(String name, DraftNode parent) {
 
         super(name, parent);

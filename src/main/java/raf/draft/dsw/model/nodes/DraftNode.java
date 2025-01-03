@@ -22,14 +22,12 @@ public abstract class DraftNode {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        DraftNode draftNode = (DraftNode) o;
-        return Objects.equals(name, draftNode.name);
+        if (!(o instanceof DraftNode draftNode)) return false;
+        return Objects.equals(name, draftNode.name) && Objects.equals(parent, draftNode.parent);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(name);
+        return Objects.hash(name, parent);
     }
-
 }
