@@ -7,6 +7,7 @@ import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class CommandManager {

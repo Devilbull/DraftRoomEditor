@@ -186,6 +186,8 @@ public class ResizeState implements State {
                 finalDimensions
         );
         roomView.getCommandManager().addCommand(resizeCommand);
+        roomView.getPainters().removeIf(rep -> rep instanceof ResizePainter);
+        roomView.repaint();
         pos = -1;
     }
 

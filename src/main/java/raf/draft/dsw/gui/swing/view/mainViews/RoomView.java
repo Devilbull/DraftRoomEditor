@@ -131,10 +131,14 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
             }
         } else if (syncEvent.getEventType() == SyncEvent.EventType.REMOVE_ROOM_ITEM) {
             for (RoomElementPainter painter : painters) {
-                if ((painter.getRoomItem()).equals(syncEvent.getRoomItem())){
-                    this.removePainter(painter);
-                    break;
+                // Painter might be SelectionPainter and ResizePainter, so it has roomItem = null, so it may call error
+                if (painter.getRoomItem() != null) {
+                    if ((painter.getRoomItem()).equals(syncEvent.getRoomItem())){
+                        this.removePainter(painter);
+                        break;
+                    }
                 }
+
             }
         }
 
