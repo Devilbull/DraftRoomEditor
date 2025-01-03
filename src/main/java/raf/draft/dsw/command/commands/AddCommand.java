@@ -35,37 +35,55 @@ public class AddCommand extends AbstractCommand {
     @Override
     public void doCommand() {
         if (!isValidElementType(elementType)) {
-            JOptionPane.showMessageDialog(null, "Invalid element type", "Error", JOptionPane.ERROR_MESSAGE);
+            showError("Invalid element type");
             return;
         }
-        if(addedPainters.isEmpty()){
-            RoomElementPainter elementPainter = null;
-            if (roomItem != null) {
-                elementPainter = createElementPainter(elementType, true);
-            } else {
-                elementPainter = createElementPainter(elementType, false);
+
+        if (addedPainters.isEmpty()) {
+            RoomElementPainter elementPainter = createElementPainterBasedOnRoomItem();
+
+            if (elementPainter == null || isInvalidElementPainter(elementPainter)) {
+                return;
             }
 
-            if (elementPainter == null) return;
-
-            if (isObjectOutOfBounds(elementPainter) || isObjectAlreadyExists(elementPainter)) return;
-
-            roomView.addPainter(elementPainter);
-            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-            roomView.getRoom().notifySubscribers(syncEvent);
-
-            if (roomItem == null) {
-                addedPainters.add(elementPainter);
-                addElementToTree(elementPainter);
-            }
-        }else{
-            roomView.addPainter(addedPainters.getLast());
-            addElementToTree(addedPainters.getLast());
-
-            SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
-            roomView.getRoom().notifySubscribers(syncEvent);
+            processNewElementPainter(elementPainter);
+        } else {
+            processExistingPainter();
         }
+    }
 
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(null, message, "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private RoomElementPainter createElementPainterBasedOnRoomItem() {
+        return createElementPainter(elementType, roomItem != null);
+    }
+
+    private boolean isInvalidElementPainter(RoomElementPainter elementPainter) {
+        return isObjectOutOfBounds(elementPainter) || isObjectAlreadyExists(elementPainter);
+    }
+
+    private void processNewElementPainter(RoomElementPainter elementPainter) {
+        roomView.addPainter(elementPainter);
+        notifyRoomSubscribers();
+
+        if (roomItem == null) {
+            addedPainters.add(elementPainter);
+            addElementToTree(elementPainter);
+        }
+    }
+
+    private void processExistingPainter() {
+        RoomElementPainter lastPainter = addedPainters.getLast();
+        roomView.addPainter(lastPainter);
+        addElementToTree(lastPainter);
+        notifyRoomSubscribers();
+    }
+
+    private void notifyRoomSubscribers() {
+        SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD);
+        roomView.getRoom().notifySubscribers(syncEvent);
     }
 
     private boolean isValidElementType(String type) {
@@ -191,6 +209,8 @@ public class AddCommand extends AbstractCommand {
 
     @Override
     public void undoCommand() {
+
+
         RoomElementPainter elementToBeDeleted = null;
 
 
