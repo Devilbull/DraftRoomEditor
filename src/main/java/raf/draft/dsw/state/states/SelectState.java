@@ -23,7 +23,7 @@ public class SelectState implements State {
     //Not done after we implement AddState we just need to add SelectedRoomItems and that is it
     @Override
     public void mousePressed(Point2D position, RoomView roomView) {
-
+        System.out.println(position);
         unMarkSelectedElements(roomView);
         roomView.getSelectedElements().clear();
 

@@ -49,6 +49,7 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
     public RoomView(Room room, TabbedPaneView tabbedPane){
         this.room = room;
+        this.room.setRoomView(this);
         this.name = room.getName();
         this.tabbedPane = tabbedPane;
         zoom = 1;
@@ -77,6 +78,9 @@ public class RoomView extends JPanel implements ISubscriber<SyncEvent> {
 
         int x = (panelWidth - scaledWidth) / 2;
         int y = (panelHeight - scaledHeight) / 2;
+
+        room.setX(x);
+        room.setY(y);
         g2d.setColor(Color.BLACK);
         g2d.setStroke(new BasicStroke(2));
         g2d.drawRect(x, y, scaledWidth, scaledHeight);
