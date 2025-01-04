@@ -326,10 +326,34 @@ public class OrganizeRoomAction extends AbstractRoomAction{
             }
             for (int i = 0; i < rows; i++) {
                 for (int j = 0; j < cols; j++) {
+
+
                     if (matrix[i][j] != -1) {
-                        int x = (int) (((Room)node).getRoomView().getScale()*cmToPixels(maxN[0] * j) + ((Room) node).getX());
-                        int y = (int) (((Room)node).getRoomView().getScale()*cmToPixels(maxM[0] * i) + ((Room) node).getY());
+
                         RoomItem item = addedElementsList.getModel().getElementAt(matrix[i][j]);
+                        int offsetX = (int) (-item.getPixelDimensions().getWidth()*((Room)node).getRoomView().getScale());
+                        int offsetY = (int) (-item.getPixelDimensions().getHeight()*((Room)node).getRoomView().getScale());
+
+                        double scale = ((Room)node).getRoomView().getScale();
+                        double cellWidth = (n/(1.0*cols)) ;
+                        double rowWidth = (m/(1.0*rows));
+
+                        double scaledWidth = scale*cmToPixels(cellWidth);
+                        double scaledHeight = scale*cmToPixels(rowWidth);
+
+                        int x = (int) (scaledWidth* j + ((Room) node).getX());
+                        int y = (int) (scaledHeight * i + ((Room) node).getY());
+
+                        if(i !=0 && j == 0){//zuto donje levo
+                            y+=offsetY+((int)scaledHeight);
+                        }else if(i < rows-1 && j== cols-1){//zeleni desno gore
+                            x+=offsetX+((int)scaledWidth);
+                        }else if(i == rows-1 && j > 0){
+                            x+=offsetX+((int)scaledWidth);
+                            y+=offsetY+((int)scaledHeight);
+                        }
+
+
                         item.setX(x);
                         item.setY(y);
 
