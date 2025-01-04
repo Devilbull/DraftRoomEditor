@@ -273,6 +273,16 @@ public class OrganizeRoomAction extends AbstractRoomAction{
 
         //Msg we can edit them to popUp if something else fails
         if (result == JOptionPane.OK_OPTION) {
+            if(!((Room)node).getRoomView().getPainters().isEmpty()){
+                for(int i = ((Room)node).getRoomView().getPainters().size()-1; i >= 0; i--){
+                    RoomElementPainter rep = ((Room)node).getRoomView().getPainters().get(i);
+                    DraftTree draftTree = MainFrame.getInstance().getDraftTree();
+                    DraftTreeItem roomDraftTree = draftTree.findDraftTreeItem(draftTree.getRoot(), rep.getRoomItem());
+                    MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
+                }
+            }
+
+
             int cols = n/maxN[0];
             int rows = m/maxM[0];
 
