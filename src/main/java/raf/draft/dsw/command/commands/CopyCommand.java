@@ -33,7 +33,7 @@ public class CopyCommand extends AbstractCommand {
 
     @Override
     public void undoCommand() {
-
+            if(!roomView.getClipboard().isEmpty())
             roomView.getClipboard().removeLast();
 
     }

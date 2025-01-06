@@ -281,7 +281,8 @@ public class OrganizeRoomAction extends AbstractRoomAction{
                     MainFrame.getInstance().getDraftTree().removeNode(roomDraftTree);
                 }
             }
-
+            ((Room)node).getRoomView().getCommandManager().getCommands().clear();
+            ((Room)node).getRoomView().getCommandManager().setCurrentCommandIndex(0);
 
             int cols = n/maxN[0];
             int rows = m/maxM[0];

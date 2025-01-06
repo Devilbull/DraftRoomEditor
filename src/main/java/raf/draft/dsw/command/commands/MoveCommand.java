@@ -56,12 +56,14 @@ public class MoveCommand extends AbstractCommand {
 
         for(RoomElementPainter rep : finalPositions.keySet()) {
             Point2D initialPosition = ogPositions.get(rep);
+            rep.getRoomItem().setColor(Color.BLACK);
             if (initialPosition != null) {
                 rep.getRoomItem().setX((int) initialPosition.getX());
                 rep.getRoomItem().setY((int) initialPosition.getY());
             }
 
         }
+        roomView.getSelectedElements().clear();
         SyncEvent syncEvent = new SyncEvent(SyncEvent.EventType.RELOAD, (Room) roomView.getRoom());
         roomView.getRoom().notifySubscribers(syncEvent);
     }

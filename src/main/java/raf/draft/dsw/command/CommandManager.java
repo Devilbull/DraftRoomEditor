@@ -1,6 +1,8 @@
 package raf.draft.dsw.command;
 
 import com.sun.tools.javac.Main;
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.controller.ActionType;
 import raf.draft.dsw.gui.swing.view.MainFrame;
@@ -9,8 +11,10 @@ import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+@Getter
+@Setter
 public class CommandManager {
+
     private List<AbstractCommand> commands = new ArrayList<AbstractCommand>();
     private int currentCommandIndex = 0;
 
